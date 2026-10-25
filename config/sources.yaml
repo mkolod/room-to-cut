@@ -1,0 +1,4 @@
+# Source registry. One entry per source: where it lives, how it is pinned, licence and terms.
+# [internal file] is the human-readable version; data/provenance.jsonl logs each pull.
+# redistribute: may derived data be published with the paper? (yes / attribution / ask / no)
+sources:

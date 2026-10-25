@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+*.swp
+*.swo
+*~
+.venv/
+__pycache__/
+*.pyc
+renv/library/
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/licensed/*
+!data/**/.gitkeep
+logs/
+*.aux
+*.log
+*.out
+*.toc
+.ipynb_checkpoints/
+
+# Manual downloads dropped in the repo root before they are filed under data/raw
+/*.zip
