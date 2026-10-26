@@ -172,3 +172,68 @@ def test_bb_peaks():
     pk = J.bb_peaks(p)
     assert pk.year.tolist() == [2, 6]
     assert pk.prev_trough.tolist() == [0, 3]
+
+
+# --- price runs, gaps and excluded countries (author decision 2026-10-26, before tag v2) --------
+
+def _planted(n, starts, rng):
+    """A gently trending log real price with strong planted bubbles (run-up of 0.6, fall of 0.5
+    within three years) at the given positions; returns the series and the planted peak positions."""
+    lp = 0.015 * np.arange(n) + rng.normal(0, 0.01, n)
+    for s0 in starts:
+        lp[s0:s0 + 4] += np.array([0.15, 0.30, 0.45, 0.60])
+        lp[s0 + 4:s0 + 7] += np.array([0.40, 0.20, 0.10])
+    return lp, [s0 + 3 for s0 in starts]
+
+
+def test_all_missing_series_gives_no_episodes(c):
+    e = J.code_episodes(np.arange(1870, 2021), np.full(151, np.nan), c["jst"]["episodes"])
+    assert e.empty and e.attrs == {"runs_coded": 0, "runs_not_coded": 0, "years_not_coded": 0}
+
+
+def test_level_jump_across_a_gap_codes_as_two_separate_segments(c):
+    ep = c["jst"]["episodes"]
+    rng = np.random.default_rng(3)
+    yrs = np.arange(1870, 2020)
+    a, pa = _planted(70, [20, 45], rng)
+    b, pb = _planted(75, [25, 50], rng)
+    gap = np.full(5, np.nan)
+    flat = np.r_[a, gap, b]
+    jump = np.r_[a, gap, b + 3.0]                 # planted level jump across the gap
+    e_flat = J.code_episodes(yrs, flat, ep)
+    e_jump = J.code_episodes(yrs, jump, ep)
+    sep = sorted(J.code_episodes(yrs[:70], a, ep).peak_year.tolist()
+                 + J.code_episodes(yrs[75:], b + 3.0, ep).peak_year.tolist())
+    planted = sorted([int(yrs[p]) for p in pa] + [int(yrs[75 + p]) for p in pb])
+    assert e_jump.peak_year.tolist() == sep == planted
+    pd.testing.assert_frame_equal(e_jump, e_flat)
+    assert e_jump.attrs["runs_coded"] == 2 and e_jump.attrs["runs_not_coded"] == 0
+
+
+def test_runs_shorter_than_the_minimum_are_not_coded(c):
+    ep = c["jst"]["episodes"]
+    assert ep["min_run_years"] == 10
+    rng = np.random.default_rng(5)
+    yrs = np.arange(1870, 2020)
+    long_, _ = _planted(130, [], rng)
+    short, _ = _planted(9, [0], rng)              # a full planted bubble inside a 9-year run
+    lp = np.r_[long_, np.full(11, np.nan), short + 2.0]
+    e = J.code_episodes(yrs, lp, ep)
+    assert e.empty or (e.peak_year < yrs[141]).all()
+    assert (e.attrs["runs_coded"], e.attrs["runs_not_coded"], e.attrs["years_not_coded"]) == \
+        (1, 1, 9)
+    e10 = J.code_episodes(yrs[:10], np.r_[short, short[-1] + 0.01], ep)
+    assert e10.attrs["runs_coded"] == 1
+
+
+def test_country_without_equity_prices_is_excluded_from_the_jst_block(c):
+    from roomtocut.analysis import analysis as A
+    rng = np.random.default_rng(9)
+    panel = D.simulated_inputs(rng)["jst_panel"]
+    gone = sorted(panel.country.unique())[:2]
+    panel.loc[panel.country.isin(gone), "logp_eq"] = np.nan
+    assert J.countries_without_prices(panel) == {g: "no logp_eq observations" for g in gone}
+    out = A.jst_block(panel, c, np.random.default_rng(1), reps=19)
+    assert set(out["excluded_countries"]) == set(gone)
+    assert not out["ind"].country.isin(gone).any()
+    assert out["est"]["by_h"][5]["n"] > 0

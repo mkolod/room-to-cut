@@ -42,6 +42,11 @@ def test_runner_refuses_on_diff_and_config_hash(tmp_path, monkeypatch):
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_bytes(src.read_bytes())
     g = ["git", "-C", str(repo)]
+    # the freeze logged the document hash in the internal decision log; remove it in the clone so that
+    # the "not logged" refusal is exercised
+    doc = R.sha256_bytes((io.ROOT / R.PREREG).read_bytes())
+    dm = repo / "decision_log.md"
+    dm.write_text(dm.read_text().replace(doc, "<sha256 removed in this test>"))
     subprocess.run(g + ["add", "-A"], check=True)
     subprocess.run(g + ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q",
                         "--allow-empty", "-m", "t"], check=True)

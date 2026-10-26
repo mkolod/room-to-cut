@@ -56,41 +56,81 @@ def hp_trend(x: np.ndarray, lam: float) -> np.ndarray:
     return np.asarray(hpfilter(np.asarray(x, dtype=float), lamb=lam)[1])
 
 
-def code_episodes(years: np.ndarray, logp: np.ndarray, ep: dict) -> pd.DataFrame:
-    """Bubble episodes of one country and one asset (JST pp. 9-10).
-
-    z = log real price - HP trend (lambda = ep["hp_lambda"]); elevated years: z > k sd(z), k =
-    ep["overvaluation_sd"], sd over the country's sample; an episode is a maximal run of elevated
-    years; it is a bubble if some year t in it has p_{t+w} - p_t < -c (log points), with
-    w = correction_window_years (3) and c = correction_log (0.15), as in JST.
-    drawdown (for d-bar, E15): 1 - exp(min p over [peak year, end + w] - max p in the episode)."""
-    o = np.argsort(years)
-    years, lp = np.asarray(years)[o], np.asarray(logp, float)[o]
-    ok = ~np.isnan(lp)
-    z = np.full(len(lp), np.nan)
-    z[ok] = lp[ok] - hp_trend(lp[ok], ep["hp_lambda"])
-    sd = np.nanstd(z, ddof=1)
-    elev = z > ep["overvaluation_sd"] * sd
-    w = int(ep["correction_window_years"])
-    cut = float(ep["correction_log"])
-    out = []
-    i = 0
-    n = len(lp)
+def price_runs(years: np.ndarray, logp: np.ndarray) -> list[tuple[int, int]]:
+    """Maximal runs of consecutive calendar years with an observed price, as (first, last)
+    positions in the year-sorted arrays."""
+    years, lp = np.asarray(years), np.asarray(logp, float)
+    runs, i, n = [], 0, len(lp)
     while i < n:
-        if not elev[i]:
+        if np.isnan(lp[i]):
             i += 1
             continue
         j = i
-        while j + 1 < n and elev[j + 1]:
+        while j + 1 < n and not np.isnan(lp[j + 1]) and years[j + 1] == years[j] + 1:
             j += 1
-        corr = [t for t in range(i, j + 1) if t + w < n and lp[t + w] - lp[t] < -cut]
-        if corr:
-            k = i + int(np.nanargmax(lp[i:j + 1]))
-            dd = 1 - np.exp(np.nanmin(lp[k:min(n, j + w + 1)]) - lp[k])
-            out.append({"start": int(years[i]), "end": int(years[j]),
-                        "peak_year": int(years[k]), "drawdown": float(dd)})
+        runs.append((i, j))
         i = j + 1
-    return pd.DataFrame(out, columns=["start", "end", "peak_year", "drawdown"])
+    return runs
+
+
+def code_episodes(years: np.ndarray, logp: np.ndarray, ep: dict) -> pd.DataFrame:
+    """Bubble episodes of one country and one asset (JST pp. 9-10).
+
+    Each contiguous run of observed prices is detrended on its own and never across a gap (author
+    decision 2026-10-26, after tag v1 and before tag v2): z = log real price - HP trend of the run
+    (lambda = ep["hp_lambda"]). Runs shorter than ep["min_run_years"] (10) are not coded: their
+    years get no bubble coding. Elevated years: z > k sd(z), k = ep["overvaluation_sd"], sd over
+    the country's coded runs (JST's country-specific sd); an episode is a maximal run of elevated
+    years within a price run; it is a bubble if some year t in it has p_{t+w} - p_t < -c (log
+    points, t + w inside the price run), w = correction_window_years (3), c = correction_log
+    (0.15), as in JST. drawdown (for d-bar, E15): 1 - exp(min p over [peak year, end + w], inside
+    the price run, - max p in the episode). A series with no observed price gives no episode.
+    The result's attrs hold the counts of coded and uncoded runs and of uncoded years."""
+    o = np.argsort(years)
+    years, lp = np.asarray(years)[o], np.asarray(logp, float)[o]
+    cols = ["start", "end", "peak_year", "drawdown"]
+    runs = price_runs(years, lp)
+    m = int(ep["min_run_years"])
+    coded = [r for r in runs if r[1] - r[0] + 1 >= m]
+    short = [r for r in runs if r[1] - r[0] + 1 < m]
+    info = {"runs_coded": len(coded), "runs_not_coded": len(short),
+            "years_not_coded": int(sum(b - a + 1 for a, b in short))}
+    z = np.full(len(lp), np.nan)
+    for a, b in coded:
+        z[a:b + 1] = lp[a:b + 1] - hp_trend(lp[a:b + 1], ep["hp_lambda"])
+    out = []
+    if np.count_nonzero(~np.isnan(z)) >= 2:
+        sd = np.nanstd(z, ddof=1)
+        elev = z > ep["overvaluation_sd"] * sd
+        w = int(ep["correction_window_years"])
+        cut = float(ep["correction_log"])
+        for a, b in coded:
+            i = a
+            while i <= b:
+                if not elev[i]:
+                    i += 1
+                    continue
+                j = i
+                while j + 1 <= b and elev[j + 1]:
+                    j += 1
+                corr = [t for t in range(i, j + 1) if t + w <= b and lp[t + w] - lp[t] < -cut]
+                if corr:
+                    k = i + int(np.argmax(lp[i:j + 1]))
+                    dd = 1 - np.exp(np.min(lp[k:min(b, j + w) + 1]) - lp[k])
+                    out.append({"start": int(years[i]), "end": int(years[j]),
+                                "peak_year": int(years[k]), "drawdown": float(dd)})
+                i = j + 1
+    res = pd.DataFrame(out, columns=cols)
+    res.attrs.update(info)
+    return res
+
+
+def countries_without_prices(panel: pd.DataFrame, var: str = "logp_eq") -> dict:
+    """Countries whose price series has no observation at all; they are excluded from the JST
+    panel (author decision 2026-10-26, after tag v1 and before tag v2: in R6, Canada and Ireland
+    have no equity price data)."""
+    has = panel.groupby("country")[var].apply(lambda s: bool(s.notna().any()))
+    return {c: f"no {var} observations" for c in has.index[~has.to_numpy()]}
 
 
 def credit_delta(peaks: pd.DataFrame, panel: pd.DataFrame, var: str = "loans_gdp") -> pd.Series:

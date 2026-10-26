@@ -16,16 +16,25 @@ Code:
 - `src/roomtocut/analysis/analysis.py` (`run_all`, "A")
 - `src/roomtocut/analysis/dryrun.py` (simulation, "D")
 - `src/roomtocut/analysis/run.py` (real-data runner)
-- `src/roomtocut/ingest/room_to_cut.py` (the Shiller pull for d<sub>2000</sub>; the DFA pull)
+- `src/roomtocut/ingest/room_to_cut.py` (the Shiller pull for d<sub>2000</sub>; the DFA pull; after the
+  freeze, the pulls of the section 15 series read by the loaders)
+- `src/roomtocut/analysis/load.py` (real-data loaders, written after the `prereg-v1` freeze
+  and frozen under `prereg-v2`; section 15 below)
 - `src/roomtocut/analysis/cpu.py` (pinning to the measured core set)
 - `config/prereg.yaml` (every number fixed in advance)
 - `setup/frbus.sh`, `models/frbus/requirements.txt` (the FRB/US venv)
 
 ## 1. Blinding and freezing (§0)
 
-- **Guarded loader.** `A.load(real=True)` raises `PermissionError` unless the tag `prereg-v1`
-  exists. The real-data loaders are written after the freeze. The series ids are fixed in the
-  config, so writing the loaders involves no choices.
+- **Guarded loader.** `A.load(real=True)` raises `PermissionError` unless the tag `A.TAG` exists.
+  The design was frozen under `prereg-v1`; the real-data loaders were written after it and
+  are frozen under `prereg-v2`, which differs from v1 only by the loaders, their ingest code,
+  their tests, the tag constant, the config's Z.1 block (the step "lines fixed in the config at
+  ingestion" of §4.2) and the docs that describe them (author decision 2026-10-26). Once the tag
+  exists, `A.load` returns `load.load_real(c)` (section 15). Writing the loaders met five
+  choices that neither the preregistration nor the config fixed (O1–O5); the author decided them
+  on 2026-10-26, after tag v1 and before tag v2, with no outcome seen (end of section 15). A
+  future undecided step would raise `load.OpenItem`.
 - **Runner.** `run.check_frozen` refuses unless all of these hold:
   - the tag exists;
   - the frozen paths have no diff against the tag. They are every module of this paper, `utils/io.py`, the
@@ -44,9 +53,11 @@ Code:
   hook, `inp["jst_ind_dryrun"]`: it feeds planted peak indicators so the simulated local
   projections have known effects. The runner never passes it.
 - **Tests:**
-  - `tests/unit/test_run.py`: tag not yet created; loader refuses; runner refuses before the
-    tag; frozen paths cover every module of this paper; a throwaway clone with the tag refuses when the
-    document hash is not logged and when the config changes.
+  - `tests/unit/test_run.py`: tag (`A.TAG`, now `prereg-v2`) not yet created; loader
+    refuses; runner refuses before the tag; frozen paths cover every module of this paper (`load.py`
+    included); a throwaway clone with the tag refuses when the document hash is not logged (the
+    clone's copy of the internal decision log has the hash logged at the v1 freeze removed) and when the
+    config changes.
   - `tests/unit/test_cpu.py`: the core set is within the limit; `pin` sets the affinity and
     the thread variables in a child process; it refuses more than 12 cores; the runner's `main`
     and the dry run's `main` call it first (the runner is stopped right after, never run).
@@ -318,12 +329,24 @@ Code:
 ## 11. JST local projections (§9)
 
 - **Peaks.** `J.bb_peaks`: annual Bry–Boschan on real GDP per capita.
+- **Excluded countries.** `J.countries_without_prices`: a country with no equity price
+  observation at all is excluded from the JST panel before peaks, episodes and projections, and
+  `A.jst_block` records it with the reason (`excluded_countries` in the results). On R6 this
+  removes Canada and Ireland, so the projections use 16 countries (author decision 2026-10-26,
+  after tag v1 and before tag v2, no outcome seen).
 - **Episodes.** `J.code_episodes`:
-  - HP trend with λ = 100 (two-sided) and a country-specific sd;
-  - an episode is a run of years more than 1 sd above trend;
-  - it is a bubble if p<sub>t+3</sub> − p<sub>t</sub> < −0.15 from some year of the episode;
+  - each contiguous run of observed prices (`J.price_runs`) is HP-filtered on its own, never across
+    a gap (λ = 100, two-sided); runs shorter than `jst.episodes.min_run_years` = 10 are not coded
+    (their years get no bubble coding) and `A.jst_block` reports the counts of coded and uncoded
+    runs and uncoded years by asset (`price_runs`) (author decision 2026-10-26, after tag v1 and
+    before tag v2);
+  - the sd is country-specific, over the country's coded runs (one run: as before);
+  - an episode is a run of years more than 1 sd above trend, inside one price run;
+  - it is a bubble if p<sub>t+3</sub> − p<sub>t</sub> < −0.15 from some year of the episode, with
+    t + 3 in the same price run;
   - drawdown runs from the episode's highest price to the lowest price within 3 years after the
-    episode ends, which gives d̄ (E15).
+    episode ends, inside the price run, which gives d̄ (E15);
+  - a series with no observation gives no episode (no error).
 - **Credit split.** `J.credit_delta`: the change per year in loans/GDP over the expansion before
   the peak, compared with the country's mean.
 - **Linking.** `J.peak_indicators`: a peak carries a bubble if an episode overlaps its preceding
@@ -364,7 +387,9 @@ Code:
     - recovery in a 60-country panel;
     - the joint covariance diagonal equals CR1;
     - DK runs;
-    - episode coding;
+    - episode coding; an all-missing series gives no episode; a planted level jump across a gap
+      gives the same episodes as coding the two segments separately; a run under 10 years is not
+      coded; a country without equity prices is excluded from `A.jst_block`;
     - Bry–Boschan dating;
   - `tests/crosscheck/test_fixest.py`: R fixest reproduces both contrasts as linear
     combinations of its estimates, with SEs from its full clustered covariance;
@@ -400,6 +425,160 @@ placeholder DFA equity shares. The results and run times are in
 - Papers were read for the decided parameters and the spread mapping (§0.2).
 - The DFA file was pulled on 2026-10-26; only its file names, column names, group labels,
   definitions and date range were read (author decision 2026-10-26; §0.2).
+
+## 15. Real-data loaders (after the freeze; frozen under `prereg-v2`)
+
+`roomtocut.analysis.load` ("L") builds every input of `A.run_all` with the structure of
+`D.simulated_inputs` (`L.INPUT_KEYS`; the dry-run hook `jst_ind_dryrun` is never set). Raw files
+come from `python -m roomtocut.ingest.room_to_cut <source>` (data/raw/<source>/2026-10-26/); `L.checked`
+refuses a file whose sha256 is not in data/provenance.jsonl. The API keys are sent as request
+parameters only; the logged URLs have no key, and the BEA UserID that BEA echoes in its response is
+replaced before the file is written.
+
+- **Cut-off (§0.1, step 4).** The last BEA third estimate published before the tag (2026-10-26):
+  the GDP third estimate for 2026Q2, published 2026-09-30, read from BEA's full-year release
+  schedule (archived as `bea_release_schedule`; the next GDP release is the 2026Q3 advance estimate,
+  2026-10-29). `L.CUTOFF`: BEA series as published on 2026-09-30 (ALFRED real-time date; the BEA
+  API table note "LastRevised: September 30, 2026"); other FRED series as published on 2026-10-25,
+  the last day before the tag. `end` = 2026Q2 (the last quarter of the data; read as "the last
+  quarter before the freeze" for A<sub>AI</sub>, W<sub>0</sub> and the DFA shares) and
+  `frbus_start` = 2026Q3 (config `frbus.start: first_quarter_after_cutoff`).
+- **`L.nipa`.** E (Y034RC1Q027SBEA), S (B985RC1Q027SBEA), Y (GDP), `enduse_imp`
+  (B852RC1Q027SBEA), `comp_inv` (B935RC1Q027SBEA) from FRED/ALFRED, billions SAAR; `dc` (LA001282)
+  and `w003` (W003RC) from BEA Table 5.4.5U (the quarterly underlying-detail table; Table 5.4.5
+  is annual only), converted from millions to billions with BEA's UNIT_MULT so that they share
+  GDP's units. Quarters 1985Q1 (the earliest H1 window) to 2026Q2; `dc` from 2020Q1. Same columns
+  as `D.synthetic_nipa`.
+- **`L.io_tables`.** The final-use column F02E (config `imports.io.final_use_column`) of the use
+  table before redefinitions at producers' prices (total use) and of the import matrix before
+  redefinitions (imported use), for every commodity: summary 1997–2023, detail 2017. Long format
+  as `D.synthetic_io` (year, table, level, commodity, user, value) plus `reported`. Detail tables
+  label the column F02E00 (same title, "Nonresidential private fixed investment in equipment");
+  BEA's blank and "..." cells are zero ("Selected data with zero values are not shown"). The
+  import matrices are static BEA files, not the BEA API: the API's InputOutput dataset has no
+  import matrices.
+- **`L.hs_monthly`.** Monthly GEN_VAL_MO, total for all countries, for the six codes of
+  `imports.hs.codes_main`, 2010-01 on, as `D.synthetic_hs` (month, hs, value). `value` =
+  GEN_VAL_MO × 4 / 10<sup>9</sup>, billions of dollars at an annual rate, so that the quarterly sum
+  in `S.hs_quarterly` is in E's units and `S.mu_ratio` is imports over investment in the same
+  quarter (not seasonally adjusted, as the config's "GEN_VAL_MO, summed to quarters").
+- **`L.dfa_equity_shares`.** The frozen `S.dfa_equity_shares` on the `fed_dfa` pull, quarter
+  2026:Q2, column `wealth.dimaggio_gradient.dfa_column`.
+- **`L.policy`.** i0 = midpoint and i0_upper = upper limit of the target range in force on
+  2026-10-25 (DFEDTARL, DFEDTARU), the range set at the last FOMC meeting before the freeze;
+  `L.rstar`: both cases of `rules.rstar` take the US one-sided HLW r* at the final data point
+  (2026Q2) of the last vintage before the freeze (O5). **The two cases coincide by construction:**
+  the workbook publishes one-sided estimates only, and at the final data point a two-sided
+  (Kalman-smoothed) estimate equals the one-sided (filtered) one.
+- **`L.bench`.** Σ 100 (GDPC1 − GDPPOT)/GDPPOT over 2009Q1–2015Q4 (`L.bench_cum_gap`; GDPC1 as
+  published 2026-09-30, GDPPOT as published 2026-10-25) and Σ (UNRATE − NROU) in pp-quarters, with
+  UNRATE taken to quarters as the mean of its three months (O4).
+- **`L.z1`.** Config `z1` (O2, O3): W<sub>0</sub>/Y = Z.1 LM153064475.Q (table S1M.e.b, line 15,
+  households and nonprofits, directly and indirectly held corporate equities; millions, read in
+  billions) in 2026Q2 over nominal GDP SAAR in 2026Q2; the 2000–02 loss = W(2000Q1) − min W over
+  2000Q1–2003Q4, over GDP SAAR in 2000Q1. Ratios, not percent. Z.1 (households and nonprofits)
+  is the headline W<sub>0</sub>; the DFA (households only) serves the gradient sensitivity only.
+- **`L.jst_panel`.** `L.read_jst` checks the R6 file (sha256 prefix of the config, 18 countries,
+  1870–2020, the columns needed); the panel follows JST (2015) (O1; `L.JST_MAP`, pages of NBER WP
+  21486; [unverified] where the paper does not say):
+
+  | Panel column | From R6 | JST (2015) |
+  |---|---|---|
+  | y | 100 log `rgdpbarro` | "100 times the log of output per capita", p. 20; series not named; controls from Maddison and Barro–Ursúa, fn. 2, p. 3 [unverified: `rgdpbarro`] |
+  | `gdppc_growth` | 100 Δ log `rgdpbarro` | "the growth rate of real GDP per capita", p. 24 [unverified: log difference] |
+  | `invpc_growth` | 100 Δ log(`iy` × `rgdpbarro`) | "the growth rate in investment per capita", p. 24 [unverified: R6 has no real investment] |
+  | `cpi_inflation` | 100 Δ log `cpi` | "the CPI inflation rate", p. 24 [unverified: log difference] |
+  | `short_rate` | `stir` | "usually measured as the 3-month rate on government securities", p. 24 |
+  | `long_rate` | `ltrate` | "usually measured as the 5-year rate on government securities", p. 24 [unverified: R6 maturity] |
+  | `ca_gdp` | 100 `ca`/`gdp` | "the current account to GDP ratio", p. 24 [unverified: percent; a rescaled control leaves the other coefficients unchanged] |
+  | `loans_gdp` | `tloans`/`gdp` | total loans to the nonfinancial private sector by the banking sector, ratio to GDP, Figure 1 notes p. 5, Table 1 p. 4 |
+  | `logp_hp` | log(`hpnom`/`cpi`) | "Nominal house price index divided by consumer price index", Figure 2 notes, p. 7 |
+  | `logp_eq` | log of the index cumulated from `eq_capgain`, minus log `cpi` | "Nominal equity price index divided by consumer price index", Figure 3 notes, p. 8 [unverified: R6 has no index level; a gap in `eq_capgain` breaks the level, no interpolation, a new run starts at level 1] |
+
+  The WP's appendix covers house prices only (Table 8, p. 34); the series above are from the text
+  and figure notes. Growth rates are differences of consecutive years within a country.
+- **`L.load_real`.** Runs every loader; any `OpenItem` would make it refuse as a whole, so the
+  runner cannot start on partial inputs. It now returns every input.
+- **Tests** (`tests/unit/test_load.py`; schema, counts, coverage, ids, vintages and
+  missingness only, never values; the real-data tests skip where the raw pulls are absent):
+  - structure: `::test_input_keys_match_the_dry_run`, `::test_cutoff_constants`;
+  - cut-off: `::test_cutoff_is_the_last_third_estimate_before_the_tag` (on the archived schedule),
+    `::test_fred_pulls_are_the_cutoff_vintages`, `::test_bea_structures_table_is_the_cutoff_release`;
+  - provenance and secrets: `::test_checked_refuses_a_file_not_logged`,
+    `::test_bea_userid_is_removed_before_saving`, `::test_raw_pulls_and_provenance_hold_no_api_key`;
+  - `L.nipa`: `::test_nipa_schema_coverage_and_missingness` (columns of the dry run, 1985Q1–2026Q2,
+    166 quarters, no gaps, `dc` from 2020Q1);
+  - `L.io_tables`: `::test_io_tables_schema_years_codes_and_missingness` (27 summary years, the
+    summary code 334 reported in both tables every year, the seven detail codes present; 334413 is
+    blank, i.e. zero, in column F02E of both the 2017 use table and import matrix, all other detail
+    cells reported);
+  - `L.hs_monthly`: `::test_hs_monthly_schema_and_coverage` (six codes, 200 months each,
+    2010-01–2026-08, no missing or negative values);
+  - `L.dfa_equity_shares`: `::test_dfa_shares_have_the_config_groups`;
+  - `L.policy`: `::test_target_range_upper_limit_is_the_published_figure` (the only value check:
+    the upper limit equals 4.00, the figure for 25 October 2026 already listed in §0.2),
+    `::test_hlw_vintage_and_rstar_cases_coincide` (the two r* cases are equal),
+    `::test_policy_and_bench_schema`;
+  - `L.bench_cum_gap`: `::test_bench_cum_gap_formula_on_planted_series` (planted 2% gap);
+  - `L.z1`: `::test_z1_schema_and_config_line`;
+  - `L.jst_panel`: `::test_jst_file_is_r6`, `::test_equity_level_breaks_at_gaps` (planted capital
+    gains), `::test_jst_panel_schema_and_missingness` (the dry-run columns, 18 × 151 rows, no
+    infinite values, `logp_eq` missing throughout for Canada and Ireland only);
+  - `L.load_real`: `::test_load_real_returns_every_input_with_the_dry_run_types`.
+
+**Decided by the author (2026-10-26, after tag v1 and before tag v2, no outcome seen).**
+
+- **O1, JST panel:** follow JST (2015); where it is silent, the proposal (table above).
+- **O2, W<sub>0</sub>:** Z.1 LM153064475.Q in 2026Q2 over 2026Q2 GDP SAAR; written into the config
+  (`z1`), the step §4.2 describes ("lines fixed in the config at ingestion").
+- **O3, 2000–02 loss:** the same line; trough searched over 2000Q1–2003Q4; over 2000Q1 GDP SAAR
+  (config `z1.loss2000`).
+- **O4:** UNRATE to quarters as the mean of the three months.
+- **O5:** both r* cases at the one-sided HLW 2026Q2 value, the final data point confirmed as the r*
+  quarter; the cases coincide by construction. No deviation.
+
+**Found while finishing the loaders; decided by the author 2026-10-26 (after tag v1, before tag
+v2, no outcome seen) and implemented in `jst` and `A.jst_block` (section 11).**
+
+- R6 has no equity data for Canada and Ireland (`eq_capgain`, `eq_tr`, `eq_dp`, `eq_div_rtn` are
+  empty). The old `J.code_episodes` failed on a country with no price observation. Now a country
+  with no equity price observation is excluded from the JST panel by a general rule and recorded;
+  on R6 it removes exactly Canada and Ireland (`tests/unit/test_load.py`).
+- `eq_capgain` has interior gaps for Japan (1946–47), the Netherlands (1918–49), Portugal
+  (1988–2004) and Switzerland (1926–59), and house prices have gaps too. The old coder HP-filtered
+  across gaps, joining runs at an arbitrary level. Now each run is coded on its own and runs under
+  10 years are not coded.
+- **Shape check without outcomes** (`tests/unit/test_shape.py`): a synthetic panel with the
+  real panel's country-year rows and missingness mask, filled with simulated values, runs through
+  `A.jst_block` (episodes and local projections; also once with the config's 999 bootstrap
+  replications), and a synthetic input with the real ids and missingness of every input runs
+  through `A.run_all` with the rules family (H1, JST, grid, draws, rules, sensitivities on three
+  cells). On the real mask, 20 equity and 21 house-price runs are coded and none is shorter than
+  10 years.
+- **FRB/US and NK at the real start** (`tests/unit/test_frbus_start.py`, skipped without
+  `.venv-frbus`): with the dry run's unit shocks and synthetic inputs (no real D, μ, W<sub>0</sub>
+  or r*), at `frbus_start` = 2026Q3 on LONGBASE the baseline is reproduced, the bound run equals the
+  no-bound run before the floor binds and when it never binds, the learning and MCE models solve,
+  the 5 × 5 credit basis is finite and of full rank, and `run_all` with the NK and FRB/US families
+  completes on two cells with no failed pair. The floor holds to 10<sup>−6</sup> pp: at 2026Q3 three
+  quarters sit between 10<sup>−9</sup> and 10<sup>−6</sup> pp below it (solver precision; at 2040Q1
+  none), so check 5's strict 10<sup>−9</sup> floor criterion fails at 2026Q3; `P.spell` counts the
+  floor within 10<sup>−6</sup>, so the spell is unaffected. In the NK model only the H4a learning
+  runs failed, in the cell with w = 1 and a 12-quarter reversal, as in the dry run. Frozen logic not
+  changed.
+- Dry-run checks: check 1 (Monte Carlo of the projections) uses planted peak indicators and not
+  the episode coder, so it is unaffected and was not re-run; check 2 (planted episodes on one
+  150-year run with no gap) codes the same as before and still passes
+  (`test_jst.py::test_episode_coding_finds_planted_peaks`). The dry-run README is unchanged.
+
+**Readings stated for confirmation (implemented).** The HS units (× 4 / 10<sup>9</sup>) and the
+NIPA structures units (millions to billions) follow from the ratios being of like quantities; the
+import matrices come from BEA's static files although E14 named the API (the API lacks them; same
+BEA tables); F02E00 is read as F02E; blank cells are zero, as BEA states; `end` = 2026Q2 is used
+for A<sub>AI</sub>, W<sub>0</sub> and the DFA shares; the target range is the one in force on
+2026-10-25. Not loaded because the frozen code does not read them: the Census Value Put in Place
+data-centre cross-check (§4.1), the SEP longer-run alternative for r* (§5.2), ACM and Kim–Wright
+term premia, and the expectations series.
 
 ## Open items
 

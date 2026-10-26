@@ -1,7 +1,8 @@
 """The pre-registered analysis on the REAL inputs (preregistration/room_to_cut.md).
 
 Refuses to run unless (section 0, step 5):
-  1. the tag prereg-v1 exists;
+  1. the tag prereg-v2 exists (analysis.TAG: the prereg-v1 design plus the real-data
+     loaders);
   2. the frozen paths (analysis code, measure code, worker, config, preregistration, FRB/US
      requirements) have no diff against the tag;
   3. the sha256 of config/prereg.yaml equals that of the config blob at the tag, and the sha256
@@ -36,6 +37,7 @@ FROZEN_PATHS = ["src/roomtocut/analysis/analysis.py", "src/roomtocut/analysis/po
                 "src/roomtocut/analysis/jst.py", "src/roomtocut/analysis/run.py",
                 "src/roomtocut/analysis/frbus_worker.py", "src/roomtocut/analysis/dryrun.py",
                 "src/roomtocut/measure/shock.py", "src/roomtocut/utils/io.py",
+                "src/roomtocut/analysis/load.py",
                 "models/frbus/requirements.txt", CONFIG, PREREG]
 DEVIATIONS: dict = {}   # k -> function(inputs, cfg) -> dict, added only with a logged deviation
 

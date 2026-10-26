@@ -2,7 +2,8 @@
 
 `run_all(inp, c)` produces every pre-specified estimate from inputs: simulated or placeholder ones
 in the dry run (roomtocut.analysis.dryrun), the real ones only after the freeze
-(roomtocut.analysis.run; `load(real=True)` refuses before the prereg-v1 tag exists).
+(roomtocut.analysis.run; `load(real=True)` refuses before the prereg-v2 tag exists: v1 froze
+the design, v2 adds only the real-data loaders, roomtocut.analysis.load).
 
 Inputs (dict):
   nipa         quarterly DataFrame (PeriodIndex): E, S, Y, enduse_imp, comp_inv, dc, w003
@@ -43,7 +44,7 @@ from roomtocut.analysis import policy as P
 from roomtocut.measure import shock as S
 from roomtocut.utils import io
 
-TAG = "prereg-v1"
+TAG = "prereg-v2"
 
 
 def cfg() -> dict:
@@ -52,21 +53,25 @@ def cfg() -> dict:
 
 
 def frozen() -> bool:
-    """Section 0, step 4: True once the prereg-v1 tag exists."""
+    """Section 0, step 4: True once the tag TAG exists (prereg-v2: the design frozen under
+    prereg-v1 plus the real-data loaders)."""
     out = subprocess.run(["git", "tag", "--list", TAG], cwd=io.ROOT, capture_output=True,
                          text=True, check=True).stdout
     return TAG in out.split()
 
 
 def load(c: dict, real: bool = False) -> dict:
-    """Section 0: real inputs exist only after the freeze. Before it this refuses; the dry run
-    builds simulated inputs instead. The real loaders are written after the freeze, as a logged
-    step of the run (section 15 series ids are fixed in the config)."""
+    """Section 0: real inputs are read only once the tag exists. Before it this refuses; the dry
+    run builds simulated inputs instead. The real-data loaders (roomtocut.analysis.load) were
+    written after the prereg-v1 freeze and are frozen under prereg-v2 (the internal decision log,
+    "2026-10-26: The paper, real-data loaders before tag v2"); they return the structure of
+    dryrun.simulated_inputs and refuse while an author item is open."""
     if not real:
         raise ValueError("before the freeze only simulated inputs are used (dryrun)")
     if not frozen():
         raise PermissionError(f"real this paper series are read only after the {TAG} tag exists")
-    raise NotImplementedError("real-data loaders are added after the freeze (section 0, step 4)")
+    from roomtocut.analysis import load
+    return load.load_real(c)
 
 
 # --- 1. H1 -------------------------------------------------------------------------------------
@@ -143,16 +148,25 @@ def jst_block(panel: pd.DataFrame, c: dict, rng, reps: int | None = None,
     """Section 9: peaks, bubble episodes (equity, housing), credit split, local projections, the
     contrast test (5% and alpha / L), d-bar_JST. ind_override (dry run only) supplies planted
     peak indicators so that the simulated paths have known effects; episodes are still coded on
-    the simulated prices for d-bar. The real run never passes it (run)."""
+    the simulated prices for d-bar. The real run never passes it (run).
+    Countries with no equity price observation are excluded from the panel and recorded
+    (J.countries_without_prices; author decision 2026-10-26, after tag v1 and before tag v2);
+    price runs shorter than the config minimum are not coded and counted (J.code_episodes)."""
     cj = c["jst"]
+    excluded = J.countries_without_prices(panel, "logp_eq")
+    panel = panel[~panel.country.isin(list(excluded))].reset_index(drop=True)
     peaks = J.bb_peaks(panel)
-    eps = {}
+    eps, runs = {}, {}
     for a in ("eq", "hp"):
         rows = []
+        cnt = {"runs_coded": 0, "runs_not_coded": 0, "years_not_coded": 0}
         for cc, g in panel.groupby("country"):
             e = J.code_episodes(g.year.to_numpy(), g[f"logp_{a}"].to_numpy(), cj["episodes"])
+            for k in cnt:
+                cnt[k] += e.attrs[k]
             rows.append(e.assign(country=cc))
-        eps[a] = pd.concat(rows, ignore_index=True)
+        eps[a] = pd.concat([r for r in rows if len(r)] or rows[:1], ignore_index=True)
+        runs[a] = cnt
     delta = J.credit_delta(peaks, panel)
     ind = J.peak_indicators(peaks, eps, delta) if ind_override is None else ind_override
     est = J.lp_estimate(panel, ind, cj, rng=rng, reps=reps)
@@ -162,7 +176,8 @@ def jst_block(panel: pd.DataFrame, c: dict, rng, reps: int | None = None,
             "reject_per_look": r5["p_diff_wcr"] < cj["inference"]["alpha_per_look"],
             "published_5y": cj["inference"]["published_5y"]}
     return {"est": est, "test": test, "dbar": J.mean_drawdown(eps["eq"]),
-            "n_peaks": len(peaks), "n_eq_episodes": len(eps["eq"]), "ind": ind}
+            "n_peaks": len(peaks), "n_eq_episodes": len(eps["eq"]), "ind": ind,
+            "excluded_countries": excluded, "price_runs": runs}
 
 
 # --- 3. grid and draws -------------------------------------------------------------------------
@@ -711,7 +726,8 @@ def run_all(inp: dict, c: dict, draws: int | None = None, n_jobs: int = 1, model
     t = time.time()
     jst = jst_block(inp["jst_panel"], c, rng, jst_reps, inp.get("jst_ind_dryrun"))
     res["JST"] = {"by_h": jst["est"]["by_h"], "test": jst["test"], "dbar": jst["dbar"],
-                  "n_peaks": jst["n_peaks"], "n_eq_episodes": jst["n_eq_episodes"]}
+                  "n_peaks": jst["n_peaks"], "n_eq_episodes": jst["n_eq_episodes"],
+                  "excluded_countries": jst["excluded_countries"], "price_runs": jst["price_runs"]}
     res["timing"]["jst"] = time.time() - t
     inp = {**inp, "dbar": jst["dbar"]}
     cells = S.resolve_grid(c["grid"], h1["_rows"][0]["rho2001"], c["d2000"]["value"])
