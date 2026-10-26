@@ -5,9 +5,15 @@
 > file. File, module and tag names follow this repository, and this
 > paper's internal number and two comparison figures from a third-party file are left out. No hypothesis, rule, threshold or date differs. `FROZEN_MAP.tsv` gives the sha256 of the original.
 
-**Status: Draft for the author, not approved.** Open items are marked [E#] and listed in the
-appendix with a proposed option and an alternative. Nothing in this document was chosen after
-looking at outcomes; section 0.2 lists everything that has been seen.
+**Status: frozen (tag `prereg-v1`; author's go-ahead 2026-10-26).** The author decided E1–E15 on 2026-10-25 (appendix):
+E12 as the alternative (no Holm on model-based verdicts), the rest as proposed. d<sub>2000</sub> was
+filled from a cited source and the JST definition and specification were checked against the paper
+before the freeze (sections 3 and 9; [internal decision log], "checked before freeze"). The author decided
+the open implementation items on 2026-10-25 before the freeze ([internal decision log], "author decision
+2026-10-25, before freeze") and eight more on 2026-10-26 ("author decision 2026-10-26, before
+freeze"): among them, the spread channel is driven by the equity drawdown and the loss dimension
+is dropped, so the grid has 108 cells. Nothing in this document was chosen after looking at
+outcomes; section 0.2 lists everything that has been seen.
 
 Sources of design rules: [internal planning notes, econometrics rules
 (ES), revisit rules (RP) and decision log]. Background: [internal note on Krugman's argument] (KN),
@@ -76,6 +82,41 @@ Allen–Soto–Thieu's 1.18/0.73 pp and 0.75/0.14 pp [secondary]; the St. Louis 
 0.81 pp; Furman's 92% [secondary]; the IMF's +0.4% and 1.2% [secondary]; Laubach's 3–4 bp per point
 of debt; the 73 bp convenience yield.
 
+From reading published papers before the freeze (2026-10-25; papers only, no data): JST (2015)
+Tables 5–7, year-5 equity coefficients −3.60/−1.26, −3.69/−2.37 and −1.51/−0.81 (high/low credit),
+house coefficients about −7.5 to −8.5, 140 peaks in their local projections (85 after 1948), 166
+recessions; Shiller (2005): the S&P 500 "fallen by half in real inflation-corrected terms" by March
+2003; IMF WEO April 2003 Box 2.1: US real stock prices −30.8% 2000–02 (annual data); Federal Reserve
+Monetary Policy Report July 2002: Wilshire 5000 40% below its March 2000 peak; Carvalho et al.
+(2020 working-paper version): constant gain posterior mean 0.145 (mode 0.125), switching threshold
+0.029.
+
+From the author decisions of 2026-10-25 (before the freeze):
+- Shiller's monthly US stock market data (ie_data.xls, pulled 2026-10-25), read to compute
+  d<sub>2000</sub> (section 3): the real S&P Composite peaks in August 2000 (highest month of 2000)
+  and reaches its lowest month through 2003 in February 2003, a real fall of 46.8%; for comparison,
+  [two comparison figures from the same file, whose terms of use are not stated, are left out here]. No other part of the file was examined.
+- Papers read for the decided parameters (papers only, no data): Di Maggio, Kermani & Majlesi
+  (2020), Table III MPCs by financial-wealth group (0.233, 0.068, 0.037, 0.027, 0.028); Ball, Leigh
+  & Loungani (2017), US Okun coefficients −0.41, −0.45 and −0.494; Carvalho et al. (CAMA WP
+  25/2020 and CEPR DP13900 v3), Table 1 posterior means (ḡ 0.145, θ̄ 0.029, γ 0.128, Γ 0.891,
+  σ<sub>ε</sub> 0.084, σ<sub>μ</sub> 0.359); the Federal Reserve Board's policy-rule page and
+  Monetary Policy Reports (rule formulas only); for the pending spread mapping, Collin-Dufresne,
+  Goldstein & Martin (2001) Table III (BBB S&P coefficient −0.014), Gilchrist & Zakrajšek (2012)
+  (a 20 bp excess-bond-premium shock lowers GDP by about 0.5% at five quarters), Cúrdia & Woodford
+  (2010) and Elton et al. (2001).
+- FRB/US and NK responses on simulated inputs in the dry run (model properties, recorded in the
+  dry-run README), as before.
+
+From the author decisions of 2026-10-26 (before the freeze):
+- The Distributional Financial Accounts (dfa.zip, pulled 2026-10-26): only the file names, the
+  column names, the wealth-group labels (Bottom50, Next40, Next9, RemainingTop1, TopPt1), the
+  definitions file and the date range (1989Q3–2026Q2). No value was read, computed or printed; the
+  equity shares are computed by the frozen code after the freeze.
+- Collin-Dufresne, Goldstein & Martin (2001), the JF typeset article: Table III, Panel A, the S&P
+  500 coefficients by rating group (AAA −0.016, AA −0.015, A −0.014, BBB −0.014, BB −0.023, B
+  −0.043).
+
 Not seen: any BEA, Census, trade, Z.1, equity, credit, JST, HLW, term-premium or expectations
 series beyond the above; any FRB/US or NK model response to any shock (the FRB/US smoke test in DT
 ran without a shock).
@@ -112,10 +153,10 @@ spell at the bound, and constraints that do not matter are as reportable as thei
 | H3 duration | ΔQ = 0 | Δ<sub>3</sub> = 4 quarters; for gaps, a ratio outside [0.8, 1.25] |
 | H4a de-anchoring, H4b term premium and fiscal space | log ratio = 0 | Δ<sub>4</sub> = log 1.25 |
 
-**Decision rule for H1, H3, H4a, H4b** (Holm-adjusted "p" across these four, section 10; 90%
-uncertainty band from section 10):
-- *Larger detected* or *smaller detected* (H4: *constraint worsens* or *eases*): adjusted p < 0.05;
-  reported with its sign.
+**Decision rule for H1, H3, H4a, H4b** (90% uncertainty band from section 10; no multiple-testing
+adjustment, because these verdicts are model calculations, not sampling tests [E12]):
+- *Larger detected* or *smaller detected* (H4: *constraint worsens* or *eases*): the 90% band
+  excludes zero; reported with its sign.
 - *No difference of practical size:* the 90% band lies inside (−Δ, +Δ).
 - *Inconclusive:* neither.
 
@@ -131,7 +172,10 @@ widened by the new tools (section 5.4).
 
 **Models.** H2–H4 are computed in each model of section 5. The verdict is the common verdict when
 all three model families agree; otherwise it is *inconclusive: the traditions disagree*, and each
-model's verdict is reported (section 8).
+model's verdict is reported (section 8). **H4 (author decision 2026-10-26):** FRB/US carries the
+H4a and H4b verdicts, with the metric unchanged (log ratio). The NK model reports H4 as differences
+of cumulative losses (pp-quarters), with the share of pairs whose log ratio is undefined stated; it
+carries no H4 verdict. The rules have no H4 (no feedback from rates to output).
 
 **How the central claim can fail.** Krugman's argument needs all three links: a shock bigger than
 2000–02 (H1), a cut that does not fit (H2) and a long trap (H3). If H1 is *smaller detected*, or
@@ -152,12 +196,14 @@ to set them.
 | Capex reversal R: share of the net AI investment run-up (section 4.1) that reverses | 0.25, 0.5, ρ<sub>2001</sub>, 1.0 | ρ<sub>2001</sub> = the share of the 1995Q1–2000Q4 run-up lost by the trough, measured identically (section 4.1). Gross BEA figures give about 0.87 (1.06/1.22, KN), seen; the net value is not yet known |
 | Speed: quarters from peak to trough | 4, 8, 12 | 2001: nominal IT investment −17% within the year (Doms 2004); 8 and 12 for slower unwinds |
 | Recovery | flat at the trough for 4 quarters, then linear back to the pre-bust share over 8 quarters | design choice; same in every cell |
-| Equity drawdown on US household equity holdings | 20%, 40%, d<sub>2000</sub> | 40% is Greenwood–Shleifer–You's crash threshold; d<sub>2000</sub> is the published 2000–02 peak-to-trough fall of a broad US index, to be taken from a cited source before the freeze (not in the notes) [E6] |
+| Equity drawdown on US household equity holdings | 20%, 40%, d<sub>2000</sub> = 46.8% | 40% is Greenwood–Shleifer–You's crash threshold; d<sub>2000</sub> is the 2000–02 peak-to-trough real fall of the S&P Composite, computed from Shiller's public monthly real price series (shillerdata.com, ie_data.xls, pulled 2026-10-25, sha256 98a54927…; author decision 2026-10-25): 1 − real price at the monthly trough after the 2000 peak ÷ real price at the 2000 peak, with the peak the highest month of 2000 (August 2000) and the trough the lowest month from the peak through December 2003 (February 2003). Corroborated by Shiller (2005, *Irrational Exuberance*, 2nd ed., Preface, p. xiii): "By the time the S&P 500 reached bottom in March 2003 it had fallen by half in real inflation-corrected terms" [E6] |
 | Financing mix w: weight on the JST high-credit path | 0, 0.5, 1 | 0 = equity-financed (JST low-credit path, "virtually no effect"); 1 = credit-financed (JST high-credit path) |
-| Credit losses on AI-related debt (bonds, private credit, leases) | 0, 5%, 15% of the stock | no published loss rate in the notes; design values, sensitivity only [E6] |
 
-That is 4 × 3 × 3 × 3 × 3 = 324 cells. The equity drawdown is applied over the same quarters as
-the capex reversal.
+That is 4 × 3 × 3 × 3 = **108 cells**. The credit-loss dimension (0, 5%, 15% of the stock of
+AI-related debt) was dropped by author decision 2026-10-26, before the freeze, because no
+published estimate maps credit losses to corporate spreads; the corporate-spread channel is now
+driven by the drawdown (section 5.3). The equity drawdown is applied over the same quarters as the
+capex reversal.
 
 **Weights.**
 - Until [outside input] is frozen and run: **equal weights** over cells. Results under equal weights are
@@ -166,7 +212,7 @@ the capex reversal.
   space nearest to the cell (boundaries at midpoints between adjacent grid values, on each
   dimension; outer cells take the tails). [An outside probability of a bust] multiplies P to give
   an unconditional probability, reported beside the conditional one.
-- If [outside input] does not report a dimension (for example the loss rate), that dimension keeps equal
+- If [outside input] does not report a dimension (for example the financing mix), that dimension keeps equal
   weights.
 
 ## 4. H1: measuring the shock
@@ -213,6 +259,30 @@ D > 0 exactly when the AI run-up exceeds the 1990s run-up. This is the like-for-
 Krugman's claim. Note that the AI boom may still be rising at the cut-off; updates (section 13)
 re-measure it.
 
+**Run-ups above trend (secondary; added by the author 2026-10-25 before the freeze).** The run-ups
+above assume the investment share would have stayed flat without the boom. IT spending trended up
+before both booms, so part of each run-up may be normal growth. The secondary measure takes the
+boom as the gap above a linear trend fitted on the years before each boom:
+
+- T<sub>90</sub>(t): OLS line through A(t) over 1985Q1–1994Q4, extrapolated forward;
+  T<sub>AI</sub>(t): OLS line through A(t) over 2012Q1–2022Q4 (2020 included, as recorded).
+- A<sub>90</sub><sup>T</sup> = A(2000Q4) − T<sub>90</sub>(2000Q4);
+  A<sub>AI</sub><sup>T</sup> = A(last quarter before the freeze) − T<sub>AI</sub>(same quarter).
+- The fall B is unchanged, because the demand shock is the actual fall in spending.
+  ρ<sub>2001</sub><sup>T</sup> = B / A<sub>90</sub><sup>T</sup>, which can exceed 1 if spending
+  fell below trend.
+
+```math
+D^{T} = \rho^{T}_{2001}\,A^{T}_{AI} - B = B\left(\frac{A^{T}_{AI}}{A^{T}_{90}} - 1\right)
+```
+
+So D<sup>T</sup> > 0 exactly when the AI boom above its trend exceeds the 1990s boom above its
+trend. The windows and the linear form are fixed now. The same import-netting variant is used on
+both sides; if the primary BEA input-output variant does not reach back to 1985, variant 3 (end-use
+imports) is used for both trends, and this is stated. Reported: D<sup>T</sup> with its band from
+section 10 and both trend slopes. It carries no verdict (section 10, secondary measures) and is
+shown beside the confirmatory D, with the gap between the two explained.
+
 **Benchmark form [E2].** Proposed: the investment-level fall in pp of GDP, built as above (the
 gross analogue is the "about 1 pp" seen in KN). Doms's −0.4 pp of GDP growth is a growth
 contribution, not a level, and is reported in the prior-art table only.
@@ -237,10 +307,26 @@ Foreign holders are excluded by construction.
 
 **MPC m [E3].** Primary 3.2 cents per dollar per year (Chodorow-Reich–Nenov–Simsek 2021); low case
 1.5 cents (midpoint of Poterba's 1–2 cents), with 1 and 2 cents reported. Sensitivity: the Di
-Maggio–Kermani–Majlesi gradient (23% for the bottom half of wealth, 3% for the top 30%) weighted by
-equity-holding shares from the Fed's Distributional Financial Accounts; this source is not yet in
-DT or config/sources.yaml and would need an entry [E3]. Spending responds over four quarters,
-evenly, from the quarter of the loss.
+Maggio–Kermani–Majlesi gradient weighted by equity-holding shares from the Fed's Distributional
+Financial Accounts (source `fed_dfa`, added 2026-10-26; public domain) [E3]: m = Σ<sub>g</sub>
+share<sub>g</sub> m<sub>g</sub> over the DFA wealth groups, with share<sub>g</sub> the group's share
+of household corporate equities and mutual fund shares in the last quarter before the freeze. The
+gradient (Di Maggio, Kermani & Majlesi 2020, Table III, IV estimates by percentile of
+financial wealth; read in NBER WP 24262, p. 33): 0.233 for the 5th–50th percentile, **0.068 for
+the 50th–70th (the middle 20%)**, and 0.037, 0.027 and 0.028 for the 70th–90th, 90th–95th and
+95th–100th ("about 3 cents for the top 30%"). The DFA groups are by net worth (Bottom 50%, Next
+40%, Next 9%, Top 1%), DKM's by financial wealth; each DFA group takes the population-weighted mix
+of the DKM groups it spans (Bottom 50%: 0.233; Next 40%: half 0.068, half 0.037; Next 9%: 5/9 at
+0.027, 4/9 at 0.028; Top 1%: 0.028). The split of the Next 40% is an assumption; m with the whole
+group at 0.068 and at 0.037 is reported beside it.
+
+**Response form (author decision 2026-10-26, replacing that of 2026-10-25).** The headline follows
+the source: a one-time response within the year. Di Maggio, Kermani & Majlesi (2020) estimate the
+response to a year's capital gain within that year, and their footnote 21 treats a price gain as a
+one-time shock. Each quarter's loss lowers spending by m times the loss in total, spread evenly
+over four quarters from the quarter of the loss. Sensitivity: a lasting flow, in which each
+quarter's loss lowers the annual spending rate by m times the loss, phased in over four quarters,
+for as long as wealth stays lower.
 
 ### 4.3 Credit channel (JST equity versus debt split)
 
@@ -252,11 +338,12 @@ projections on JST R6 (section 9):
 ```
 
 β<sub>h</sub><sup>high</sup> and β<sub>h</sub><sup>low</sup> are the paths of real GDP per capita
-after high- and low-credit equity bubble episodes; w is the grid's financing weight; s scales an
+after high- and low-credit equity bubble episodes, relative to a low-credit peak with no bubble:
+β<sup>high</sup> = β<sup>h</sup> + γ<sub>h</sub><sup>eq,Hi</sup> (including the credit main
+effect) and β<sup>low</sup> = γ<sub>h</sub><sup>eq,Lo</sup> (section 9; author decision 2026-10-25); w is the grid's financing weight; s scales an
 economy-wide JST equity bubble to this bust: s = d / d̄<sub>JST</sub>, with d̄<sub>JST</sub> the
-average peak-to-trough real equity fall in the JST episodes (computed by the frozen code). The
-loss-rate dimension enters only the models' corporate-spread add-factor (sensitivity; section
-5.3). See section 9 for the design problem in scaling.
+average peak-to-trough real equity fall in the JST episodes (computed by the frozen code). See
+section 9 for the design problem in scaling.
 
 ### 4.4 Total demand impulse (secondary)
 
@@ -276,7 +363,11 @@ mainly equity-financed; PA section 5). Reported beside D, with no separate verdi
 - i<sub>0</sub>: midpoint of the target range at the last FOMC meeting before the freeze; the
   upper limit as sensitivity (the plan's 4.00) [E8].
 - i<sub>ELB</sub> = 0.125, the midpoint of the 2008–15 range of 0–0.25 [E8].
-- i<sup>u</sup><sub>t</sub>: the policy rate path with no lower bound. C is the needed cut.
+- i<sup>u</sup><sub>t</sub>: the policy rate path with no lower bound. C is the needed cut,
+  **net of the no-shock path** (author decision 2026-10-25): C = C<sub>gross</sub> −
+  C<sub>noshock</sub>, with C<sub>noshock</sub> = i<sub>0</sub> − min<sub>t</sub> of the policy rate
+  without the shock, because i<sub>0</sub> is not the neutral rate. Gross C and
+  C<sub>noshock</sub> are reported.
 - Δ<sub>tools</sub> = 0 (primary) or 3 pp (Bernanke 2020; section 5.4).
 - Second room definition, reported: neutral nominal rate r* + π* − i<sub>ELB</sub>, the rate the
   Fed returns to (Reifschneider's framing), with r* from HLW and π* = 2.
@@ -294,7 +385,15 @@ i^{rule}_t = r^* + \pi_t + 0.5\,(\pi_t - \pi^*) + \phi_y\, y_t, \qquad i_t = \la
 ```
 
 - φ<sub>y</sub> = 0.5 (Taylor 1993) and 1.0 (balanced approach); non-inertial (λ = 0) and inertial
-  (λ as in FRB/US's inertial rule, read from the model file at the dry run).
+  (λ = 0.85, FRB/US's inertial rule, y_rffintay(3) read from model.xml at the dry run; that rule
+  has φ<sub>y</sub> = 1.0).
+- **Verdict rule (author decision 2026-10-25):** φ<sub>y</sub> 1.0 with λ 0.85 carries the rules
+  family's verdict; the other three variants are reported. This is the "inertial rule" of the
+  Federal Reserve Board's page "Policy Rules and How Policymakers Use Them" (last update
+  2018-03-08): R<sub>t</sub> = 0.85 R<sub>t−1</sub> + 0.15 [r<sup>LR</sup> + π<sub>t</sub> +
+  0.5(π<sub>t</sub> − π*) + (y<sub>t</sub> − y<sup>P</sup><sub>t</sub>)], the balanced-approach rule
+  with smoothing. The Monetary Policy Report's balanced-approach rule has no smoothing and is
+  written with the unemployment gap, 2(u<sup>LR</sup> − u) (MPR July 2026, Box 4, Table A).
 - r*: HLW (2023 model), the last vintage published before the freeze (next release 2026-11-27);
   the SEP longer-run median minus 2 as an alternative. No r* value has been seen.
 - Gap and inflation paths: (i) model-free, y<sub>t</sub> = −(total impulse)<sub>t</sub> with a
@@ -308,10 +407,20 @@ i^{rule}_t = r^* + \pi_t + 0.5\,(\pi_t - \pi^*) + \phi_y\, y_t, \qquad i_t = \la
 - Start: the first quarter after the cut-off; the policy rate at the start is set to i<sub>0</sub>
   with an add-factor if LONGBASE differs.
 - Shocks: add-factors on business equipment and software investment (net impulse) and structures;
-  on household equity wealth (drawdown); on the corporate bond spread (credit losses, sensitivity);
+  on household equity wealth (drawdown); on the corporate bond spread (driven by the drawdown);
   the JST credit term as an investment add-factor sized so the no-bound GDP path at years 1–5
   matches Δy<sup>credit</sup> by least squares. Variable names are fixed in the config at the dry
   run.
+- **The credit impulse is sized once, here** (author decision 2026-10-25): the least-squares fit
+  uses the no-bound runs with the primary rule and VAR expectations, and the identical impulse path
+  enters the NK model (section 5.4) and every sensitivity run. There is no separate NK sizing.
+- **Spread channel (author decision 2026-10-26).** The BBB spread (rbbbp) rises by 1.4 bp per pp
+  of equity drawdown, on the cumulative drawdown path: Collin-Dufresne, Goldstein & Martin (2001),
+  *Journal of Finance* 56(6), Table III, Panel A (all maturities), BBB column, p. 2188, S&P 500
+  return coefficient −0.014 (t = −21.22) in monthly spread changes. Drawdowns of 20%, 40% and
+  d<sub>2000</sub> give 28, 56 and 66 bp. No published estimate maps credit losses to spreads, so
+  the loss dimension is dropped. Caveats: a monthly regression extrapolated to large drawdowns,
+  with VIX and the option smirk held constant, on the S&P 500 rather than household holdings.
 - Policy: inertial Taylor rule (dmpintay) primary, Taylor (dmptay) secondary.
 - Expectations: VAR-based (FRB/US default) primary; model-consistent as sensitivity.
 - No-bound run: rffmin set to −100 (the needed cut C). Bound run: rffmin = i<sub>ELB</sub> (H3).
@@ -319,8 +428,20 @@ i^{rule}_t = r^* + \pi_t + 0.5\,(\pi_t - \pi^*) + \phi_y\, y_t, \qquad i_t = \la
 ### 5.4 (c) Small New Keynesian model with an occasionally binding bound [E9]
 
 - Three-equation NK (IS curve, Phillips curve, inertial Taylor rule with the bound), quarterly,
-  textbook calibration (Galí 2015, chapter 3 values, written into the config before the freeze).
-- The demand impulse enters the IS curve as an exogenous spending path (share of output).
+  textbook calibration (Galí 2015, chapter 3 values, written into the config before the freeze:
+  β 0.99, σ 1, φ 5, α 1/4, ε 9, θ 3/4, φ<sub>π</sub> 1.5, φ<sub>y</sub> 0.5/4), with
+  interest-rate smoothing 0.85 (FRB/US's y_rffintay(3); author decision 2026-10-25; Galí's rule has
+  none, and no smoothing is a sensitivity).
+- The demand impulse enters the IS curve as an exogenous spending path (share of output): the capex
+  and wealth paths plus the credit impulse sized in FRB/US (section 5.3), identical to FRB/US's.
+- The corporate spread (the same drawdown-driven path as in FRB/US) enters the IS curve with
+  Cúrdia & Woodford's weight π<sub>b</sub> = 0.5 (2010; NBER WP 15289, eqs. 1.15 and 1.22): the real
+  rate in the IS curve is i + tp + 0.5·sp − E π′ (author decision 2026-10-26).
+- Unemployment from Okun's law with coefficient −0.41 (author decision 2026-10-26): Ball, Leigh &
+  Loungani (2017), US gap version, Table 1 (annual, 1948–2011). −0.5, the top of their "−0.4 or
+  −0.5", is a sensitivity.
+- Newton iteration limit 200 (econpizza's default is 30; author decision 2026-10-26). Runs that
+  still do not converge are counted and reported.
 - Solver: **econpizza** 0.6.10 (MIT, nonlinear perfect foresight with occasionally binding
   constraints, active). Cross-check: pydsge 0.2.6 (piecewise-linear) on the same model. Dynare 6
   OccBin via Octave only if the author approves the sudo install (about 1 GB; [internal install log]
@@ -343,8 +464,10 @@ sized from a published estimate.
 From the bound runs of each model, in cells where the bound binds:
 - Q: consecutive quarters with the policy rate at i<sub>ELB</sub> (or at i<sub>ELB</sub> − 3 with
   tools).
-- Cumulative output gap: Σ<sub>t</sub> (GDP gap in % of potential) over the episode, minus the same
-  sum in the no-bound run (the cost of the bound) and in total.
+- Cumulative output gap: Σ<sub>t</sub> (GDP gap in % of potential) over the episode (the spell at
+  the bound, as for the 2009–15 benchmark; author decision 2026-10-25), minus the same sum in the
+  no-bound run (the cost of the bound) and in total. The sums over the full horizon are reported
+  beside them, with no verdict.
 - Cumulative unemployment gap: Σ<sub>t</sub> (u<sub>t</sub> − u*<sub>t</sub>) in pp-quarters
   (FRB/US; Okun mapping in the NK model with the coefficient fixed in the config).
 
@@ -362,10 +485,23 @@ against the same cell without the constraint (log ratio, weighted over cells).
 
 ### 7.1 H4a: less anchored expectations
 
-- Long-run inflation expectations follow short-run surprises with a constant gain, as in Carvalho,
-  Eusepi, Moench & Preston (2023); gain value from their paper, read before the freeze (not in the
-  notes) [E11]. In FRB/US, the long-run expectations variable is made adaptive with that gain; in
-  the NK model, the same learning rule replaces rational long-run expectations.
+- Long-run inflation expectations follow short-run surprises with the **endogenous gain-switching
+  rule** of Carvalho, Eusepi, Moench & Preston (2023, AEJ: Macroeconomics 15(1): 1–47) [E11; author
+  decision 2026-10-25]. The AEJ text was not accessible; the rule and numbers are from their CAMA
+  WP 25/2020 (eqs. 12, 14–16; Table 1, p. 16) and CEPR DP13900 v3 (Table 1, p. 17), which agree:
+  the gain is 1/k<sub>t</sub>, with k<sub>t</sub> = k<sub>t−1</sub> + 1 (decreasing gain) while the
+  belief gap is inside the threshold and k<sub>t</sub> = 1/ḡ (constant gain) when it is outside:
+
+```math
+k_t = \begin{cases} k_{t-1} + 1 & \text{if } \left|(1-\gamma)(\Gamma-1)\,\bar\pi_{t-1}\right| \le \bar\theta\,\sigma_\eta \\ 1/\bar g & \text{otherwise} \end{cases}
+```
+
+  with posterior means ḡ = 0.145, θ̄ = 0.029, γ = 0.128, Γ = 0.891 and σ<sub>η</sub> =
+  (0.084² + 0.359²)<sup>½</sup>. Applied to the gap of long-run expectations from target (π̄ taken
+  in their quarterly units), the threshold is 0.45 pp at an annual rate, which matches their text
+  (a switch when expectations leave 2–3%). The gain before the start is ḡ. In FRB/US the long-run
+  expectations variable (ptr) is made adaptive with this gain; in the NK model, the same rule
+  replaces rational long-run expectations. Constant gains of 0.02 and 0.145 are sensitivities.
 - Starting gap of long-run expectations above 2%: 0, 0.5 and 1.0 pp (design values, not from the
   seen Cleveland and Michigan figures).
 - The rule responds to inflation as written, so cuts are smaller when expectations drift up
@@ -400,37 +536,55 @@ after the run.
 
 ## 9. Regressions: local projections on JST
 
-**Bubble episodes.** As defined in Jordà, Schularick & Taylor (2015): real equity prices above
-trend by more than one standard deviation, followed by a correction of more than 15% within three
-years; high credit if private credit growth during the episode is above its mean. The definition
-is checked against the paper before the freeze [unverified]; it is written into the config and
-applied by code to R6 without looking at outcomes.
+**Bubble episodes.** As defined in Jordà, Schularick & Taylor (2015), "Leveraged bubbles",
+*Journal of Monetary Economics* 76(S): S1–S20 (NBER WP 21486; pages of the WP), checked against the
+paper before the freeze, for equity and house prices alike (JST pp. 9–10): log real prices more
+than one country-specific standard deviation above a country-specific Hodrick–Prescott trend
+(λ = 100, annual); a run of such years is an episode; it is a bubble if, from some year t of the
+episode, p<sub>t+3</sub> − p<sub>t</sub> < −0.15 log points. A peak carries a bubble if a bubble
+episode overlaps the expansion before it (JST p. 13). High credit (δ = 1): bank loans/GDP grew
+faster per year over the expansion before the peak than the country's mean over its expansions
+(JST pp. 17, 21; the measure as in JST 2013). Written into the config and applied by code to R6
+without looking at outcomes.
 
-**Specification.** As in JST, the units are business-cycle peaks (their peak dating, R6), 18
-countries, annual, 1870–2020, world-war years excluded. For each peak t in country i and
-h = 1, …, 5:
+**Specification.** JST's preferred equation (5), pp. 23–24. Units: business-cycle peaks dated by
+Bry–Boschan on annual real GDP per capita (JST p. 13); 18 countries (R6; JST used 17), annual,
+1870–2020, with JST's windows around the world wars excluded: rows lie inside 1870–1909, 1920–1935
+or 1948–2020 (JST p. 21). For each peak t in country i and h = 1, …, 5:
 
 ```math
-y_{i,t+h} - y_{i,t} = \alpha^h + \beta^{high}_h\, B^{high}_{i,t} + \beta^{low}_h\, B^{low}_{i,t} + \textstyle\sum_{\ell=1}^{p}\Gamma^h_\ell\, x_{i,t-\ell} + e_{i,t+h}
+y_{i,t+h} - y_{i,t} = \mu^h_i + \beta^h\,\delta_{i,t} + \sum_{a \in \{eq,\,hp\}}\left(\gamma^{a,Hi}_h\, d^a_{i,t}\,\delta_{i,t} + \gamma^{a,Lo}_h\, d^a_{i,t}(1-\delta_{i,t})\right) + \sum_{\ell=0}^{2}\Gamma^h_\ell\, x_{i,t-\ell} + e_{i,t+h}
 ```
 
-y is 100 × log real GDP per capita; B<sup>high</sup> and B<sup>low</sup> mark peaks preceded by a
-high- or low-credit equity bubble episode (the base is a peak with no bubble); x contains lags of
-GDP, credit, equity and investment growth. If JST's own specification differs (for example a
-financial-recession indicator or country effects), theirs is followed, checked before the freeze.
+y is 100 × log real GDP per capita; μ<sub>i</sub> country effects; d<sup>eq</sup>, d<sup>hp</sup>
+equity and housing bubble dummies (the base is a peak with no bubble); x holds JST's controls:
+real GDP per capita growth, real investment per capita growth, CPI inflation, short rate, long
+rate and current account/GDP, at the peak and one lag (JST), plus the augmentation lag ℓ = 2.
+JST's financial-recession interaction (their equation 6) is a robustness check in their paper and
+is not used. β<sub>h</sub><sup>high</sup> and β<sub>h</sub><sup>low</sup> of section 4.3 are
+β<sup>h</sup> + γ<sub>h</sub><sup>eq,Hi</sup> and γ<sub>h</sub><sup>eq,Lo</sup>: the high path
+includes the credit main effect (author decision 2026-10-25).
 
 **Inference (ES, dynamic responses).**
-- Lag-augmented local projections (Montiel Olea–Plagborg-Møller 2021): p = 2 lags plus one extra
-  lag of every variable in levels, so heteroskedasticity-robust SEs are valid with persistent data.
+- Lag-augmented local projections (Montiel Olea–Plagborg-Møller 2021): JST's controls at the
+  peak and one lag plus one extra lag of every control, so heteroskedasticity-robust SEs are valid
+  with persistent data.
 - Primary SEs: clustered by country (18 clusters), with wild cluster bootstrap p-values and
   intervals (ES: few clusters), because peaks in one country share its history. Check: clustered
   by peak year (common world cycles); Driscoll–Kraay on the full country-year panel version of the
   same projection (pyfixest `vcov="DK"`), reported beside it.
-- Country effects, if JST use them, carry Nickell-type bias with few peaks per country; stated.
-- The R reference (fixest) reproduces β<sub>5</sub><sup>high</sup> − β<sub>5</sub><sup>low</sup>
-  (ES rule R6; tests/crosscheck).
-- Secondary test, outside the H1–H4 family: β<sub>5</sub><sup>high</sup> − β<sub>5</sub><sup>low</sup>
-  = 0, two-sided, compared with JST's published −3.6 pp.
+- Country effects (JST use them) carry Nickell-type bias with few peaks per country; stated.
+- The R reference (fixest) reproduces both contrasts as linear combinations of its estimates, with
+  SEs from its full clustered covariance (ES rule R6; tests/crosscheck).
+- Secondary test, outside the H1–H4 family (author decision 2026-10-25): the contrast
+  (β<sup>5</sup> + γ<sub>5</sub><sup>eq,Hi</sup>) − γ<sub>5</sub><sup>eq,Lo</sup> = 0, two-sided, with
+  its SE from the full country-clustered covariance and a restricted wild cluster bootstrap that
+  imposes the null on this linear combination. γ<sub>5</sub><sup>eq,Hi</sup> −
+  γ<sub>5</sub><sup>eq,Lo</sup> is reported beside it (no test in the family). Both are compared
+  with JST's published year-5 equity coefficients: −3.60 (high) and −1.26 (low) without controls
+  (their Table 5, γ contrast −2.34), −3.69 and −2.37 with controls (Table 6, γ contrast −1.32). The
+  −3.6 pp quoted earlier is the high-credit coefficient against no bubble, not the contrast
+  (checked before the freeze).
 
 **Design problem stated now.** JST bubbles are economy-wide equity booms; an AI bust is a sector
 bust with an economy-wide equity component. The scale s (section 4.3) assumes the credit-financed
@@ -453,12 +607,16 @@ Models are not pooled (section 8). MPC cases and room definitions are reported s
 mixed into bands.
 
 The 90% band is the 5th–95th percentile of the draws (for H2–H4, also over cells with their
-weights). For H1, H3 and H4, "p" is twice the smaller tail share of draws on either side of zero.
+weights). For H1, H3 and H4, the share of draws on each side of zero is reported as a description,
+not as a p-value.
 
-**Multiple testing [E12].** Holm over the four scalar verdicts H1, H3, H4a, H4b at family-wise
-5%. These "p" values are not frequentist p-values when the band reflects measurement variants; Holm
-is applied as a conservative convention. H2 has no p-value; its fixed 0.8 thresholds and the
-all-models agreement rule stand in for the correction. Secondary measures (structures, total
+**Multiple testing [E12, decided: alternative].** H1–H4 are calculations on measured inputs and
+models, not tests on sampled data, so their tail shares are not p-values and Holm does not apply to
+them. Their protection against false findings is that the bands, minimum sizes Δ, the H2
+thresholds (0.8) and the all-models agreement rule are fixed now and cannot change after the data
+are seen. The only frequentist test in the paper is the JST local projection of section 9 (one
+pre-specified contrast at 5%); any further sampling test added before the freeze joins a Holm
+family with it. Secondary measures (structures, run-ups above trend, total
 impulse, rule variants, tools) carry no verdict.
 
 ## 11. Dry run and simulation checks (before the freeze)
@@ -467,9 +625,12 @@ All on simulated or placeholder inputs. Pass criteria are fixed now.
 
 1. **Local projections.** Simulated JST-shaped panels (18 countries, 140 years, persistent and
    unit-root regressors, cross-country correlation 0 and 0.5, peaks and episodes at JST-like
-   frequencies) with known β<sub>h</sub> paths, including a known high-minus-low difference of 0
-   and of −3 pp. Pass: bias within simulation error; 90% wild-cluster-bootstrap intervals cover in
-   85–95% of 500 replications at every h; size of the h = 5 difference test 3–8%.
+   frequencies) with known β<sub>h</sub> paths, including a known contrast
+   (β<sup>h</sup> + γ<sub>h</sub><sup>eq,Hi</sup>) − γ<sub>h</sub><sup>eq,Lo</sup> of 0 and of −3 pp at
+   h = 5. Pass: bias within simulation error; 90% wild-cluster-bootstrap intervals cover in
+   85–95% of 500 replications at every h; size of the h = 5 difference test 3–8%. **Result: FAILED**
+   (one coverage figure of 60 is 84.6%; section 12). The criterion and the method are kept (author
+   decision 2026-10-26).
 2. **Episode coding.** On a synthetic price series with planted episodes, the code finds exactly the
    planted peaks.
 3. **Import netting.** Synthetic use and import tables with known import shares: recovered
@@ -478,7 +639,9 @@ All on simulated or placeholder inputs. Pass criteria are fixed now.
    answers.
 5. **FRB/US.** Baseline reproduced without shocks (max deviation below 1e-6, as in the DT smoke
    test). With a unit placeholder demand shock: the policy rate never falls below rffmin; with
-   rffmin = −100 the response to +shock and −shock is symmetric within 1%; the bound run differs
+   rffmin = −100 the response to +shock and −shock, at one tenth of the unit shock, is symmetric
+   within 1% (author decision 2026-10-25; the asymmetry at the unit shock is reported as a property
+   of the model, which is nonlinear in logs); the bound run differs
    from the no-bound run only when the bound binds. Responses to unit shocks are model properties,
    logged in the dry-run README as seen.
 6. **NK model.** Without the bound, the econpizza solution matches the analytical linear solution
@@ -487,21 +650,48 @@ All on simulated or placeholder inputs. Pass criteria are fixed now.
 7. **Rules and grid.** Rule code reproduces hand-computed paths; the weighting code returns weights
    summing to one for synthetic [outside input] output, and changing [outside input] probabilities moves no
    conditional result.
-8. **Monte Carlo.** The band and "p" code recovers known quantiles of a planted distribution; Holm
-   reproduces statsmodels `multipletests`.
+8. **Monte Carlo.** The band code recovers known quantiles of a planted distribution.
 
 Estimator tests go in tests/estimators; Python–R cross-checks in tests/crosscheck ([internal rules]).
 
 ## 12. Precision and run time
 
-- The JST local projection's minimum detectable high-minus-low difference at h = 5 (80% power, 5%
+- The JST local projection's minimum detectable contrast at h = 5 (80% power, 5%
   two-sided) comes from dry-run check 1 and is added here.
+  **From the dry run (re-run 2026-10-26 after the author decisions, primary contrast
+  (β<sup>5</sup> + γ<sub>5</sub><sup>eq,Hi</sup>) − γ<sub>5</sub><sup>eq,Lo</sup>):** about
+  **4.4 pp** (4.3–4.6 across the four designs), which is 2.80 × the simulation SD of the estimate,
+  1.5–1.6 pp. Mean clustered SE 1.4–1.5 pp; about 168 peaks at h = 5. Power against −3 pp: 45%.
+  The MDE is above JST's published γ contrasts (−2.34, −1.32), so a null result is the likely
+  outcome of the test and says little. Size: 4.8–5.0%. Coverage of the 90% wild-bootstrap
+  intervals: 84.6–92.0%; one of the 60 figures (the contrast at h = 1, correlation 0, planted
+  −3 pp) is below the 85% criterion, so **check 1 is FAILED**, as reported; the criterion and the
+  method are kept (author decision 2026-10-26). A diagnostic, which changes neither the verdict nor
+  the method, reran that cell with 2,000 fresh replications: coverage 89.5% (simulation SE 0.7
+  points) (room_to_cut/analysis/dryrun/README.md). The first dry run's MDE for γHi −
+  γLo was 5.3 pp.
 - H1: the width of the band reflects measurement disagreement only; the dry run cannot predict it.
   Stated in advance: if the import variants disagree by more than 2Δ<sub>1</sub>, H1 cannot reach
   "no difference of practical size".
-- Run time: 324 cells × 200 draws × about 8 configurations is about 520,000 FRB/US solves, at
-  0.2 s each about 29 core-hours; parallel over 16 cores, about 2 hours. If the dry run measures
-  more than 4 hours, draws fall to 100 before the freeze (recorded here), never after.
+- Run time. The plan's estimate was 324 cells (108 since 2026-10-26) × 200 draws × about 8
+  configurations, about 520,000
+  FRB/US solves, at 0.2 s each about 29 core-hours; the plan assumed 16 cores, and [the internal rule]
+  allows at most 12 (corrected; author decision 2026-10-25). If the
+  dry run measures more than 4 hours, draws fall to 100 before the freeze (recorded here), never
+  after.
+  **From the dry run (re-run 2026-10-26 after the author decisions), 108 cells, on 12 cores ([the
+  internal] limit), pinned:** the runner and the dry run pin themselves to the measured core set
+  (the ten fast cores of the build machine plus two slow ones; config `mc.cpu_set`) with one thread
+  per worker (author decision 2026-10-26).
+  - FRB/US: 11 runs per (cell, draw), 2.1 core-seconds per (cell, draw), 12.7 core-hours at 200
+    draws;
+  - NK: 1.5 core-seconds per (cell, draw) with the iteration limit at 200, 9.1 core-hours;
+  - rules: under a minute;
+  - sensitivity runs on point inputs: 0.4 core-hours.
+
+  Projected total: about **1.9 hours** of wall time on 12 cores, under 4 hours, so the draws stay
+  at **200** (author decision 2026-10-26). The earlier projections (3.1 hours in the first dry run,
+  3.9 hours on 2026-10-25) were for 324 cells.
 
 ## 13. Revisit plan (RP)
 
@@ -510,7 +700,8 @@ Estimator tests go in tests/estimators; Python–R cross-checks in tests/crossch
   (July) fold into the next BEA trigger. FOMC meetings, HLW releases and Census monthly data are
   not separate triggers; the update uses the latest values at each trigger.
 - **L = 3 looks [E13]:** after the 2027, 2028 and 2029 BEA annual updates (about 2027-09/10,
-  2028-09/10, 2029-09/10). Each look runs at α/3 with Holm inside it; a fourth look is a logged
+  2028-09/10, 2029-09/10). The JST test at each look runs at α/3, and the
+  model-based verdicts are recomputed with the frozen bands and thresholds; a fourth look is a logged
   deviation and exploratory.
 - **What an update is.** Rule R1(a) (replication on new data alone) does not map onto level
   measurements: A<sub>AI</sub> is a run-up to date, not a sample. An update re-runs the frozen code
@@ -539,7 +730,7 @@ Citations as in PA; [secondary] and [unverified] flags carried over.
 | Wachter–Wachter (2026) | AI infrastructure, worldwide | 2.5% of GDP (2026) | | | |
 | Krugman (2026) | Hyperscaler capex | 2.4–3.2% of GDP | | | |
 | Chodorow-Reich et al. (2021); Poterba (2000) | MPC out of stock wealth | 3.2; 1–2 cents | (input) | — | input, not estimate |
-| JST (2015) | GDP per capita at 5 years, high vs low credit bubble | ≈0 vs −3.6 pp | β<sub>5</sub> | | |
+| JST (2015) | GDP per capita at 5 years, equity bubble vs none, high / low credit | −3.60 / −1.26 pp (Table 5); −3.69 / −2.37 pp (Table 6, controls) | γ<sub>5</sub><sup>eq,Hi</sup>, γ<sub>5</sub><sup>eq,Lo</sup> | | |
 | Reifschneider (2016) | Average recession cut | 5½ pp | C | | |
 | Reifschneider (2016) | Room with longer-run rate near 3% | about 3 pp | room (neutral definition) | | |
 | Bernanke (2020) | Room from new tools | about 3 pp | (input) | — | input |
@@ -574,16 +765,17 @@ All from DT; ids and versions go into `config/prereg.yaml` (the config/sources.y
 | pyfrbus 1.1.1 and data (9a) | FRB/US | public domain | own uv project |
 | econpizza, pydsge (9b) | NK model | MIT | PyPI, uv |
 | Dynare and Octave (9b) | NK cross-check, only if approved | GPL-3 | **sudo** [E9] |
-| Distributional Financial Accounts | Di Maggio sensitivity | public domain (to confirm) | none; not yet in DT [E3] |
+| Distributional Financial Accounts (`fed_dfa`) | Di Maggio sensitivity; layout read 2026-10-26, values after the freeze | public domain (Board website terms, checked 2026-10-26) | none |
 | Michigan, Cleveland Fed, SPF (6e, 6, 6f) | not used for verdicts; described only | Michigan and SPF: ask; Cleveland CC BY-SA | none |
 | Wu–Xia (6b) | not downloaded; published trough only | no licence | none |
-| Ken French, Shiller, CRSP (7, 7b) | not used | ask / licensed | WRDS not pursued |
+| Shiller, US stock market data (ie_data.xls) | d<sub>2000</sub> only (section 3; author decision 2026-10-25), pulled 2026-10-25 by `roomtocut.ingest.room_to_cut` | none stated: ask ([internal permissions file]) | none |
+| Ken French, CRSP (7, 7b) | not used | ask / licensed | WRDS not pursued |
 
 ## 16. Reporting
 
 - Every estimate listed here goes to room_to_cut/analysis/findings.yaml, whatever it
   shows, with its band, the cell weights used and the model.
-- Results conditional on each cell are published in full (324 rows per model), so a reader can
+- Results conditional on each cell are published in full (108 rows per model), so a reader can
   apply other weights.
 - A smaller shock, a bound that does not bind and a short trap get the same prominence as their
   opposites ([internal rule]).
@@ -595,7 +787,9 @@ All from DT; ids and versions go into `config/prereg.yaml` (the config/sources.y
 [The probability of a bust]; the stagflation and debt-crisis routes as forecasts (they
 enter only as H4 constraints); pandemics and AI-enabled hacking; non-US effects.
 
-## Appendix: decisions for the author
+## Appendix: decisions by the author (2026-10-25)
+
+All as proposed except E12, decided as the alternative.
 
 | # | Choice | Proposed | Alternative | Rationale |
 |---|---|---|---|---|
