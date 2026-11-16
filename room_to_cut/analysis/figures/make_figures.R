@@ -52,12 +52,12 @@ h1_fig <- function(mode) {
     scale_x_continuous(limits = c(-1.25, 0.3), breaks = seq(-1.25, 0.25, 0.25)) +
     scale_y_discrete(expand = expansion(add = c(0.6, 0.9))) +
     labs(title = "Shock size D, net of imports, by import variant",
-         x = "D = AI run-up − 1990s run-up (pp of GDP)", y = NULL,
+         x = "D = ρ2001 × AI run-up − 2000–02 fall B (pp of GDP)", y = NULL,
          caption = cap(
            "Dots: the five stored import variants (area ∝ weight 1/3, 1/3, 1/9 × 3); the band is their weighted 5th–95th percentile.",
            "The 95% band (computed with the frozen wquantile) is identical, so it is not drawn separately. Measurement band, not sampling.",
-           "Grey: ±Δ1 = 0.25 pp of GDP, preregistered (prereg. §2, l. 148). Dashed: about 1 pp, the 2000–02 fall (frozen text l. 284),",
-           "a reference value applied after the run, not a margin. Variants differ by more than 2Δ1 (frozen guard, l. 671).")) +
+           "Grey: ±Δ1 = 0.25 pp of GDP, preregistered (prereg. §2, l. 148). Dashed: −1 pp, the size of the 2000–02 fall cited in the",
+           "frozen text (l. 284), shown for scale; not a margin. Variants differ by more than 2Δ1 (frozen guard, l. 671).")) +
     theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 
@@ -227,7 +227,65 @@ expl_fig <- function(mode) {
     theme = theme_paper(mode))
 }
 
+# ---- 7. plain-language version: the investment shock, one comparison --------------------------
+ps_lab <- c(io = "Input-output tables (main measure)", enduse = "Import statistics by end use",
+            hs1 = "Trade data, chip codes, version 1", hs2 = "Trade data, chip codes, version 2",
+            hs3 = "Trade data, chip codes, version 3")
+ps <- data.frame(y = factor(ps_lab[h1v$key], levels = rev(ps_lab)), value = h1v$D)
+popsci_shock_fig <- function(mode) {
+  ggplot(ps) +
+    geom_vline(xintercept = 0, colour = ink_mix(mode, 0.55), linewidth = 0.4) +
+    geom_segment(aes(x = 0, xend = value, y = y, yend = y), colour = ail_col(blue, mode),
+                 linewidth = 0.8) +
+    geom_point(aes(value, y), colour = ail_col(blue, mode), size = 2.6) +
+    geom_text(aes(value, y, label = num(value)), hjust = 1.3, size = 9, size.unit = "pt",
+              family = ail_font(), colour = ink_mix(mode, 0.8)) +
+    scale_x_continuous(limits = c(-1.35, 0.15), breaks = seq(-1.25, 0, 0.25)) +
+    labs(title = "Reversing the AI-related investment boom: a smaller direct hit than 2000–02",
+         x = "Difference from the 2000–02 investment fall (% of GDP; below zero = smaller)",
+         y = NULL,
+         caption = cap("Each bar is one way of netting out imported chips and servers from US equipment investment.",
+                       "The AI-related run-up since late 2022 is reversed in the same proportion as the 1990s boom was.",
+                       "This compares direct investment hits only, not the size of a whole downturn.")) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+}
+
+# ---- 8. post-freeze audit (deviation 1): tools curve, technical and plain-language ---------------
+has_audit <- file.exists(file.path(data_dir, "audit_tools.csv"))
+if (has_audit) {
+  at <- rd("audit_tools.csv")
+  at$model <- factor(at$model, levels = MODELS)
+  oi <- unname(AIL_OKABE_ITO[c("blue", "vermillion", "green")])
+  tools_fig <- function(mode, plain = FALSE) {
+    cols <- vapply(oi, function(k) ail_col(k, mode), "")
+    names(cols) <- MODELS
+    d <- at
+    if (plain) {
+      pl <- c(Rules = "Simple policy rule", NK = "Textbook model", `FRB/US` = "FRB/US")
+      names(cols) <- pl[names(cols)]
+      d$model <- factor(pl[as.character(d$model)], levels = pl)
+    }
+    ggplot(d, aes(tools_pp, gross_exceedance_share, colour = model)) +
+      geom_line(linewidth = 0.8) + geom_point(size = 1.6) +
+      scale_colour_manual(values = cols, name = NULL) +
+      scale_x_continuous(breaks = 0:3, limits = c(0, 3)) +
+      scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, NA)) +
+      labs(title = if (plain) "How often the Fed's room falls short, by how well its other tools work"
+                   else "POST-FREEZE (deviation 1): gross cut above the room, by assumed tool effectiveness",
+           x = if (plain) "Assumed stimulus from bond buying and guidance (percentage points of rate cuts)"
+               else "Assumed effectiveness of new tools (pp of equivalent rate cuts)",
+           y = if (plain) "Share of stress scenarios" else "Share of scenarios, gross cut > room",
+           caption = if (plain) cap("108 equally weighted stress scenarios, each run 200 ways; not probabilities.",
+                                     "Counts the cut the Fed would make anyway on both sides of the ledger.")
+                     else cap("Gross cut C_gross = i0 − min unconstrained rate, against room 3.75 pp + tools; equal cell weights,",
+                              "21,600 scenarios per approach. Unconstrained-path measure: no model is re-solved at intermediate values.",
+                              "The NK model's bound results are outside its credible domain; the rules have no output feedback.")) +
+      theme_paper(mode) + theme(legend.position = "top", legend.justification = "left")
+  }
+}
+
 figs <- list(
+  popsci_shock = list(popsci_shock_fig, 3.2),
   h1_shock = list(h1_fig, 4.6),
   h2_room = list(h2_fig, 3.8),
   h3_duration = list(h3_fig, 5.0),
@@ -235,6 +293,10 @@ figs <- list(
   jst_contrast = list(jst_fig, 4.2),
   exploratory_frbus_fiscal_rule_off = list(expl_fig, 3.8)
 )
+if (has_audit) {
+  figs$audit_tools <- list(function(mode) tools_fig(mode), 3.6)
+  figs$popsci_room <- list(function(mode) tools_fig(mode, plain = TRUE), 3.4)
+}
 for (nm in names(figs)) {
   s <- ail_save(figs[[nm]][[1]], nm, out, height = figs[[nm]][[2]])
   cat(sprintf("%-40s %-6s pdf %5.0f KB  max marks %d\n", nm, s$path, s$final_pdf_bytes / 1024,

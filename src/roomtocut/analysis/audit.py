@@ -317,6 +317,8 @@ def conditional(tab: pd.DataFrame, family: str, cells: pd.DataFrame, draws: pd.D
     bc = binding_col(t, family)
 
     def summ(s: pd.DataFrame) -> dict:
+        if not len(s):
+            return {"pairs": 0}
         w = pair_weights(s)
         return {"pairs": int(len(s)), "cells": int(s.cell.nunique()),
                 "simulated_binding_share": wshare(s[bc] > 0, w),
@@ -393,6 +395,32 @@ def save_paths(tab: pd.DataFrame, fam: str) -> pd.DataFrame:
     return tab.drop(columns="_paths")
 
 
+def use_raw_from_env() -> None:
+    """Read-only: when RTC_AUDIT_RAW is set (a checkout whose data/raw holds the pinned pulls), the
+    loaders read raw files from there; the loaders still verify every file's sha256."""
+    raw = os.environ.get("RTC_AUDIT_RAW")
+    if not raw:
+        return
+    frozen_paths = io.paths
+
+    def paths():
+        p = frozen_paths()
+        p["raw"] = Path(raw)
+        return p
+    io.paths = paths
+    # the provenance log keys files by their path relative to the checkout ("data/raw/..."):
+    # map the external raw directory back to that key; the sha256 check itself is unchanged
+    from roomtocut.analysis import load
+    frozen_logged = load.logged_sha256
+
+    def logged(path: Path, log: Path | None = None) -> set[str]:
+        path = Path(path)
+        if path.is_relative_to(Path(raw)):
+            path = io.ROOT / "data" / "raw" / path.relative_to(Path(raw))
+        return frozen_logged(path, log)
+    load.logged_sha256 = logged
+
+
 def parse_cores(s: str) -> list[int]:
     out = []
     for part in s.split(","):
@@ -412,6 +440,7 @@ def run(jobs: int, cores: list[int]) -> None:
     install_hooks()
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
+    use_raw_from_env()
     c = a.cfg()
     inp = a.load(c, real=True)
     t0 = time.time()
@@ -454,14 +483,221 @@ def write_post(tables, meta, c) -> None:
     print(f"wrote {OUT / 'audit_results.yaml'}")
 
 
+def smoke(jobs: int, cores: list[int]) -> None:
+    """Code-path check on 2 cells x 2 draws (no comparison with the frozen record; nothing kept
+    under analysis/audit)."""
+    from roomtocut.analysis import cpu
+    os.sched_setaffinity(0, cores)
+    for k, v in cpu.THREAD_ENV.items():
+        os.environ[k] = v
+    from threadpoolctl import threadpool_limits
+    threadpool_limits(1)
+    install_hooks()
+    use_raw_from_env()
+    c = a.cfg()
+    inp = a.load(c, real=True)
+    t0 = time.time()
+    res = a.run_all(inp, c, draws=2, n_jobs=jobs, cells_subset=[0, 107])
+    secs = time.time() - t0
+    tables = res.pop("_tables")
+    for fam in ("nk", "frbus"):
+        assert "_paths" in tables[fam] and tables[fam]["_paths"].iloc[0]
+    tables = {k: v.drop(columns="_paths", errors="ignore") for k, v in tables.items()}
+    meta = {"cells": [x for x in a.S.resolve_grid(c["grid"], DRAWS_KEEP["rows"][0]["rho2001"],
+                                                  c["d2000"]["value"]) if x["cell"] in (0, 107)],
+            "draws": [{k: v for k, v in d.items() if k in ("draw", "V")} for d in DRAWS_KEEP["draws"]],
+            "i0": inp["policy"]["i0"]}
+    print(json.dumps({"seconds": round(secs, 1), "timing": res["timing"]}, default=str), flush=True)
+    out = post(tables, meta, c)
+    print(json.dumps({"seconds": round(secs, 1), "timing": res["timing"],
+                      "frbus_C1": out["frbus"]["C1"]["crosstab_pairs"],
+                      "frbus_C3_keys": list(out["frbus"]["C3"].get("all_pairs", {}).keys())},
+                     default=str)[:1500])
+
+
+# deviation 2 as revised (author decision 2026-11-16): |d| <= max(1e-8 |frozen|, 1e-9)
+COMBINED = True
+ABS_FLOOR = 1e-9
+LABEL_KEYS = ("verdict", "P_bind", "P_room", "share_binding", "mean", "n_failed_pairs",
+              "n_pairs_with_any_failed_run", "n_undefined", "reject_5pct", "reject_per_look")
+
+
+def compare_tol(mine, frozen, path="", out=None, rel=1e-8, zero=1e-10, abs_zero=1e-12):
+    """Deviation 2 comparison: numbers within `rel` relative (|frozen| < `zero`: absolute
+    `abs_zero`), everything else exact; label-type keys (LABEL_KEYS) must be identical."""
+    out = {"violations": [], "zero_entries": [], "label_diffs": [], "n_numbers": 0,
+           "max_rel": 0.0} if out is None else out
+    key = path.rsplit(".", 1)[-1]
+    if isinstance(frozen, dict):
+        for k in frozen:
+            if not isinstance(mine, dict) or k not in mine:
+                out["violations"].append(f"{path}.{k}: missing")
+            else:
+                compare_tol(mine[k], frozen[k], f"{path}.{k}", out, rel, zero, abs_zero)
+    elif isinstance(frozen, list):
+        if not isinstance(mine, list) or len(mine) != len(frozen):
+            out["violations"].append(f"{path}: length")
+        else:
+            for i, (m, f) in enumerate(zip(mine, frozen)):
+                compare_tol(m, f, f"{path}[{i}]", out, rel, zero, abs_zero)
+    elif isinstance(frozen, float) and isinstance(mine, (int, float)) and not isinstance(mine, bool):
+        out["n_numbers"] += 1
+        if key in LABEL_KEYS and not _same(float(mine), frozen):
+            out["label_diffs"].append(f"{path}: {mine!r} != {frozen!r}")
+        if math.isnan(frozen) or math.isnan(mine):
+            if not (math.isnan(frozen) and math.isnan(mine)):
+                out["violations"].append(f"{path}: NaN pattern")
+            return out
+        d = abs(mine - frozen)
+        if COMBINED:
+            out["max_rel"] = max(out["max_rel"], d / abs(frozen) if frozen else 0.0)
+            if d > max(rel * abs(frozen), ABS_FLOOR):
+                out["violations"].append(f"{path}: {mine!r} vs {frozen!r} (combined)")
+            return out
+        if abs(frozen) < zero:
+            if d > 0:
+                out["zero_entries"].append(f"{path}: {mine!r} vs {frozen!r}")
+            if d >= abs_zero:
+                out["violations"].append(f"{path}: {mine!r} vs {frozen!r} (zero entry)")
+        else:
+            r = d / abs(frozen)
+            out["max_rel"] = max(out["max_rel"], r)
+            if r > rel:
+                out["violations"].append(f"{path}: {mine!r} vs {frozen!r} (rel {r:.2e})")
+    elif not _same(mine, frozen):
+        (out["label_diffs"] if key in LABEL_KEYS or isinstance(frozen, str) else
+         out["violations"]).append(f"{path}: {mine!r} != {frozen!r}")
+    return out
+
+
+def rebuild(tables: dict, meta: dict, c: dict, inp: dict) -> dict:
+    """The frozen summaries, rebuilt from the saved per-draw tables with the frozen functions
+    (run_all's own steps after the model blocks), plus h1/jst/total impulse on the same inputs."""
+    rng = np.random.default_rng(c["seed"])
+    res: dict = {}
+    h1 = a.h1_block(inp, c)
+    res["H1"] = {k: v for k, v in h1.items() if k != "_rows"}
+    jst = a.jst_block(inp["jst_panel"], c, rng, None, inp.get("jst_ind_dryrun"))
+    res["JST"] = {"by_h": jst["est"]["by_h"], "test": jst["test"], "dbar": jst["dbar"],
+                  "n_peaks": jst["n_peaks"], "n_eq_episodes": jst["n_eq_episodes"],
+                  "excluded_countries": jst["excluded_countries"], "price_runs": jst["price_runs"]}
+    inp = {**inp, "dbar": jst["dbar"]}
+    cells = a.S.resolve_grid(c["grid"], h1["_rows"][0]["rho2001"], c["d2000"]["value"])
+    dr = a._frozen_make_draws(h1, jst, c, inp, c["mc"]["draws_per_cell"], rng) \
+        if hasattr(a, "_frozen_make_draws") else a.make_draws(h1, jst, c, inp,
+                                                              c["mc"]["draws_per_cell"], rng)
+    wcell = a.cell_weights(cells, inp.get("scenario_probs"))
+    res["grid"] = {"n_cells": len(cells), "draws": c["mc"]["draws_per_cell"],
+                   "weights": c["weights"]["label_equal"]}
+    nq = int(c["nk"]["horizon_quarters"])
+    res["total_impulse"] = {
+        "min_by_cell_draw0": [float(np.min(a.impulses(cl, dr[0], c, inp, nq)["total"])) for cl in cells],
+        "total_2000_02": a.S.total_2000_02(h1["_rows"][0]["B"], c["wealth"]["mpc_primary"],
+                                           inp["z1"]["loss2000_over_Y2000"], 1.0)}
+    res["credit_basis_frbus"] = meta["credit_basis"]
+    ver = {}
+    rt = tables["rules"]
+    pr = c["rules"]["primary"]
+    prim = rt[(rt.i0 == "i0") & (rt.phi_y == pr["phi_y"]) & (rt.inertia == pr["inertia"])]
+    ver["rules"] = a.verdicts(prim.reset_index(drop=True), wcell, c, inp, "rules")
+    ver["rules"]["variants"] = {f"{k}": float(np.median(g.C))
+                                for k, g in rt.groupby(["i0", "phi_y", "inertia"])}
+    for fam in ("nk", "frbus"):
+        ver[fam] = a.verdicts(tables[fam], wcell, c, inp, fam)
+    res["sensitivity"] = {k[5:]: a.sensitivity_summary(v, c, inp)
+                          for k, v in tables.items() if k.startswith("sens_")}
+    if inp.get("dfa_equity_shares"):
+        gr = c["wealth"]["dimaggio_gradient"]
+        bounds = {}
+        for name, part in (("next40_all_p50_70", [["p50_70", 1.0]]),
+                           ("next40_all_p70_90", [["p70_90", 1.0]])):
+            g2 = {**gr, "dfa_map": {**gr["dfa_map"], "Next40": part}}
+            bounds[name] = a.S.dimaggio_mpc(inp["dfa_equity_shares"], g2)
+        res["dimaggio_gradient"] = {"mpc": a.S.dimaggio_mpc(inp["dfa_equity_shares"], gr),
+                                    "group_mpcs": a.S.dimaggio_group_mpcs(gr),
+                                    "bounds_next40_split": bounds,
+                                    "equity_shares": inp["dfa_equity_shares"]}
+    res["verdicts"] = ver
+    h4m = c["decision"].get("h4_verdict_models", c["decision"]["models"])
+    res["common"] = {h: P.common_verdict({m: ver[m].get(h, {}).get("verdict", "not applicable")
+                                          for m in ver if not h.startswith("H4") or m in h4m})
+                     for h in ("H2_tools0", "H2_tools3", "H3_Q", "H4a", "H4b")}
+    res["per_cell"] = {m: tab.groupby("cell").median(numeric_only=True).reset_index()
+                       .to_dict("records") for m, tab in tables.items()}
+    return res
+
+
+def tolerance(cores: list[int]) -> None:
+    os.sched_setaffinity(0, cores)
+    use_raw_from_env()
+    c = a.cfg()
+    inp = a.load(c, real=True)
+    with open(CACHE / "tables.pkl", "rb") as f:
+        d = pickle.load(f)
+    res = rebuild(d["tables"], d["meta"], c, inp)
+    mine = serialise(res)
+    frozen = yaml.safe_load(FINDINGS.read_text())
+    frozen = {k: v for k, v in frozen.items() if k not in ("timing", "seconds")}
+    exact = compare(mine, frozen)
+    tol = compare_tol(mine, frozen)
+    ok = not tol["violations"] and not tol["label_diffs"]
+    rep = {"accepted_under_deviation_2_revised": ok, "rule": "|d| <= max(1e-8|frozen|, 1e-9); labels identical", "n_exact_differences": len(exact),
+           "n_numbers": tol["n_numbers"], "max_rel": tol["max_rel"],
+           "n_violations": len(tol["violations"]), "violations": tol["violations"],
+           "violations_by_key": dict(__import__("collections").Counter(
+               __import__("re").sub(r"\[\d+\]", "[]", x.split(":")[0]) for x in tol["violations"])),
+           "max_abs_violation": max([abs(float(x.split(": ")[1].split(" vs ")[0]) -
+                                         float(x.split(" vs ")[1].split(" ")[0]))
+                                     for x in tol["violations"] if " vs " in x] or [0.0]),
+           "n_label_diffs": len(tol["label_diffs"]), "label_diffs": tol["label_diffs"][:200],
+           "n_zero_entries_differing": len(tol["zero_entries"]),
+           "zero_entries": tol["zero_entries"][:200]}
+    (OUT / "reproduction_tolerance.json").write_text(json.dumps(rep, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in rep.items() if not isinstance(v, list)}))
+    if ok:
+        write_post(d["tables"], d["meta"], c)
+
+
+def cause(cores: list[int]) -> None:
+    """Diagnostic: the FRB/US credit basis alone, frozen thread settings, 12 workers."""
+    from roomtocut.analysis import cpu
+    os.sched_setaffinity(0, cores)
+    for k, v in cpu.THREAD_ENV.items():
+        os.environ[k] = v
+    from threadpoolctl import threadpool_limits
+    threadpool_limits(1)
+    use_raw_from_env()
+    c = a.cfg()
+    inp = a.load(c, real=True)
+    drv = P.FrbusDriver(io.ROOT, 12)
+    try:
+        B = a.frbus_credit_basis(c, inp, drv)
+    finally:
+        drv.close()
+    frozen = np.array(yaml.safe_load(FINDINGS.read_text())["credit_basis_frbus"])
+    with open(CACHE / "tables.pkl", "rb") as f:
+        audit = np.array(pickle.load(f)["meta"]["credit_basis"])
+    print(json.dumps({"cores": cores, "equal_frozen": bool(np.array_equal(B, frozen)),
+                      "equal_audit": bool(np.array_equal(B, audit)),
+                      "max_abs_vs_frozen": float(np.max(np.abs(B - frozen))),
+                      "max_abs_vs_audit": float(np.max(np.abs(B - audit))),
+                      "B00": repr(float(B[0, 0]))}))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "post"])
+    ap.add_argument("cmd", choices=["run", "post", "smoke", "tolerance", "cause"])
     ap.add_argument("--jobs", type=int, default=12)
     ap.add_argument("--cores", default="5-9")
     args = ap.parse_args()
     if args.cmd == "run":
         run(args.jobs, parse_cores(args.cores))
+    elif args.cmd == "smoke":
+        smoke(args.jobs, parse_cores(args.cores))
+    elif args.cmd == "tolerance":
+        tolerance(parse_cores(args.cores))
+    elif args.cmd == "cause":
+        cause(parse_cores(args.cores))
     else:
         rep = json.loads((OUT / "reproduction.json").read_text())
         if not rep.get("bit_identical"):

@@ -1,0 +1,15 @@
+{
+ "accepted_under_deviation_2_revised": true,
+ "rule": "|d| <= max(1e-8|frozen|, 1e-9); labels identical",
+ "n_exact_differences": 8591,
+ "n_numbers": 19652,
+ "max_rel": 2276.0,
+ "n_violations": 0,
+ "violations": [],
+ "violations_by_key": {},
+ "max_abs_violation": 0.0,
+ "n_label_diffs": 0,
+ "label_diffs": [],
+ "n_zero_entries_differing": 0,
+ "zero_entries": []
+}
