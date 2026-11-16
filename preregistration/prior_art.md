@@ -18,10 +18,11 @@ where it agrees or differs.
 - **Krugman, P. R. (1998).** "It's Baaack: Japan's Slump and the Return of the Liquidity Trap."
   *BPEA* 29(2): 137–206.
   [RePEc](https://ideas.repec.org/a/bin/bpeajo/v29y1998i1998-2p137-206.html).
-  - DOI 10.2307/2534694 [unverified].
+  - DOI 10.2307/2534694 [verified 2026-10-29: metadata] (OpenAlex: BPEA 1998 no. 2, first page 137).
   - Argument: when the natural real rate is negative, a credible promise of future inflation is
     the way out.
-  - The often-quoted "4% inflation for 15 years" is [unverified].
+  - "4% inflation for 15 years" is in the paper: "how about 4 percent inflation for fifteen years?"
+    [verified 2026-10-29: full text] (Brookings PDF of the BPEA article).
 - **Eggertsson, G. B. & Woodford, M. (2003).** "The Zero Bound on Interest Rates and Optimal
   Monetary Policy." *BPEA* 34(1): 139–235.
   [RePEc](https://ideas.repec.org/a/bin/bpeajo/v34y2003i2003-1p139-235.html).
@@ -55,7 +56,11 @@ Eggertsson, Mehrotra & Robbins, and the multiplier at the bound in our NK/OccBin
   [doi:10.17016/FEDS.2017.080](https://doi.org/10.17016/FEDS.2017.080).
   - Rates "could hit zero as much as 40 percent of the time", about twice earlier estimates
     ([summary](https://www.brookings.edu/articles/monetary-policy-in-a-low-interest-rate-world/)).
-  - The split by model and by r* is [unverified]: we did not read the tables.
+  - Split by model and by steady-state nominal rate (FEDS 2017-080, Tables 2–3): at a 3% steady-state
+    nominal rate the ELB binds 17.4% (DSGE) and 31.7% (FRB/US) of the time under the estimated rule,
+    32.6% and 38.3% under a simple Taylor rule; at 5%, 3.2% and 5.1% (estimated) and 12.9% and 10.0%
+    (simple). The tables vary the steady-state nominal rate, not r* as such
+    [verified 2026-10-29: full text].
 - **Reifschneider, D. (2016).** "Gauging the Ability of the FOMC to Respond to Future
   Recessions." FEDS 2016-068,
   [doi:10.17016/FEDS.2016.068](https://doi.org/10.17016/FEDS.2016.068). From p. 1:
@@ -79,15 +84,16 @@ Eggertsson, Mehrotra & Robbins, and the multiplier at the bound in our NK/OccBin
   the Zero Lower Bound." *JMCB* 48(2–3): 253–291.
   [doi:10.1111/jmcb.12300](https://doi.org/10.1111/jmcb.12300).
   - The shadow rate reaches about −2.8% in Oct 2014 (NBER w20117).
-  - The often-quoted −3% trough is from the updated Atlanta Fed series [unverified].
+  - The often-quoted −3% trough is from the updated Atlanta Fed series [not verified: the Atlanta Fed
+    Wu–Xia page shows only the latest value in text; the series file was not read].
 - **Holston, Laubach & Williams (2017).** "Measuring the Natural Rate of Interest: International
   Trends and Determinants." *JIE* 108(S1): S59–S75.
   [doi:10.1016/j.jinteco.2017.01.004](https://doi.org/10.1016/j.jinteco.2017.01.004).
   - r* fell substantially, together, across advanced economies.
   - FRBNY Staff Report 1063 (2023): "no evidence that the era of historically low natural rates
     has ended."
-  - The current published US value is [unverified]: the NY Fed shows it only in charts and
-    spreadsheets.
+  - The current published US value: [not verified: the NY Fed r* page shows it only in a chart
+    image and spreadsheets, which were not read].
 - Method: **Guerrieri & Iacoviello (2015).** "OccBin." *JME* 70: 22–38.
   [doi:10.1016/j.jmoneco.2014.08.005](https://doi.org/10.1016/j.jmoneco.2014.08.005).
 
@@ -109,7 +115,7 @@ and the Kiley–Roberts simulations.
 - **Jordà, Schularick & Taylor (2015).** "Leveraged Bubbles." *JME* 76(S): S1–S20.
   [doi:10.1016/j.jmoneco.2015.08.005](https://doi.org/10.1016/j.jmoneco.2015.08.005).
   - Sample: 17 countries over 140 years. Figures from NBER WP Table 5 (journal table numbers
-    [unverified]).
+    [not verified: JME full text paywalled]).
   - An equity bubble with low credit growth has "virtually no effect" on the recession path.
   - With high credit, GDP per capita is about 3.6 pp lower after five years.
   - Credit-fuelled housing bubbles do more than twice the damage.
@@ -121,7 +127,8 @@ and the Kiley–Roberts simulations.
     of housing wealth is 5–7 cents, higher where households are more levered.
 - **Greenwood, Shleifer & You (2019).** "Bubbles for Fama." *JFE* 131(1): 20–43.
   [doi:10.1016/j.jfineco.2018.09.002](https://doi.org/10.1016/j.jfineco.2018.09.002). A crash is a
-  40% drawdown within two years. From NBER w23191 (JFE figures [unverified]):
+  40% drawdown within two years. From NBER w23191 (JFE figures
+  [not verified: JFE full text paywalled]):
   - the probability of a crash is 20% after a 50% two-year industry run-up, 53% after 100%, and
     about 80% after 150%;
   - the unconditional probability is 14%;
@@ -138,7 +145,8 @@ and the Kiley–Roberts simulations.
 - **Brunnermeier & Oehmke (2013).** "Bubbles, Financial Crises, and Systemic Risk." *Handbook of
   the Economics of Finance* Vol. 2: 1221–1288.
   [doi:10.1016/B978-0-44-459406-8.00018-4](https://doi.org/10.1016/B978-0-44-459406-8.00018-4).
-  - A survey with no headline number; the volume part (2B) is [unverified].
+  - A survey with no headline number; the volume part (2B) is [not verified: Crossref and OpenAlex
+    give pages 1221–1288 and ISBN 9780444594068 but no volume or part].
 
 **What the paper compares:** our local-projection paths after equity- versus credit-financed
 busts against the JST paths (about 0 vs −3.6 pp at five years); [a comparison that belongs to another study by the
@@ -208,7 +216,8 @@ gradient favours the low end.
     Quarterly* 89(4): 1–24
     ([page](https://www.richmondfed.org/publications/research/economic_quarterly/2003/fall/couperhejkalwolman)):
     the 1997–2000 boom rested on forecasts that proved badly wrong.
-  - Gordon and Field on railway overbuild: [unverified], not checked.
+  - Gordon and Field on railway overbuild: [not verified: no specific work is cited, so there is
+    nothing to look up].
 
 **What the paper compares:** our 2000–02 benchmark against Doms's −0.4 pp of GDP growth, a
 contribution to growth rather than the roughly 1 pp level fall in the research note; railways
@@ -243,7 +252,8 @@ contribution to growth rather than the roughly 1 pp level fall in the research n
   AI-focused valuations "appear stretched"; correction risk "has increased".
 - **BIS Annual Economic Report 2026** [content secondary]: the top five hyperscalers spend more
   than their free cash flow, with the gap financed by debt and private credit.
-- **Krugman's 2.4–3.2% of GDP: source [unverified].**
+- **Krugman's 2.4–3.2% of GDP: source [not verified: no source located; bibliographic APIs do not
+  index blog posts and web search was unavailable].**
   - It is not in his 6 or 11 Oct 2026 posts.
   - It matches Wachter & Wachter's worldwide 2.5% for 2026, or a figure derived from Van
     Nieuwerburgh's "over $10tn to 2032" (not checked).
@@ -291,7 +301,8 @@ b_{t+1} - b_t = \frac{r - g}{1 + g}\, b_t - s_{t+1}
   - Jiang, Lustig, Van Nieuwerburgh & Xiaolan (2024), "The U.S. Public Debt Valuation Puzzle,"
     *Econometrica* 92(4): 1309–1347, [doi:10.3982/ECTA20497](https://doi.org/10.3982/ECTA20497).
   - Mian, Straub & Sufi (2022), "A Goldilocks Theory of Fiscal Deficits," NBER
-    [w29707](https://www.nber.org/papers/w29707) (AER 2025 version [unverified]).
+    [w29707](https://www.nber.org/papers/w29707) (*AER* 115(12): 4253–4291, 2025, doi 10.1257/aer.20220308
+    [verified 2026-10-29: metadata]).
 
 **What the paper compares:** fiscal-offset multipliers spanning Ramey–Zubairy (≤1.5) to Christiano
 et al. (2.3–3.7). H4 debt stress is a term-premium shock in basis points, set against Laubach's
@@ -300,8 +311,8 @@ et al. (2.3–3.7). H4 debt stress is a term-premium shock in basis points, set 
 ## 8. Inflation-expectations anchoring
 
 - **University of Michigan Surveys of Consumers**, 5–10-year expected inflation
-  ([sca.isr.umich.edu](https://sca.isr.umich.edu)). Table name [unverified]: the site could not
-  be reached.
+  ([sca.isr.umich.edu](https://sca.isr.umich.edu)). Table name [not verified: sca.isr.umich.edu did
+  not resolve (DNS failure) on 2026-10-29].
 - **Reis (2022).** "Losing the Inflation Anchor." *BPEA* Fall 2021: 307–379.
   [doi:10.1353/eca.2022.0004](https://doi.org/10.1353/eca.2022.0004).
   - Also BIS WP 1060 ([page](https://www.bis.org/publ/work1060.htm)): central banks let inflation
@@ -309,7 +320,8 @@ et al. (2.3–3.7). H4 debt stress is a term-premium shock in basis points, set 
 - **Bernanke & Blanchard (2025).** "What Caused the U.S. Pandemic-Era Inflation?" *AEJ: Macro*
   17(3): 1–35. [doi:10.1257/mac.20230195](https://doi.org/10.1257/mac.20230195).
   - Mostly price shocks; labour-market tightness had a smaller but more persistent effect.
-  - "Expectations stayed anchored" is not in the abstract [unverified].
+  - "Expectations stayed anchored" is not in the abstract (the word "anchored" does not appear)
+    [verified 2026-10-29: abstract]; whether the body says it was not checked.
 - **Carvalho, Eusepi, Moench & Preston (2023).** "Anchored Inflation Expectations." *AEJ: Macro*
   15(1): 1–47. [doi:10.1257/mac.20200080](https://doi.org/10.1257/mac.20200080).
   - Long-run expectations follow short-run surprises when unanchored; the model dates such

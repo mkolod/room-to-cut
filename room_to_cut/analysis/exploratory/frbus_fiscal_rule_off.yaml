@@ -1,0 +1,79 @@
+label: EXPLORATORY sensitivity (author decision 2026-10-26); not preregistered; replaces no frozen result
+setting: 'FRB/US, fiscal switches dfpdbt = 0, dfpsrp = 0 (frozen: dfpdbt 0, dfpsrp 1); every other setting
+  as frozen'
+coverage:
+  cells: 108
+  draws_per_cell: 200
+  pairs: 21600
+  runs:
+  - nobound
+  - bound
+  - fisc_1
+  - fisc_2
+  seconds: 1142.5
+rule_off:
+  n_pairs: 21600
+  n_pairs_bound_costs_output: 6075
+  fiscal:
+    fisc_1_multiplier: 0.7492938348418792
+    fisc_1_share_filled: 0.5180642335269272
+    fisc_2_multiplier: 0.6880567687155673
+    fisc_2_share_filled: 0.9495103223940621
+  fiscal_rules_based:
+  - multiplier: 0.8
+    share_filled: 0.9643539805192094
+    stimulus_needed_pp: 1.0369636255989723
+  - multiplier: 1.5
+    share_filled: 1.8081637134735176
+    stimulus_needed_pp: 0.5530472669861185
+  - multiplier: 2.3
+    share_filled: 2.7725176939927265
+    stimulus_needed_pp: 0.3606830002083382
+  - multiplier: 3.7
+    share_filled: 4.460137159901343
+    stimulus_needed_pp: 0.22420835148085885
+  bands_unweighted_5_95:
+    fisc_1_multiplier:
+      n: 21600
+      lo: 0.7433496545289294
+      median: 0.7492938348418792
+      hi: 0.7546252425467262
+      share_neg: 0.0
+    fisc_1_share_filled:
+      n: 6075
+      lo: 0.10093270928653082
+      median: 0.5180642335269272
+      hi: 9.203236758257846
+      share_neg: 0.0
+    fisc_2_multiplier:
+      n: 21600
+      lo: 0.6826322237388669
+      median: 0.6880567687155673
+      hi: 0.692998667602008
+      share_neg: 0.0
+    fisc_2_share_filled:
+      n: 6075
+      lo: 0.18331952204917254
+      median: 0.9495103223940621
+      hi: 16.91057868205182
+      share_neg: 0.0
+frozen:
+  fiscal:
+    fisc_1_multiplier: 0.6906474807224416
+    fisc_1_share_filled: -0.09016074639718216
+    fisc_2_multiplier: 0.6297345041740292
+    fisc_2_share_filled: -0.2304897285647441
+  fiscal_rules_based:
+  - multiplier: 0.8
+    share_filled: 0.8260545054957744
+    stimulus_needed_pp: 1.2105738705460223
+  - multiplier: 1.5
+    share_filled: 1.5488521978045768
+    stimulus_needed_pp: 0.6456393976245453
+  - multiplier: 2.3
+    share_filled: 2.374906703300351
+    stimulus_needed_pp: 0.42106917236383384
+  - multiplier: 3.7
+    share_filled: 3.8205020879179568
+    stimulus_needed_pp: 0.2617457017396805
+  source: findings.yaml verdicts.frbus (dfpsrp = 1, 200 draws)

@@ -15,6 +15,8 @@ def c():
 
 @pytest.fixture(scope="module")
 def model(c):
+    # econpizza (and jax) come with the optional nk extra, which CI does not install
+    pytest.importorskip("econpizza", reason="optional nk extra (econpizza) not installed")
     return P.NKModel(c["nk"], 60)
 
 
@@ -48,6 +50,7 @@ def test_bound_respected_and_binds(model):
 
 
 def test_pydsge_agrees_with_bound(c, model, tmp_path):
+    pytest.importorskip("pydsge", reason="optional nk extra (pydsge) not installed")
     ts = c["nk"]["textbook_shock"]
     e = model.solve(shock_u=ts["size_annualised_pp"], rho_i=0.0, lb=-2.0)
     p = P.pydsge_textbook(c["nk"], -2.0, ts["size_annualised_pp"], ts["rho"], 60, tmp_path)

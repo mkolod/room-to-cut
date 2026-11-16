@@ -1,0 +1,242 @@
+# Figures ([internal file]). Presentation only: draws the tidy CSVs that
+# make_inputs.py wrote from the stored record (findings.yaml, tag prereg-v2, run 2026-10-26)
+# and, kept apart and labelled, the exploratory FRB/US fiscal-rule-off sensitivity
+# (analysis/exploratory/frbus_fiscal_rule_off.yaml). No estimation, no model run. Usage:
+#   Rscript room_to_cut/analysis/figures/make_figures.R [data_dir] [out_dir]
+# Margins (preregistration/room_to_cut.md, section 2, lines 148-151): Δ1 = 0.25 pp of GDP,
+# Δ2 = 0.5 pp of policy rate (threshold 0.8), Δ3 = 4 quarters or log ratio ±0.223,
+# Δ4 = log 1.25 = 0.223. The JST contrast has no margin.
+source("R/figures/theme_paper.R")
+suppressPackageStartupMessages(library(patchwork))
+
+args <- commandArgs(trailingOnly = TRUE)
+data_dir <- if (length(args) >= 1) args[1] else "room_to_cut/figures/data"
+out <- if (length(args) >= 2) args[2] else "room_to_cut/figures"
+D1 <- 0.25; D2 <- 0.5; D3Q <- 4; DLOG <- log(1.25)
+blue <- AIL_OKABE_ITO[["blue"]]
+verm <- AIL_OKABE_ITO[["vermillion"]]
+rd <- function(f) utils::read.csv(file.path(data_dir, f), check.names = FALSE, encoding = "UTF-8")
+num <- function(x, d = 2) sub("^-", "−", formatC(x, format = "f", digits = d))
+cap <- function(...) paste(c(...), collapse = "\n")
+ink_mix <- function(mode, w) ail_mix(ail_mode(mode)$ink, ail_mode(mode)$paper, w)
+txt <- function(mode, w = 0.75) list(size = 8, size.unit = "pt", family = ail_font(),
+                                     colour = ink_mix(mode, w))
+BAND_NOTE <- "Bars: 90% band = stored 5th–95th percentile of the Monte Carlo (108 grid cells × 200 draws, cell-weighted); dot: median."
+NO_DRAWS <- "50% and 95% bands and the draws themselves are not stored, so they are not drawn."
+MODELS <- c("Rules", "NK", "FRB/US")
+
+# ---- 1. H1: shock size D by import variant ----------------------------------------------------
+h1v <- rd("h1_variants.csv")
+h1b <- rd("h1_bands.csv")
+qlab <- c(D = "D, confirmatory (preregistered label: smaller detected)",
+          D_T = "Dᵀ, above-trend, secondary (no label)")
+h1_rows <- rbind(
+  data.frame(quantity = "D", y = h1v$variant, value = h1v$D, weight = h1v$weight),
+  data.frame(quantity = "D_T", y = h1v$variant, value = h1v$D_T, weight = h1v$weight))
+h1_band <- data.frame(quantity = h1b$quantity, y = "Weighted 90% band", estimate = h1b$median,
+                      `lower_0.9` = h1b$`lower_0.9`, `upper_0.9` = h1b$`upper_0.9`, check.names = FALSE)
+ylev <- rev(c("Weighted 90% band", h1v$variant))
+h1_rows$y <- factor(h1_rows$y, levels = ylev); h1_band$y <- factor(h1_band$y, levels = ylev)
+h1_rows$panel <- factor(qlab[h1_rows$quantity], levels = qlab)
+h1_band$panel <- factor(qlab[h1_band$quantity], levels = qlab)
+h1_fig <- function(mode) {
+  ggplot() +
+    ail_margin(D1, mode, axis = "x") +
+    geom_vline(xintercept = -1, colour = ink_mix(mode, 0.55), linewidth = 0.3, linetype = "22") +
+    ail_pointintervals(h1_band, blue, mode, x = "y", levels = 0.9, horizontal = TRUE) +
+    geom_point(data = h1_rows, aes(value, y, size = weight), colour = ail_col(blue, mode)) +
+    geom_text(data = h1_rows, aes(value, y, label = num(value)), vjust = -1.1,
+              size = 8, size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.75)) +
+    scale_size_area(max_size = 3.2, guide = "none") +
+    facet_wrap(~panel, ncol = 1) +
+    scale_x_continuous(limits = c(-1.25, 0.3), breaks = seq(-1.25, 0.25, 0.25)) +
+    scale_y_discrete(expand = expansion(add = c(0.6, 0.9))) +
+    labs(title = "Shock size D, net of imports, by import variant",
+         x = "D = AI run-up − 1990s run-up (pp of GDP)", y = NULL,
+         caption = cap(
+           "Dots: the five stored import variants (area ∝ weight 1/3, 1/3, 1/9 × 3); the band is their weighted 5th–95th percentile.",
+           "The 95% band (computed with the frozen wquantile) is identical, so it is not drawn separately. Measurement band, not sampling.",
+           "Grey: ±Δ1 = 0.25 pp of GDP, preregistered (prereg. §2, l. 148). Dashed: about 1 pp, the 2000–02 fall (frozen text l. 284),",
+           "a reference value applied after the run, not a margin. Variants differ by more than 2Δ1 (frozen guard, l. 671).")) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+}
+
+# ---- 2. H2: G = needed cut − room, by tradition and tools -------------------------------------
+h2 <- rd("h2.csv")
+h2$estimate <- h2$median
+h2$y <- factor(h2$model, levels = rev(MODELS))
+h2$panel <- factor(sprintf("%s pp of new tools; common label: %s", h2$tools, h2$common),
+                   levels = unique(sprintf("%s pp of new tools; common label: %s", h2$tools, h2$common)))
+h2$lab <- sprintf("P(bind) %s · P(room) %s\n%s", num(h2$P_bind), num(h2$P_room), h2$verdict)
+h2_fig <- function(mode) {
+  ggplot() +
+    ail_margin(D2, mode, axis = "x") +
+    ail_pointintervals(h2, blue, mode, x = "y", levels = 0.9, horizontal = TRUE) +
+    geom_text(data = h2, aes(x = 2.9, y = y, label = lab), hjust = 0, lineheight = 0.9,
+              size = 8, size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.75)) +
+    facet_wrap(~panel, ncol = 1) +
+    scale_x_continuous(limits = c(-6.6, 8.6), breaks = seq(-6, 2, 2)) +
+    labs(title = "Room to cut at the lower bound, by modeling tradition",
+         x = "G = cut needed − room (pp of policy rate; > 0: the bound binds)", y = NULL,
+         caption = cap(BAND_NOTE, NO_DRAWS,
+                       "Grey: ±Δ2 = 0.5 pp (prereg. §2, l. 149). P(bind) = share G > 0; P(room) = share G < −Δ2; threshold 0.8.",
+                       "Right column: the preregistered label per model; strip: the common label (all models must agree).")) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+}
+
+# ---- 3. H3: duration at the bound and cumulative gaps -----------------------------------------
+h3 <- rd("h3.csv")
+h3$estimate <- h3$median
+h3q <- h3[h3$quantity == "dQ", ]
+h3q$y <- factor(sprintf("%s\n%s (binding %s)", h3q$model, h3q$verdict, num(h3q$share_binding)),
+                levels = rev(sprintf("%s\n%s (binding %s)", h3q$model, h3q$verdict, num(h3q$share_binding))))
+h3g <- h3[h3$quantity != "dQ", ]
+gname <- c(H3_cum_gap_logratio = "output gap", H3_cum_u_gap_logratio = "unemployment gap")
+h3g$y <- factor(sprintf("%s, cumulative %s\n%s", h3g$model, gname[h3g$quantity], h3g$verdict),
+                levels = rev(sprintf("%s, cumulative %s\n%s", h3g$model, gname[h3g$quantity], h3g$verdict)))
+h3_fig <- function(mode) {
+  a <- ggplot() + ail_margin(D3Q, mode, axis = "x") +
+    ail_pointintervals(h3q, blue, mode, x = "y", levels = 0.9, horizontal = TRUE) +
+    labs(subtitle = sprintf("ΔQ: quarters at the bound vs 2009–15 (28); common label: %s", h3q$common[1]),
+         x = "ΔQ (quarters)", y = NULL) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+  b <- ggplot() + ail_margin(DLOG, mode, axis = "x") +
+    ail_pointintervals(h3g, blue, mode, x = "y", levels = 0.9, horizontal = TRUE) +
+    labs(subtitle = "Cumulative gaps vs 2009–15, log ratio (no common label)", x = "log ratio", y = NULL) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+  (a / b) + plot_layout(heights = c(3, 4)) + plot_annotation(
+    title = "How long the bound would bind, by modeling tradition",
+    caption = cap(BAND_NOTE, NO_DRAWS,
+                  "Grey: Δ3 = ±4 quarters, or a gap ratio outside [0.8, 1.25] = ±0.223 in logs (prereg. §2, l. 150).",
+                  "The NK ΔQ band is dominated by explosive equilibria at the bound (METHODS.md §7; reporting note §6a)."),
+    theme = theme_paper(mode))
+}
+
+# ---- 4. H4: constraints (FRB/US carries the verdict) ------------------------------------------
+h4 <- rd("h4.csv")
+h4$estimate <- h4$median
+slab <- c(lr_h4a_1 = "De-anchoring, starting gap 1.0 pp (verdict)", lr_h4a_0 = "De-anchoring, starting gap 0",
+          `lr_h4a_0.5` = "De-anchoring, starting gap 0.5 pp",
+          lr_h4b_73_half = "Term premium +73 bp, stimulus halved (verdict)",
+          lr_h4b_35_full = "Term premium +35 bp, full stimulus",
+          lr_h4b_73_withdrawn_after_4 = "Term premium +73 bp, stimulus withdrawn after 4 q")
+h4$y <- factor(slab[h4$scenario], levels = rev(slab))
+h4_fig <- function(mode) {
+  ggplot() +
+    ail_margin(DLOG, mode, axis = "x") +
+    ail_pointintervals(h4[h4$role != "verdict scenario", ], AIL_OKABE_ITO[["skyblue"]], mode,
+                       x = "y", levels = 0.9, horizontal = TRUE) +
+    ail_pointintervals(h4[h4$role == "verdict scenario", ], blue, mode, x = "y", levels = 0.9,
+                       horizontal = TRUE) +
+    labs(title = "Do de-anchoring and a term premium tighten the constraint? (FRB/US)",
+         x = "log ratio of cumulative output loss, constrained vs unconstrained (> 0: worse)", y = NULL,
+         caption = cap(BAND_NOTE, NO_DRAWS,
+                       "Grey: ±Δ4 = log 1.25 = 0.223 (prereg. §2, l. 151). Dark blue: the scenarios that carry the verdict (both: constraint worsens);",
+                       "light blue: the other preregistered scenarios, reported only. The NK differences carry no verdict and are not drawn.")) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+}
+
+# ---- 5. JST local projection contrast ---------------------------------------------------------
+jst <- rd("jst.csv")
+ref <- rd("jst_reference.csv")
+clab <- c(primary = "Primary contrast (β⁵ + γ⁵ Hi) − γ⁵ Lo (the test, h = 5)",
+          secondary = "γ Hi − γ Lo (reported, no test)")
+jst$panel <- factor(clab[jst$contrast], levels = clab)
+jst$x <- jst$h
+wcr <- transform(jst, x = h + 0.22)
+refs <- merge(ref, data.frame(panel = factor(clab, levels = clab)), by = NULL)
+refs$lab <- sprintf("JST %s: %s", ifelse(grepl("Table 5", refs$source), "T5", "T6"), num(refs$value))
+jst_fig <- function(mode) {
+  ggplot() +
+    geom_hline(yintercept = 0, colour = ink_mix(mode, 0.5), linewidth = 0.3) +
+    geom_segment(data = refs, aes(x = 4.55, xend = 5.45, y = value, yend = value),
+                 colour = ail_col(verm, mode), linewidth = ail_lw(0.9), linetype = "22") +
+    geom_text(data = refs, aes(x = 5.5, y = value, label = lab), hjust = 0, size = 8, size.unit = "pt",
+              family = ail_font(), colour = ail_col(verm, mode)) +
+    ail_pointintervals(jst, blue, mode, x = "x") +
+    geom_linerange(data = wcr, aes(x = x, ymin = `wcr_lower_0.9`, ymax = `wcr_upper_0.9`),
+                   colour = ink_mix(mode, 0.75), linewidth = ail_lw(0.8)) +
+    geom_point(data = wcr, aes(x = x, y = estimate), shape = 18, size = 1.4, colour = ink_mix(mode, 0.75)) +
+    facet_wrap(~panel, ncol = 2) +
+    scale_x_continuous(breaks = 1:5, limits = c(0.7, 6.6)) +
+    labs(title = "Equity busts in high- vs low-credit booms (secondary sampling test)",
+         x = "Horizon h (years)", y = "100 × log real GDP per capita, h years after the peak",
+         caption = cap(
+           "Blue: 50%, 90%, 95% intervals from the stored SE with t(15), 16 countries (computed, as in reporting note §5; not the frozen method).",
+           "Grey, offset: the stored 90% wild-cluster-bootstrap-t interval (frozen method). h = 5: −3.64, p(WCR) 0.096.",
+           "Dashed: JST's published year-5 γ contrasts, −2.34 (Table 5) and −1.32 (Table 6): reference values from the frozen text (l. 581–583),",
+           "applied after the run. No margin Δ was preregistered for this contrast; MDE 4.4 pp, power 45% at −3 pp (dry run). 16 countries, n 204–234.")) +
+    coord_cartesian(clip = "off") +
+    theme_paper(mode) + theme(panel.spacing = unit(14, "pt"))
+}
+
+# ---- 6. EXPLORATORY: FRB/US fiscal block with the fiscal rule off -----------------------------
+ex <- rd("exploratory_frbus_rule_off.csv")
+exr <- rd("exploratory_frbus_rule_off_rules_based.csv")
+pk <- c(fisc_1 = "Package 1", fisc_2 = "Package 2")
+ex$y <- factor(pk[ex$package], levels = rev(pk))
+ex_sf <- ex[ex$quantity == "share_filled", ]
+ex_mu <- ex[ex$quantity == "multiplier", ]
+set_cols <- function(mode) c(`Frozen record (rule on)` = ail_col(verm, mode),
+                             `Rule off (exploratory)` = ail_col(blue, mode))
+expl_fig <- function(mode) {
+  cols <- set_cols(mode)
+  dodge <- ifelse(ex_sf$setting == "Frozen record (rule on)", 0.12, -0.12)
+  sf <- transform(ex_sf, yy = as.numeric(y) + dodge)
+  a <- ggplot(sf) +
+    geom_vline(xintercept = c(0, 1), colour = ink_mix(mode, 0.5), linewidth = 0.3,
+               linetype = c("solid", "22")) +
+    geom_linerange(aes(y = yy, xmin = `lower_0.9`, xmax = `upper_0.9`, colour = setting),
+                   linewidth = ail_lw(1.6), na.rm = TRUE) +
+    geom_point(aes(value, yy, colour = setting), shape = 21, fill = ail_mode(mode)$paper,
+               size = 1.8, stroke = 0.9) +
+    scale_colour_manual(values = cols) +
+    scale_y_continuous(breaks = seq_along(levels(ex$y)), labels = levels(ex$y),
+                       expand = expansion(add = c(0.3, 0.45))) +
+    scale_x_continuous(transform = scales::transform_pseudo_log(sigma = 0.2),
+                       breaks = c(-0.25, 0, 0.5, 1, 2, 5, 10, 20),
+                       labels = c("−0.25", "0", "0.5", "1", "2", "5", "10", "20")) +
+    geom_text(aes(value, yy, colour = setting, label = ifelse(grepl("Frozen", setting), "frozen", "rule off")),
+              vjust = -1, size = 8, size.unit = "pt", family = ail_font()) +
+    labs(subtitle = "Share of the bound's output cost filled",
+         x = "share filled (pseudo-log scale; 1 = fully filled)", y = NULL) +
+    coord_cartesian(clip = "off") +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+  ends <- exr[exr$multiplier == max(exr$multiplier), ]
+  ends$colour <- cols[ends$setting]
+  ends$label <- ifelse(grepl("Frozen", ends$setting), "frozen (rule on)", "rule off")
+  b <- ggplot(exr, aes(multiplier, stimulus_needed_pp, colour = setting)) +
+    geom_line(linewidth = ail_lw(0.9)) + geom_point(size = 1.4) +
+    scale_colour_manual(values = cols) +
+    geom_text(data = ends, aes(x = multiplier + 0.1, y = stimulus_needed_pp, label = label,
+                               vjust = ifelse(grepl("Frozen", setting), -0.1, 1.1)),
+              hjust = 0, size = 8, size.unit = "pt", family = ail_font()) +
+    coord_cartesian(clip = "off") +
+    scale_x_continuous(breaks = unique(exr$multiplier)) +
+    labs(subtitle = "Rules-based stimulus needed",
+         x = "assumed multiplier", y = "pp of GDP") +
+    theme_paper(mode) + theme(plot.margin = margin(6, 60, 6, 6))
+  (a | b) + plot_layout(widths = c(1.15, 1)) + plot_annotation(
+    title = "EXPLORATORY: FRB/US fiscal block with the fiscal rule switched off",
+    subtitle = "Not preregistered; replaces no frozen result (author decision 2026-10-26; diagnosis §2.1)",
+    caption = cap(
+      "Vermillion: frozen record (dfpsrp = 1), median only (no band stored). Blue: rule off (dfpdbt = dfpsrp = 0), median and",
+      "unweighted 5th–95th percentile over the 6,075 pairs where the bound costs output (21,600 pairs = 108 cells × 200 draws).",
+      "Every other setting as frozen. No margin applies: the fiscal blocks are reported only, with no verdict.",
+      "Source: analysis/exploratory/frbus_fiscal_rule_off.yaml."),
+    theme = theme_paper(mode))
+}
+
+figs <- list(
+  h1_shock = list(h1_fig, 4.6),
+  h2_room = list(h2_fig, 3.8),
+  h3_duration = list(h3_fig, 5.0),
+  h4_constraints = list(h4_fig, 3.6),
+  jst_contrast = list(jst_fig, 4.2),
+  exploratory_frbus_fiscal_rule_off = list(expl_fig, 3.8)
+)
+for (nm in names(figs)) {
+  s <- ail_save(figs[[nm]][[1]], nm, out, height = figs[[nm]][[2]])
+  cat(sprintf("%-40s %-6s pdf %5.0f KB  max marks %d\n", nm, s$path, s$final_pdf_bytes / 1024,
+              max(unlist(s$marks_per_layer))))
+}

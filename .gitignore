@@ -7,7 +7,7 @@
 .venv/
 __pycache__/
 *.pyc
-renv/library/
+renv/library
 data/raw/*
 data/interim/*
 data/processed/*
@@ -27,3 +27,7 @@ logs/
 .venv-frbus/
 models/frbus/*
 !models/frbus/requirements.txt
+
+# Paper PDFs are rendered to a release folder, never committed
+papers/*/paper/*.pdf
+

@@ -215,6 +215,11 @@ Code:
   baseline is reproduced. The starting gap is added to ptr in the quarter before the start.
 - **Spread.** The drawdown-driven BBB spread path (`S.spread_path`, 1.4 bp per pp of drawdown;
   decided 2026-10-26) enters as the ex-ante rbbbp add-factor (`P.exante_ar1`).
+- **Length of the shock paths (documented 2026-10-26; author decision, no change).** Every shock
+  path is `frbus.horizon_quarters` = 60 quarters long, the same as the solve window. The spread
+  and the term premium are held at their levels to quarter 59, and the simulation ends there. With
+  VAR expectations, nothing after quarter 59 enters the solution. See the NK counterpart in
+  section 7 and the [diagnosis note](exploratory/diagnosis_2026-10-26.md), section 5.
 - **Sensitivity.** `A.sensitivity_block` on point inputs (`A.central_draw`) for every cell, no
   verdict (`A.sensitivity_summary`): the Taylor rule (dmptay), model-consistent expectations
   ("mcap+wp"), and H4a with constant gains 0.02 and 0.145. The wealth sensitivities (lasting flow,
@@ -245,6 +250,15 @@ Code:
   the iteration limit is `nk.maxit` = 200 (econpizza's default 30; decided 2026-10-26). Runs are
   grouped by parameter set, because econpizza recompiles when lb or the gain changes.
 - **Failures.** Runs that fail to converge are recorded in `failed_runs`, not dropped silently.
+- **Length of the shock paths (documented 2026-10-26; author decision, no change).**
+  `A.nk_cell_runs` passes the 60-quarter paths (`nk.horizon_quarters`) of the demand impulse, the
+  spread (held after the reversal) and the term premium (`np.full(nq, tp)`) into a
+  `nk.pf_horizon` = 200-quarter perfect-foresight solve. So the spread and the term premium drop to
+  zero at quarter 60, and agents foresee it. Section 7.2's "persistent over the episode" does not
+  settle the point. The exploratory diagnosis found that holding them to quarter 199 instead makes
+  the explosive runs below larger: one bound run goes from a minimum gap of −131 to −234, and the
+  h4b runs then have no single-spell equilibrium ([diagnosis note](exploratory/diagnosis_2026-10-26.md), section 1.1). The cut at
+  quarter 60 is kept.
 - **Analytical checks.**
   - `P.nk_textbook_closed_form`: Galí's closed form, no smoothing, AR(1) natural-rate shock;
   - `P.nk_linear`: the stacked linear system solved exactly.
@@ -262,6 +276,54 @@ Code:
     with the spread, and to a term premium of half its size), the iteration limit;
   - `tests/estimators/test_learning.py::test_nk_implements_the_gain_law`;
   - check 6.
+
+### Known limitation: explosive NK equilibria at the bound (documented 2026-10-26; author decision, no deviation)
+
+Source: the exploratory diagnosis of the frozen run ([diagnosis note](exploratory/diagnosis_2026-10-26.md)). That note reproduces
+the frozen NK block exactly and changes nothing in the record.
+
+- **Mechanism (the forward-guidance puzzle).** While the rate is held at the bound, the IS and
+  Phillips curves solved backward from the exit date give
+
+  ```math
+  \begin{pmatrix} x_t \\ \Pi_t \end{pmatrix} = M \begin{pmatrix} x_{t+1} \\ \Pi_{t+1} \end{pmatrix} + \text{wedges},
+  \qquad M = \begin{pmatrix} 1 & \tfrac{1}{4\sigma} \\ \kappa_4 & \beta + \tfrac{\kappa_4}{4\sigma} \end{pmatrix}
+  ```
+
+  With the Galí calibration (κ<sub>4</sub> = 0.687, σ = 1, β = 0.99), the largest eigenvalue of M
+  is 1.503 per quarter. A spell of Q quarters at the bound therefore amplifies the foreseen
+  wedges, mainly the spread held for 60 quarters and, in H4b, the term premium, by about
+  1.5<sup>Q</sup>: about 2,300 at Q = 19. See Carlstrom, Fuerst & Paustian (2015) and McKay,
+  Nakamura & Steinsson (2016).
+- **Threshold.** Below a threshold shock size, the solution has a short spell late in the episode
+  (minimum gap about −1 to −10% of potential). Above it, that solution no longer exists. The only
+  single-spell perfect-foresight equilibrium left starts at the bound in quarter 0 and lasts 15–20
+  quarters, with gaps from −10 to −7,336% of potential.
+  - The switch is a jump: scaling one pair's impulse by 1.05 takes its minimum gap from −1.6 to −38.
+  - No bound run has a minimum gap between −9.92 and −10.03.
+  - econpizza solves these runs correctly. An independent piecewise-linear solver reproduces its
+    paths to 2e-12, and on a sample of 36 pairs it is the only verified single-spell equilibrium.
+- **Extent in the frozen run.**
+  - 2,878 of the 3,201 binding bound runs are explosive (minimum gap < −10).
+  - The h4b runs are explosive in up to 17,851 of 21,600 pairs, and the fiscal runs in about 2,800.
+  - Explosive bound runs occur in the large-impulse cells: 36% of pairs at w = 1, 0% at w = 0;
+    24.5% at d<sub>2000</sub>, 0% at d = 0.2.
+  - All 2,878 pairs also have failed H4a runs. The frozen code drops the failed runs before use.
+- **NK-only quantities they dominate (reported, no verdict):**
+  - the H4b difference band (frozen median 2,845);
+  - `H3_full_horizon` (median −2,987);
+  - `fiscal_rules_based` (stimulus needed 100–466 pp);
+  - the NK fiscal block (share filled 0.015 and 0.031);
+  - and the NK-only `H3_cum_gap_logratio`.
+- **Common verdicts: unchanged.**
+  - NK enters H2 through C, from the no-bound run, which never explodes. It enters H3_Q through
+    the bound run.
+  - Excluding the affected pairs leaves every common verdict as frozen, at every exclusion rule
+    tried (diagnosis note, section 1.3).
+  - That exclusion is selection on the outcome, not a correction: all 1,464 pairs with C above the
+    room are explosive pairs.
+  - **The frozen numbers stand as the record.** Read the NK quantities listed above with this
+    limitation in mind.
 
 ## 8. H2 (§2)
 
@@ -319,6 +381,13 @@ Code:
   stimulus, together with the share of the bound-induced gap filled (`A.summarise`).
   `P.fiscal_rules` gives the rules-based shares filled and stimulus needed for multipliers 0.8,
   1.5, 2.3 and 3.7.
+- **FRB/US fiscal closure (exploratory sensitivity, author decision 2026-10-26).** The frozen
+  closure is the shipped demo's surplus-ratio rule (dfpsrp 1). Under it, the FRB/US share filled
+  is negative: after the stimulus the tax-rate trend rises and the inertial rule raises the funds
+  rate, which together claw back more than the stimulus adds. An exploratory run of the FRB/US
+  fiscal block with the fiscal rule off (dfpdbt 0, dfpsrp 0) is reported in
+  `exploratory/frbus_fiscal_rule_off.yaml` and in the [diagnosis note](exploratory/diagnosis_2026-10-26.md), section 2.1. It
+  replaces no frozen number.
 - **Tests:** `test_policy.py::test_fiscal_paths`, `::test_run_specs_cover_sections_5_to_7`,
   `::test_sensitivity_settings_cover_the_decisions`; `tests/estimators/test_learning.py`: the
   threshold from the published parameters, the gain law's regimes on simulated paths (the switch
@@ -580,6 +649,74 @@ for A<sub>AI</sub>, W<sub>0</sub> and the DFA shares; the target range is the on
 data-centre cross-check (§4.1), the SEP longer-run alternative for r* (§5.2), ACM and Kim–Wright
 term premia, and the expectations series.
 
+## 16. Figures (presentation only, added 2026-10-27)
+
+Drawn from the stored record in the house style ([internal file]). Nothing is estimated and
+no model is run. `make figures` runs `figures/make_inputs.py` (stored values to tidy CSVs in
+`../figures/data/`) and `figures/make_figures.R` (PDF, light and dark PNG, JSON sidecar in
+`../figures/`). Labels appear only beside the numbers, never as the headline.
+
+Common to H2–H4: the bars are the stored 90% bands, the cell-weighted 5th–95th percentiles of the
+Monte Carlo over 108 grid cells × 200 draws (§12), with the median as a dot. These are
+model-calculation bands, not sampling intervals. The 50% and 95% bands and the draws themselves
+are not stored (`findings.yaml` keeps bands, medians and per-cell medians, and no per-draw table
+was saved under data/), so they are **not drawn**. The halfeyes and quantile dotplots of the draws
+**need saved draws**. Margins: preregistration §2, lines 148–151.
+
+1. **`h1_shock`**: D (confirmatory) and D<sup>T</sup> (secondary, no label) by import
+   variant. The dots are the five stored variant values, with area proportional to weight (1/3,
+   1/3, 1/9 × 3); the bar is their weighted 5th–95th percentile. The 95% band, computed with the
+   frozen `wquantile` (reporting note §1), is the same, so it is not drawn separately. Grey:
+   ±Δ<sub>1</sub> = 0.25 pp of GDP. Dashed: the 2000–02 fall of "about 1 pp" (frozen text, line
+   284), a reference value applied after the run, not a margin.
+2. **`h2_room`**: G = cut needed − room, for each tradition (rules, NK, FRB/US), with 0 and
+   3 pp of new tools. The right column gives P<sub>bind</sub>, P<sub>room</sub> and each model's
+   label; the strip gives the common label. Grey: ±Δ<sub>2</sub> = 0.5 pp; threshold 0.8.
+3. **`h3_duration`**: ΔQ (quarters at the bound minus 28, the 2009–15 spell), for each
+   tradition, against ±Δ<sub>3</sub> = 4 quarters, with the share binding. Below it: the
+   cumulative output and unemployment gap log ratios (NK, FRB/US) against ±log 1.25. The NK ΔQ
+   band is dominated by explosive equilibria (§7).
+4. **`h4_constraints`**: the FRB/US log ratios that carry H4. The verdict scenarios are H4a
+   (starting gap 1.0) and H4b (+73 bp, stimulus halved). The other preregistered scenarios are
+   shown lighter and are reported only. Grey: ±Δ<sub>4</sub> = 0.223. The NK H4 differences carry
+   no label and are not drawn.
+5. **`jst_contrast`**: the primary contrast (β<sup>h</sup> + γ<sub>h</sub><sup>eq,Hi</sup>) −
+   γ<sub>h</sub><sup>eq,Lo</sup> and γ<sup>Hi</sup> − γ<sup>Lo</sup> at h = 1–5 (100 × log real
+   GDP per capita; 16 countries, n 204–234). Blue: 50/90/95% intervals from the stored SE with
+   t(15). These are computed, as in reporting note §5, and are not the frozen method. Grey,
+   offset: the stored 90% wild-cluster-bootstrap-t interval (the frozen method). Dashed: JST's
+   published year-5 γ contrasts, −2.34 (Table 5) and −1.32 (Table 6), reference values from the
+   frozen text (lines 581–583) applied after the run. **No margin Δ was preregistered for this
+   contrast, so none is drawn.** MDE 4.4 pp; power 45% at −3 pp (dry run).
+6. **`exploratory_frbus_fiscal_rule_off`**: **EXPLORATORY, not preregistered; it replaces
+   no frozen result** (author decision 2026-10-26; diagnosis §2.1). It shows the FRB/US share
+   filled by fiscal packages 1 and 2, and the rules-based stimulus needed by assumed multiplier,
+   frozen record (rule on, dfpsrp 1; medians only, no band stored) against rule off (dfpdbt =
+   dfpsrp = 0). The rule-off bands are the unweighted 5th–95th percentiles over the 6,075 pairs
+   where the bound costs output (of 21,600). No margin applies. Source:
+   `exploratory/frbus_fiscal_rule_off.yaml`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/h2_room-dark.png">
+  <img alt="H2: room to cut by tradition, 90% bands against ±0.5 pp" src="../figures/h2_room-light.png" width="800">
+</picture>
+
+## 17. Not frozen: reporting, diagnosis, descriptive breakdown and manuscript
+
+Everything below reads the frozen record or reproduces it; none of it is a frozen path or changes a
+frozen number.
+
+| What | Code | Check or test | Output |
+|---|---|---|---|
+| Reporting under the size-before-significance rule (2026-10-26) | none (mechanical transformations of stored values; marked "computed") | the H1 95% band uses the frozen `shock` weighted quantile | `reporting_2026-10-26.md` |
+| Exploratory diagnosis (explosive NK equilibria; negative FRB/US fiscal share; FRB/US fiscal rule off) | `src/roomtocut/analysis/diag.py` (listed as `NOT_FROZEN` in `tests/unit/test_run.py`) | no unit test; its built-in check is the reproduction of the frozen record (NK per-cell medians to 2.5e-8, FRB/US credit basis to 5.7e-13) and an independent stacked NK solver (to 2.3e-12) | `exploratory/` (`diagnosis_2026-10-26.md`, `frbus_fiscal_rule_off.yaml`, CSVs, `nk_report.json`) |
+| FRB/US breakdown by grid dimension (descriptive, 2026-10-29) | `descriptive/frbus_by_grid.py` | `tests/unit/test_frbus_breakdown.py` (grid order matches `resolve_grid`, planted cells, CSV matches findings) | `descriptive/frbus_by_grid_dimension.csv` |
+| Figures (section 16) | `figures/make_inputs.py`, `figures/make_figures.R` | presentation only; the JSON sidecars record the vector/raster rule | `../figures/` |
+| Manuscript v1 (2026-11-16) | `../paper/paper.tex`, `../paper/supplement.tex`, `../popsci/popsci.tex` (tectonic; build lines in each file's header) | every number is read from the outputs above or `findings.yaml`; nothing re-estimated | PDFs in a release folder (never committed) |
+
+Manuscript v1 changed only figure titles and the H4 row labels in `make_figures.R` (internal labels
+such as "the paper, H1:" removed, the clipped H4 axis title shortened); the plotted values are unchanged.
+
 ## Open items
 
 The open items of the first version were decided by the author on 2026-10-25 and 2026-10-26
@@ -600,3 +737,131 @@ cells; criterion and method kept). What remains:
    rule", not the MPR's balanced-approach rule; the Carvalho et al. AEJ text was not accessible
    (working-paper numbers), and the quarterly scale of their π̄ is inferred; the CGM units (pp of
    spread per % of return) are inferred from the paper's own reading, not stated.
+
+## Paper-text notes (author decision 2026-10-28, prior-art audit)
+
+Source: [internal prior-art audit], the paper (author decisions AD2
+to AD4, accepted as recommended; the internal decision log, "Prior-art audit of this study
+"). These are lines for the paper text only. No model is re-run, no frozen number,
+band or verdict changes, and nothing here is a deviation. The citation slips in the frozen text
+(AD1) are listed in
+[preregistration/errata/room_to_cut.md](../../../preregistration/errata/room_to_cut.md).
+
+- **AD2: the traditions' disagreement as known model properties.** In the discussion of H2
+  without tools and H3, one paragraph states that FRB/US outcomes at the bound are known to depend
+  on the fiscal-stabilisation rule and on model-consistent versus VAR expectations, and that
+  NK-type models have an explosive region at the bound. Sources:
+  - Chung, H., Jones, C., Lepetit, A. & Martin, F. M., "Implications of Inflation Dynamics for
+    Monetary Policy Strategies", FEDS 2025-072 (22 Aug 2025), doi
+    [10.17016/FEDS.2025.072](https://doi.org/10.17016/FEDS.2025.072), App. A.1.3: with gfsrt =
+    0.01 explosive paths are avoided; at 0.005 "a non-negligible fraction of draws" enter the
+    explosive region; under model-consistent expectations, mean inflation under FIT falls from
+    1.83 to 1.50 and the 95th-percentile unemployment rate rises from 9.76 to 15.32.
+  - Chung, Gagnon, Nakata, Paustian, Schlusche, Trevino, Vilán & Zheng (2019), FEDS 2019-003,
+    App. II.
+
+  This is what the exploratory FRB/US fiscal-rule-off run (section 10;
+  `exploratory/frbus_fiscal_rule_off.yaml`) and the explosive NK equilibria (section 7, "Known
+  limitation") show. Cite them as documented model properties, not as new findings; the negative
+  FRB/US share filled and the NK–FRB/US disagreement are then not artefacts of this study. No verdict
+  changes.
+- **AD3: r\* caveat on the neutral room.** The neutral room (`P.room_neutral`, section 5) uses
+  the one-sided HLW 2026Q2 real-time estimate (O5, section 15), an implied r\* of about 1.0 from
+  `room_neutral` = 2.88. State in the text that many US r\* estimates "have risen roughly 1
+  percentage point since 2020" and that fiscal, AI and monetary news do not explain the rise, so
+  its cause is unresolved (Christensen, J. H. E. & Rudebusch, G. D., "Can Fiscal, AI, or Monetary
+  News Explain the Rise in r\*?", FRBSF WP 2026-19, 27 Aug 2026, doi
+  [10.24148/wp2026-19](https://doi.org/10.24148/wp2026-19)). In Caballero (2026) AI optimism
+  raises the equilibrium real rate, so a bust may lower r\* and the neutral room with it
+  (Caballero, R. J., "Speculative Growth and the AI 'Bubble'", NBER w34722, 26 Jan 2026). Text
+  only, no recomputation; the update rule (preregistration §13) re-reads r\* at each look.
+- **AD4: wealth MPC context.** In the H1 total-impulse discussion, state that the primary
+  m = 3.2 cents (section 3; Chodorow-Reich, Nenov & Simsek 2021) is above the Fed staff's
+  post-2012 aggregate estimate of 2.7 cents (3.3 cents before 2012, about −20%, explained by
+  wealth concentration among top-income households), so the wealth channel is if anything
+  overstated. This bears on the direction of any bias in the *smaller detected* H1 reading. The
+  1.5-cent low case and the Di Maggio/DFA gradient already cover the direction. Source: Beach, S.,
+  Gamber, W. & Moran, P., "Wealth Heterogeneity and Consumer Spending", FEDS Notes, 5 Aug 2025,
+  doi [10.17016/2380-7172.3838](https://doi.org/10.17016/2380-7172.3838).
+
+**Class-1 works the paper text should cite** (same or close hypothesis; audit, "Missed work"),
+with the agree/differ line for each:
+
+| Citation | Agree / differ |
+|---|---|
+| Romer, C. D. & Romer, D. H. (2018), "Why Some Times Are Different: Macroeconomic Policy and the Aftermath of Financial Crises", *Economica* 85(337): 1–40, doi [10.1111/ecca.12258](https://doi.org/10.1111/ecca.12258); NBER w23931 | The closest empirical statement of this paper's question (output decline "less than 1 percent" with monetary and fiscal space, "almost 10 percent" with neither), but unconditional on the shock's source, measured after financial distress rather than an equity/capex bust, and cross-country. Cite in §1 as the empirical reason room matters. this paper's "room suffices with tools / split without" is a statement about space, not about outcomes. |
+| Romer, C. D. & Romer, D. H. (2019), "Fiscal Space and the Aftermath of Financial Crises: How It Matters and Why", *BPEA* 2019(1): 239–331, doi [10.1353/eca.2019.0003](https://doi.org/10.1353/eca.2019.0003); NBER w25768 | Supports modelling H4b's limit on fiscal space as a choice (stimulus halved, or withdrawn after four quarters) as well as a market-access constraint (term premium); this paper's H4b combines both, and R&R's decomposition gives weight to the choice channel. |
+| Caballero, R. J. & Simsek, A. (2020), "A Risk-Centric Model of Demand Recessions and Speculation", *QJE* 135(3): 1493–1566, doi [10.1093/qje/qjaa008](https://doi.org/10.1093/qje/qjaa008); NBER w23614 | The theory behind this paper's chain (equity drawdown, demand fall, binding bound). Differs: this paper's drawdown is exogenous, so the asset-price–demand feedback through which the bound amplifies the equity fall is absent. State as a limit. |
+| Chung, H., Jones, C., Lepetit, A. & Martin, F. M. (2025), FEDS 2025-072, doi [10.17016/FEDS.2025.072](https://doi.org/10.17016/FEDS.2025.072) | Not comparable as numbers: its 15–30% of quarters at the ELB is unconditional, this paper's FRB/US share binding (0.27) and H3 durations are conditional on a bust (mirror the §14 Kiley–Roberts row). Agrees on mechanism: ELB outcomes hinge on the fiscal rule and on expectations (AD2). |
+
+## Paper-text notes (author decision 2026-10-28, follow-up search)
+
+Source: [internal literature search], section 6 (rows 6.1–6.6, 6.10) and
+section 10, the paper (D1 to D3, accepted as recommended). Like the notes above, these are
+lines for the paper text only. No model is re-run, no frozen number, band or verdict changes, and
+nothing here is a deviation. All figures below are read from `findings.yaml` as stored
+(rounded) or from this file and the frozen config.
+
+- **D1: ELB incidence depends on the rule.** In the H2 and H3 discussion, one paragraph:
+  - *What the numbers are conditional on.* Every primary policy path in the frozen run uses a
+    rule with 0.85 weight on the lagged rate: the rules family's primary rule (φ<sub>y</sub> 1.0, λ 0.85),
+    the NK smoothing 0.85, and FRB/US's inertial Taylor rule (dmpintay; section 6). The stored
+    "share binding" (rules 0.16, NK 0.15, FRB/US 0.27; `H3_Q.share_binding`) and the fiscal
+    "share filled" (FRB/US −0.09 for 1 pp and −0.23 for 2 pp of stimulus, `fiscal`; section 10
+    traces the negative sign partly to the inertial rule raising the funds rate after the
+    stimulus) are therefore conditional on that inertia.
+  - *Why a lower share binding is not less damage.* In the Fed staff's June 2018 FRB/US scenario
+    "Financial Correction with Return to Effective Lower Bound", the funds rate follows the
+    non-inertial Taylor rule from the onset of the recession and reaches the bound; footnote 3
+    (p. 81) says that with the inertial Taylor rule "the federal funds rate would not reach the
+    effective lower bound and economic outcomes would be worse; the unemployment rate would be ½
+    percentage point higher at its peak, and real GDP growth would be ¾ percentage point lower
+    at its trough" (Federal Reserve Board, Tealbook A, 1 Jun 2018, FOMC meeting of 12–13 Jun
+    2018). Garga, Herbst, McKay, Nicolò & Paustian (FEDS 2025-074, doi
+    [10.17016/FEDS.2025.074](https://doi.org/10.17016/FEDS.2025.074)), with the same 0.85
+    inertial rule in a linearised FRB/US, say inertial rules "may lack the flexibility required
+    to respond rapidly to economic downturns". So a lower share binding under a more inertial
+    rule can come with a larger output loss. Read "share binding" as how often this rule hits
+    the floor, not as a measure of damage; the damage measures are the H3 gap ratios.
+  - *Stored sensitivity, not like for like.* The frozen run also stores FRB/US with the
+    non-inertial Taylor rule (dmptay) and VAR expectations (`sensitivity.frbus_taylor_var`:
+    point inputs, equal cell weights, 108 cells, no verdict): share binding 0.22. It uses point
+    inputs and equal weights, so it is not comparable with the Monte Carlo 0.27, and no
+    inference is drawn from the difference. No verdict changes.
+- **D2: prior art (methodological precedent and official AI-correction scenarios).** the paper
+  is not the first FRB/US equity-correction exercise at the bound. Its novelty is the AI shock
+  mapping (μ, w, m) and the room metric, not the scenario form. Cite, with the agree/differ
+  lines:
+
+  | Citation | Agree / differ |
+  |---|---|
+  | Federal Reserve Board staff, Tealbook A, "Risks & Uncertainty", "Financial Correction with Return to Effective Lower Bound [FRB/US]", 1 Jun 2018, pp. 78, 81 ([PDF](https://www.federalreserve.gov/monetarypolicy/files/FOMC20180613tealbooka20180601.pdf)). Stock prices fall "about 25 percent by the end of 2018"; the triple-B spread rises "about 200 basis points above the baseline"; added negative shocks to consumption, investment and hours; unemployment up 2¾ pp to 6½% in late 2019; the funds rate at the ELB from 2019Q2 to the end of 2020 (follow-up note, row 6.1). | The direct Fed-staff precedent. It needed sentiment shocks beyond the FRB/US equations to produce a recession and reach the bound. *Agree* if the paper's FRB/US runs reach the bound mainly through the spread and the financing weight w; *differ* if the wealth and capex impulse alone does. Footnote 3 is the D1 point. |
+  | Federal Reserve Board staff, Greenbook Part 1, 10 Nov 1999 ("20 percent stock price decline") and 27 Jan 2000 ("11,000 Wilshire"), FRB/US ([Nov 1999](https://www.federalreserve.gov/monetarypolicy/files/FOMC19991116gbpt119991110.pdf); [Jan 2000](https://www.federalreserve.gov/monetarypolicy/files/FOMC20000202gbpt120000127.pdf)). Nov 1999: Wilshire −20% by end-Q1 2000; real GDP (Q4/Q4) 2.4 and 2.4 in 2000–01 against 3.5 and 3.5; unemployment 4.3 and 4.9 against 4.0 and 4.2. Jan 2000: Wilshire from "about 13,500" to 11,000; real GDP 3.6 and 2.7 against 4.1 and 3.8; unemployment 4.1 and 4.6 against 4.0 and 4.1. | A real-time FRB/US magnitude benchmark for the wealth channel per unit of equity fall (a different FRB/US vintage and wealth propensity). It says nothing about room: rates were far from the bound. |
+  | Herbst, E., Konzem, S. & Scofield, C., "Alternative Scenarios at the Federal Reserve from 1968 to 2020: Data, Interpretation, and Evaluation", FEDS 2026-033, May 2026, doi [10.17016/FEDS.2026.033](https://doi.org/10.17016/FEDS.2026.033). Catalogues "1,265 Federal Reserve staff alternative scenarios", including stock-market corrections and the two items above; scenarios "excel at identifying plausible risks and directional changes but struggle … to anticipate the magnitude". | The source for the two rows above and the record that Fed staff ran this class of scenario routinely. Their evaluation supports reporting the paper's magnitudes with the stated bands. |
+  | Bank of England, *Financial Stability Report*, July 2026 (7 Jul 2026), §§2.2–2.3 ([page](https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026)). Staff scenario of "an AI-related equity price correction … that starts in the US": "a 45% fall in the US equity market over six quarters", corporate spreads "increasing by 350 basis points", "a persistent dollar depreciation"; "a 2.2 percentage point fall in [UK] GDP", "with equity market effects accounting for about 36% of the response and credit spreads about 50%". No policy-rate or ELB path. | The only quantified official AI-correction scenario with a channel split found. Its 45% fall is near the top of the paper's drawdown grid (20%, 40%, d<sub>2000</sub>). *Agree* if the paper's w = 1 runs and the spread carry most of the impulse; *differ* if its wealth channel dominates. Its output is UK GDP via spillovers, not US output, and it says nothing on H2. |
+  | IMF, *World Economic Outlook*, October 2026, ch. 1, Box 1.2, scenario C "Market Correction" (GIMF; [doi](https://doi.org/10.5089/9798229055079.081)). "Equity prices in the United States fall by 20 percent in 2026 and 15 percent elsewhere"; US corporate risk premiums +75 bp; the AI-investment unwinding reduces "US investment by 5 percent and US GDP by 0.8 percent from this layer alone" (level deviations, 2027–31). No ELB analysis in the text read. | An official US-centred AI-bust magnitude to set beside the paper's grid: its 20% fall equals the grid's smallest drawdown. |
+
+  Cite-only: Fed FSR Nov 2025 and May 2026 (survey statements on an AI-sentiment correction; no
+  model scenario); BoE FPC Record, Sep 2026 (see D3).
+- **D3: does the measured run-up span the July 2026 AI-equity fall?** The BoE FPC Record of
+  30 Sep 2026 says "Equity valuations for AI companies fell sharply in July" 2026 ([page](https://www.bankofengland.co.uk/financial-policy-committee-record/2026/september-2026)).
+  From the paper's own files (config/prereg.yaml `runup_ai`, `z1`; sections 2 and 15 above),
+  no measured input spans July 2026:
+  - *The run-up.* A<sub>AI</sub> = A(2026Q2) − A(2022Q4): net AI investment as a share of GDP,
+    BEA series as published on 2026-09-30 (the 2026Q2 third estimate), data end 2026Q2. It is an
+    investment run-up, not an equity valuation, so a fall in equity prices enters it only if it
+    moved investment, and nothing after 2026Q2 is in it.
+  - *Equity wealth.* W<sub>0</sub> = Z.1 LM153064475.Q (households and nonprofits, corporate
+    equities, end of period, market value) in 2026Q2, from the Z.1 release of 2026-09-11, over
+    2026Q2 GDP. It is the end-of-June 2026 level, before the July fall.
+  - *The DFA shares* (gradient sensitivity only) are also 2026Q2.
+  - *What is after July.* Only the starting policy rate (the target range in force on
+    2026-10-25) and the simulation start, 2026Q3, the first quarter after the cut-off.
+
+  So the drawdown grid (20%, 40%, d<sub>2000</sub>) applies to equity wealth as it stood at the
+  end of June 2026. Whatever part of the July fall has persisted is not netted out of W<sub>0</sub>:
+  it is in effect part of the hypothetical drawdown, not part of the measured starting point. The
+  paper should say this beside the grid. The size of the July fall in US household equity
+  holdings was not looked up (no data are downloaded for this note); the 2026Q3 Z.1 release
+  would show it. An update under the frozen text's section 13 re-runs the frozen code with a new
+  cut-off and is reported beside the frozen result.

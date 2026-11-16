@@ -58,6 +58,7 @@ def test_learning_pars():
 
 @pytest.mark.parametrize("ell0", [0.0, 1.0])
 def test_nk_implements_the_gain_law(learn, ell0):
+    pytest.importorskip("econpizza", reason="optional nk extra (econpizza) not installed")
     m = P.NKModel(D.cfg()["nk"], 60)
     r = m.solve(d=S.capex_path(1.0, 8, 4, 8, 60), lb=-1.0, ell0=ell0, learn=learn)
     thr = P.cemp_threshold(learn)
