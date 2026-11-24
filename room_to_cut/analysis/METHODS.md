@@ -108,6 +108,10 @@ Code:
   the peak: peak = highest month of 2000, trough = lowest month from the peak through 2003-12.
   Value 0.468 (August 2000 to February 2003), written into the config with the vintage. The pull
   is `python -m roomtocut.ingest.room_to_cut` (data/raw/shiller_ie_data/2026-10-25/, provenance logged).
+  **Source replaced after the run (author decision 2026-11-23; section 18):** d<sub>2000</sub> is now
+  documented from the Economic Report of the President, Table B-95 (2002 and 2004 editions), deflated
+  by CPI-U NSA, which gives 0.46784 with the same months; the frozen config value (0.46822, Shiller)
+  rounds to the same 0.468 and is left unchanged, so no frozen number changes.
 - **Capex.** `S.capex_path`: the level falls linearly to −R·A_AI over the speed, stays flat for 4
   quarters, then recovers linearly over 8 quarters. When R = ρ2001, the draw's ρ2001 is used,
   measured on the same element of V (`A.impulses`; `grid.rho2001_per_draw`, decided 2026-10-25).
@@ -145,7 +149,8 @@ Code:
   `::test_grid_has_108_cells_with_symbols_resolved`, `::test_spread_path_from_drawdown`,
   `::test_dimaggio_mpc_weights_group_mpcs_by_equity_shares`,
   `::test_dfa_equity_shares_on_a_synthetic_zip`, `::test_d2000_from_planted_real_series`,
-  `::test_d2000_config_matches_the_pulled_shiller_file`; check 4.
+  `::test_d2000_config_matches_the_pulled_shiller_file`; check 4. Post-freeze source check:
+  `tests/estimators/test_d2000.py` (section 18).
 
 ## 4. Draws and weights (§§3, 10)
 
@@ -713,11 +718,50 @@ frozen number.
 | FRB/US breakdown by grid dimension (descriptive, 2026-10-29) | `descriptive/frbus_by_grid.py` | `tests/unit/test_frbus_breakdown.py` (grid order matches `resolve_grid`, planted cells, CSV matches findings) | `descriptive/frbus_by_grid_dimension.csv` |
 | Figures (section 16) | `figures/make_inputs.py`, `figures/make_figures.R` | presentation only; the JSON sidecars record the vector/raster rule | `../figures/` |
 | Post-freeze audit, deviation 1 (2026-11-16; logged in the internal decision log before it ran) | `src/roomtocut/analysis/audit.py` (`run`: check_frozen, re-run of `run_all` with read-only hooks, exact comparison with findings.yaml, then C1–C5; `post`; `smoke`) | `tests/unit/test_audit.py` (hooks return the frozen row unchanged; recovery quarter, C1 cross-tab, C2 curve and the exact comparison on planted values); the run stops unless the reproduction is bit-identical | `audit/reproduction.json`, `audit/audit_results.yaml`, `audit/import_shares_by_element.csv`; per-draw tables and paths in `data/interim/audit/` |
+| Post-freeze runs for manuscript v3, deviation 3 (2026-11-16; logged in the internal decision log before each run) | `src/roomtocut/analysis/v3.py` (post, fitted, matched, calib, calib_post, anchored, anchored_post, decay, channels, fiscal_off, wealth, tools_verify, nk_diag, jst_loo, bridge, post2, windows, survival) | frozen functions with read-only wrappers changing one stated input; audit hooks keep paths; no unit test beyond `tests/unit/test_audit.py` | `v3/*.yaml`; tables in `data/interim/v3/` |
+| Manuscript v3 macros | `../paper/v3_text.py` | presentation only | `../paper/tables/v3_*.tex` |
 | Manuscript tables from the audit | `../paper/make_audit_tex.py` | presentation only; placeholders until the audit is bit-identical | `../paper/tables/audit_*.tex` |
 | Manuscripts v1 and v2 (2026-11-16) | `../paper/paper.tex`, `../paper/supplement.tex`, `../popsci/popsci.tex` (tectonic; build lines in each file's header) | every number is read from the outputs above or `findings.yaml`; nothing re-estimated | PDFs in a release folder (never committed) |
 
 Manuscript v1 changed only figure titles and the H4 row labels in `make_figures.R` (internal labels
 such as "the paper, H1:" removed, the clipped H4 axis title shortened); the plotted values are unchanged.
+
+## 18. Post-freeze, v4: d<sub>2000</sub> source and drawdown robustness (author decisions 2026-11-23)
+
+Logged in the internal decision log (2026-11-23) before any change. Not frozen; nothing replaces a frozen
+number. The frozen paths (ingest.room_to_cut, measure.shock, config/prereg.yaml) are not edited.
+
+- **Sources.** `src/roomtocut/ingest/d2000.py` (`python -m roomtocut.ingest.d2000`), using the
+  frozen fetchers and provenance log: `erp_b95_sp500` (ERP 2002 and 2004 Table B-95, xls and pdf,
+  GovInfo), `fred_d2000` (CPIAUCNS, SPASTT01USM661N; ALFRED 2026-11-23), `sec_sp500_month_end`
+  (UBS AG 424(b)(2) of 2004-01-02, month-end S&P 500 closes; sec.gov needs the SEC_USER_AGENT of
+  .env, as `ingest.sec`). Raw files in data/raw/<source>/2026-11-23/, sha256 in data/provenance.jsonl.
+  Permissions: [internal file] (Shiller row superseded).
+- **d<sub>2000</sub>.** `src/roomtocut/measure/d2000.py`: `read_erp_b95_sp500` (S&P column of
+  Table B-95, month rows), `read_fred_json`, `read_sec_month_end`, `drawdown` (the frozen rule,
+  `shock.d2000_from_shiller`, on nominal / CPI), `d2000_from_erp` (2002 edition for 2000–01, 2004
+  edition for 2002–03). Results in `analysis/v4/d2000.yaml`: ERP 0.46784 (2000-08 1,485.46 / 172.8;
+  2003-02 837.62 / 183.1), month-end 0.48715 (2000-08 to 2002-09), OECD 0.37080 (2000-08 to
+  2003-03), Shiller 0.46822 (frozen config, unchanged; rounds to the same 0.468).
+- **Robustness.** `src/roomtocut/analysis/v4.py`. `robust --fam F --d X`: the 36 d2000 cells with
+  d = X (0.418, 0.518, 0.487, 0.371), all 200 draws of the frozen random stream, the audit's saved
+  credit basis and audit hooks (`v3.setup`); the rules and NK central-draw sensitivities on the
+  same cells. `summary`: the other 72 cells are taken from the audit's per-(cell, draw) tables, the
+  spliced table goes through the frozen `verdicts` with the frozen equal cell weights; a cell's
+  lower-bound status is "at least half of its draws bind" (rules Q_t0 > 0, models h3_Q > 0).
+  `timing`: a reproduction check at the frozen d2000 (rules 200 pairs and NK 4 pairs: every numeric
+  column equal to the audit's). Outputs `analysis/v4/*.yaml`; tables `data/interim/v4/`.
+  Text: `paper/v4_text.py` writes `tables/v4_drawdown.tex`.
+- **Run so far:** rules, all four values (about a minute each on one shared core). NK and FRB/US not
+  yet run: from the frozen run's timing (NK 1,729 s and FRB/US 3,212 s on 12 workers for 21,600
+  pairs) the 7,200 pairs per value cost about 1.9 (NK) and 3.6 (FRB/US) core-hours, about 22
+  core-hours for the four values, above the 6-hour budget; awaiting an author decision on cores.
+- **House rule (percent, not log points).** Ratios are reported as 100(exp(x) − 1); the ±log 1.25
+  margins become −20% and +25% (labels unchanged: the map is monotone). JST coefficients (100 × log
+  GDP per capita) are reported as 100(exp(b/100) − 1), standard errors by the delta method
+  (SE·exp(b/100)). Figures: h3 and h4 on a log-ratio axis labelled in percent; JST in percent.
+- **Tests:** `tests/estimators/test_d2000.py` (planted series for the rule; ERP value, months and
+  levels; config unchanged; month-end and OECD values).
 
 ## Open items
 

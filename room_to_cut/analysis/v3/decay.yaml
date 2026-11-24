@@ -1,0 +1,40 @@
+decay:
+  pairs: 21600
+  simulated_binding_share: 0.20865740740740743
+  gross_exceedance_share: 0.20865740740740743
+  C_gross_median: 2.0754967533156576
+  aud_rec_gap_q_binding:
+    median: 22.0
+    p05: 20.0
+    p95: 24.0
+    p025: 20.0
+    p975: 25.0
+    n: 4507
+  aud_rec_gap_q_binding_censored: 0.0
+  aud_rec_u_q_binding:
+    median: 25.0
+    p05: 22.0
+    p95: 28.0
+    p025: 22.0
+    p975: 28.0
+    n: 4507
+  aud_rec_u_q_binding_censored: 0.0
+  aud_loss60_bound_binding:
+    median: 27.520151657370686
+    p05: 15.324508359321504
+    p95: 76.49499001678613
+    p025: 14.365335652733396
+    p975: 89.78571264716064
+    n: 4507
+  aud_loss20_bound_binding:
+    median: 64.37988163508734
+    p05: 45.34803159373114
+    p95: 124.8285296801391
+    p025: 43.80746662430414
+    p975: 139.902055121894
+    n: 4507
+seconds: 1773.2
+cores:
+- 7
+- 8
+- 9

@@ -1,0 +1,67 @@
+weighting:
+  rules:
+    equal:
+      binding: 0.15986111111111112
+      gross_exceedance: 0.15986111111111112
+    w_0_and_0.5_only:
+      binding: 0.026875
+      gross_exceedance: 0.026875
+    w_weights_0.5_0.3_0.2:
+      binding: 0.1012916666666667
+      gross_exceedance: 0.1012916666666667
+    d_weights_0.5_0.3_0.2:
+      binding: 0.11983333333333333
+      gross_exceedance: 0.11983333333333333
+    R_without_0.25:
+      binding: 0.16000000000000003
+      gross_exceedance: 0.16000000000000003
+  nk:
+    equal:
+      binding: 0.14819444444444443
+      gross_exceedance: 0.14819444444444443
+    w_0_and_0.5_only:
+      binding: 0.02493055555555556
+      gross_exceedance: 0.02493055555555556
+    w_weights_0.5_0.3_0.2:
+      binding: 0.09390277777777781
+      gross_exceedance: 0.09390277777777781
+    d_weights_0.5_0.3_0.2:
+      binding: 0.10647222222222223
+      gross_exceedance: 0.10647222222222223
+    R_without_0.25:
+      binding: 0.14845679012345675
+      gross_exceedance: 0.14845679012345675
+  frbus:
+    equal:
+      binding: 0.2680555555555556
+      gross_exceedance: 0.2680555555555556
+    w_0_and_0.5_only:
+      binding: 0.11944444444444444
+      gross_exceedance: 0.11944444444444444
+    w_weights_0.5_0.3_0.2:
+      binding: 0.18472222222222226
+      gross_exceedance: 0.18472222222222226
+    d_weights_0.5_0.3_0.2:
+      binding: 0.20205555555555557
+      gross_exceedance: 0.20205555555555557
+    R_without_0.25:
+      binding: 0.26845679012345686
+      gross_exceedance: 0.26845679012345686
+floor_tolerance:
+  nk:
+    binding_pairs_by_tolerance:
+      1e-08: 3201
+      1e-06: 3201
+      '0.0001': 3202
+      '0.01': 3227
+    pairs: 21600
+  frbus:
+    binding_pairs_by_tolerance:
+      1e-08: 5790
+      1e-06: 5790
+      '0.0001': 5791
+      '0.01': 5825
+    pairs: 21600
+seconds: 2.7
+cores:
+- 0

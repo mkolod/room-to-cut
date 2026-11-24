@@ -65,9 +65,9 @@ h1_fig <- function(mode) {
 h2 <- rd("h2.csv")
 h2$estimate <- h2$median
 h2$y <- factor(h2$model, levels = rev(MODELS))
-h2$panel <- factor(sprintf("%s pp of new tools; common label: %s", h2$tools, h2$common),
-                   levels = unique(sprintf("%s pp of new tools; common label: %s", h2$tools, h2$common)))
-h2$lab <- sprintf("P(bind) %s · P(room) %s\n%s", num(h2$P_bind), num(h2$P_room), h2$verdict)
+h2$panel <- factor(sprintf("%s pp of assumed tools; frozen common label: %s", h2$tools, h2$common),
+                   levels = unique(sprintf("%s pp of assumed tools; frozen common label: %s", h2$tools, h2$common)))
+h2$lab <- sprintf("net-cut exceedance %s · P(room) %s\n%s", num(h2$P_bind), num(h2$P_room), h2$verdict)
 h2_fig <- function(mode) {
   ggplot() +
     ail_margin(D2, mode, axis = "x") +
@@ -76,12 +76,38 @@ h2_fig <- function(mode) {
               size = 8, size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.75)) +
     facet_wrap(~panel, ncol = 1) +
     scale_x_continuous(limits = c(-6.6, 8.6), breaks = seq(-6, 2, 2)) +
-    labs(title = "Room to cut at the lower bound, by modeling tradition",
-         x = "G = cut needed − room (pp of policy rate; > 0: the bound binds)", y = NULL,
+    labs(title = "FROZEN RECORD: net-cut exceedance, by modeling tradition",
+         x = "G = net cut needed − room (pp of policy rate; > 0: net cut exceeds room, not binding)", y = NULL,
          caption = cap(BAND_NOTE, NO_DRAWS,
-                       "Grey: ±Δ2 = 0.5 pp (prereg. §2, l. 149). P(bind) = share G > 0; P(room) = share G < −Δ2; threshold 0.8.",
+                       "Grey: ±Δ2 = 0.5 pp (prereg. §2, l. 149). Net-cut exceedance (frozen name P_bind) = share G > 0; P(room) = share G < −Δ2.",
                        "Right column: the preregistered label per model; strip: the common label (all models must agree).")) +
     theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+}
+
+# ---- 2b. corrected room (post-freeze audit): G_gross = gross cut − room ---------------------------
+has_corr <- file.exists(file.path(data_dir, "h2_corrected.csv"))
+if (has_corr) {
+  hc <- rd("h2_corrected.csv")
+  hc$estimate <- hc$median
+  hc$y <- factor(hc$model, levels = rev(MODELS))
+  hc$panel <- factor(sprintf("%s pp of assumed tools", hc$tools), levels = unique(sprintf("%s pp of assumed tools", hc$tools)))
+  hc$lab <- sprintf("binds %s · room to spare %s\n%s", num(hc$P_sim), num(hc$P_room), hc$label)
+  h2c_fig <- function(mode) {
+    ggplot() +
+      ail_margin(D2, mode, axis = "x") +
+      ail_pointintervals(hc, blue, mode, x = "y", levels = 0.9, horizontal = TRUE) +
+      geom_text(data = hc, aes(x = 3.5, y = y, label = lab), hjust = 0, lineheight = 0.9,
+                size = 8, size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.75)) +
+      facet_wrap(~panel, ncol = 1) +
+      scale_x_continuous(limits = c(-6.2, 9.4), breaks = seq(-6, 2, 2)) +
+      labs(title = "POST-FREEZE (audit): corrected room, gross cut minus room, by model",
+           x = "Gross cut needed − room (pp of policy rate; > 0: the rate reaches the floor)", y = NULL,
+           caption = cap("Bars: 90% band over 108 cells × 200 draws (equal cell weights), mixing scenario, measurement and parameter variation; dot: median.",
+                         "Grey: ±0.5 pp. 'binds' = share of scenarios reaching the floor (equal to gross cut > room, scenario by scenario);",
+                         "'room to spare' = share with gross cut at least 0.5 pp below the room. Labels apply the frozen 0.8 convention to the corrected shares.",
+                         "Rules: accounting benchmark with no output feedback. NK: bound results outside the model's credible domain.")) +
+      theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+  }
 }
 
 # ---- 3. H3: duration at the bound and cumulative gaps -----------------------------------------
@@ -293,6 +319,24 @@ figs <- list(
   jst_contrast = list(jst_fig, 4.2),
   exploratory_frbus_fiscal_rule_off = list(expl_fig, 3.8)
 )
+if (has_corr) figs$h2_corrected <- list(h2c_fig, 3.8)
+if (file.exists(file.path(data_dir, "survival.csv"))) {
+  sv <- rd("survival.csv")
+  surv_fig <- function(mode) {
+    cols <- c(output = ail_col(AIL_OKABE_ITO[["blue"]], mode), unemployment = ail_col(AIL_OKABE_ITO[["vermillion"]], mode))
+    ggplot(sv, aes(quarter, unrecovered, colour = series)) +
+      geom_step(linewidth = 0.8) +
+      scale_colour_manual(values = cols, name = NULL) +
+      scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, 1)) +
+      scale_x_continuous(breaks = seq(0, 60, 10)) +
+      labs(title = "POST-FREEZE: binding FRB/US scenarios not yet recovered, by quarter",
+           x = "Quarters after the bust", y = "Share not yet recovered",
+           caption = cap("Output: gap within 0.5 pp of the no-shock path from that quarter on; unemployment: within 0.25 pp.",
+                         "5,790 binding scenarios, equal cell weights. Equity drawdown and spread are held by design; censored at 60.")) +
+      theme_paper(mode) + theme(legend.position = "top", legend.justification = "left")
+  }
+  figs$v3_survival <- list(surv_fig, 3.4)
+}
 if (has_audit) {
   figs$audit_tools <- list(function(mode) tools_fig(mode), 3.6)
   figs$popsci_room <- list(function(mode) tools_fig(mode, plain = TRUE), 3.4)

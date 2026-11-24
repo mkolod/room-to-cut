@@ -1,0 +1,52 @@
+label: post-freeze (author decision 2026-11-23)
+erp_b95:
+  value: 0.46784092749832396
+  peak_month: 2000-08
+  trough_month: 2003-02
+  real_peak: 8.596412037037037
+  real_trough: 4.574658656471874
+  nominal_peak: 1485.46
+  nominal_trough: 837.62
+  cpi_peak: 172.8
+  cpi_trough: 183.1
+  first_month: 2000-01
+  last_month: 2003-12
+sp500_month_end:
+  value: 0.48714836923236426
+  peak_month: 2000-08
+  trough_month: 2002-09
+  real_peak: 8.78287037037037
+  real_trough: 4.504309392265193
+  nominal_peak: 1517.68
+  nominal_trough: 815.28
+  cpi_peak: 172.8
+  cpi_trough: 181.0
+  first_month: 1991-01
+  last_month: 2003-11
+  note: the filing's table ends 2003-11; the trough window ends 2003-12 (December 2003 closed at 1,111.92,
+    far above)
+oecd_share_prices:
+  value: 0.37079918735897444
+  peak_month: 2000-08
+  trough_month: 2003-03
+  real_peak: 0.38176006944444446
+  real_trough: 0.2402037459283388
+  nominal_peak: 65.96814
+  nominal_trough: 44.24553
+  cpi_peak: 172.8
+  cpi_trough: 184.2
+  first_month: 1957-01
+  last_month: 2026-10
+shiller_frozen:
+  config_value: 0.4682157679424107
+  peak: 2000-08
+  trough: 2003-02
+  recomputed: null
+checks:
+  erp_rounds_to_config_3dp: true
+  erp_months_equal_config: true
+  erp_minus_config_pp: -0.037484044408675476
+  spread_difference_bp: -0.05247766217214567
+seconds: 1.3
+cores:
+- 0

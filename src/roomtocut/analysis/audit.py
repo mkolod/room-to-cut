@@ -79,6 +79,11 @@ def extras(runs: dict) -> dict:
     no frozen column (fisc_, lr_, dl_, h3_) is shadowed."""
     out: dict = {}
     nb, bd = runs.get("nobound"), runs.get("bound")
+    keep = {}
+    for r in PATH_RUNS:
+        if runs.get(r) is not None:
+            keep[r] = {v: np.asarray(runs[r][v], float) for v in PATH_VARS if v in runs[r]}
+    out["_paths"] = keep
     if bd is None:
         return out
     g = bd.get("gap_dev", bd["gap"])
@@ -98,11 +103,6 @@ def extras(runs: dict) -> dict:
         if f is not None:
             out[f"aud_fiscgain60_{s}"] = float(np.sum(f["gap"]) - np.sum(bd["gap"]))
             out[f"aud_fiscgain20_{s}"] = float(np.sum(f["gap"][:20]) - np.sum(bd["gap"][:20]))
-    keep = {}
-    for r in PATH_RUNS:
-        if runs.get(r) is not None:
-            keep[r] = {v: np.asarray(runs[r][v], float) for v in PATH_VARS if v in runs[r]}
-    out["_paths"] = keep
     return out
 
 

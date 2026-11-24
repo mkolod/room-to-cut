@@ -1,0 +1,61 @@
+rules_primary:
+  label: point inputs, equal cell weights, no verdict
+  n: 108
+  H2_tools0:
+    P_bind: 0.0
+    P_room: 0.8888888888888888
+    verdict: room suffices by a practical margin
+  C_median: 1.5628587535473104
+  C_gross_median: 2.42915994869366
+  share_binding: 0.2222222222222222
+nk_primary:
+  label: point inputs, equal cell weights, no verdict
+  n: 108
+  H2_tools0:
+    P_bind: 0.0
+    P_room: 0.8888888888888888
+    verdict: room suffices by a practical margin
+  C_median: 1.8276495482438138
+  C_gross_median: 2.694001189739782
+  share_binding: 0.16666666666666666
+  lr_h4a_1:
+    lo: -0.1731611049626313
+    hi: -0.048359877149218515
+    median: -0.09277040430626023
+    share_pos: 0.03225806451612903
+    share_neg: 0.9677419354838712
+  dl_h4a_1:
+    lo: -0.5166915346059066
+    hi: -0.1657308693720611
+    median: -0.36076572833365
+    share_pos: 0.03225806451612903
+    share_neg: 0.9677419354838712
+  n_pairs_with_any_failed_run: 15
+frbus_primary:
+  label: point inputs, equal cell weights, no verdict
+  n: 108
+  H2_tools0:
+    P_bind: 0.2222222222222222
+    P_room: 0.7777777777777779
+    verdict: inconclusive (split)
+  C_median: 1.9847901886790673
+  C_gross_median: 2.6319315322682675
+  share_binding: 0.3055555555555556
+  lr_h4a_1:
+    lo: 0.11409858828177136
+    hi: 0.5711612199156723
+    median: 0.28649076386391625
+    share_pos: 1.0
+    share_neg: 0.0
+  dl_h4a_1:
+    lo: 9.569263633301759
+    hi: 17.540632482673058
+    median: 16.69711243878103
+    share_pos: 1.0
+    share_neg: 0.0
+  n_pairs_with_any_failed_run: 0
+seconds: 31.7
+cores:
+- 7
+- 8
+- 9
