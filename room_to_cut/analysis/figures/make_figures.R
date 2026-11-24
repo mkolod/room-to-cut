@@ -4,8 +4,9 @@
 # (analysis/exploratory/frbus_fiscal_rule_off.yaml). No estimation, no model run. Usage:
 #   Rscript room_to_cut/analysis/figures/make_figures.R [data_dir] [out_dir]
 # Margins (preregistration/room_to_cut.md, section 2, lines 148-151): Δ1 = 0.25 pp of GDP,
-# Δ2 = 0.5 pp of policy rate (threshold 0.8), Δ3 = 4 quarters or log ratio ±0.223,
-# Δ4 = log 1.25 = 0.223. The JST contrast has no margin.
+# Δ2 = 0.5 pp of policy rate (threshold 0.8), Δ3 = 4 quarters or a gap ratio in [0.8, 1.25],
+# Δ4 = a loss ratio of 1.25. The JST contrast has no margin. House rule (2026-11-23): ratios are shown
+# as percent changes, 100(exp(x) - 1), on a log-ratio axis, so the margins are -20% and +25%.
 source("R/figures/theme_paper.R")
 suppressPackageStartupMessages(library(patchwork))
 
@@ -18,6 +19,15 @@ verm <- AIL_OKABE_ITO[["vermillion"]]
 rd <- function(f) utils::read.csv(file.path(data_dir, f), check.names = FALSE, encoding = "UTF-8")
 num <- function(x, d = 2) sub("^-", "−", formatC(x, format = "f", digits = d))
 cap <- function(...) paste(c(...), collapse = "\n")
+PCOLS <- c("estimate", "median", "lower_0.9", "upper_0.9")
+as_ratio <- function(d) { for (k in intersect(PCOLS, names(d))) d[[k]] <- exp(d[[k]]); d }
+pct_lab <- function(r) sub("^-", "−", sprintf("%+.0f%%", 100 * (r - 1)))
+ratio_margin <- function(mode) {
+  m <- ail_mode(mode)
+  list(ggplot2::annotate("rect", ymin = -Inf, ymax = Inf, xmin = 0.8, xmax = 1.25, fill = ail_mix(m$ink, m$paper, 0.09)),
+       ggplot2::geom_vline(xintercept = 1, colour = ail_mix(m$ink, m$paper, 0.5), linewidth = 0.3))
+}
+ratio_axis <- function(breaks) ggplot2::scale_x_log10(breaks = breaks, labels = pct_lab)
 ink_mix <- function(mode, w) ail_mix(ail_mode(mode)$ink, ail_mode(mode)$paper, w)
 txt <- function(mode, w = 0.75) list(size = 8, size.unit = "pt", family = ail_font(),
                                      colour = ink_mix(mode, w))
@@ -116,7 +126,7 @@ h3$estimate <- h3$median
 h3q <- h3[h3$quantity == "dQ", ]
 h3q$y <- factor(sprintf("%s\n%s (binding %s)", h3q$model, h3q$verdict, num(h3q$share_binding)),
                 levels = rev(sprintf("%s\n%s (binding %s)", h3q$model, h3q$verdict, num(h3q$share_binding))))
-h3g <- h3[h3$quantity != "dQ", ]
+h3g <- as_ratio(h3[h3$quantity != "dQ", ])
 gname <- c(H3_cum_gap_logratio = "output gap", H3_cum_u_gap_logratio = "unemployment gap")
 h3g$y <- factor(sprintf("%s, cumulative %s\n%s", h3g$model, gname[h3g$quantity], h3g$verdict),
                 levels = rev(sprintf("%s, cumulative %s\n%s", h3g$model, gname[h3g$quantity], h3g$verdict)))
@@ -126,20 +136,22 @@ h3_fig <- function(mode) {
     labs(subtitle = sprintf("ΔQ: quarters at the bound vs 2009–15 (28); common label: %s", h3q$common[1]),
          x = "ΔQ (quarters)", y = NULL) +
     theme_paper(mode) + theme(panel.grid.major.y = element_blank())
-  b <- ggplot() + ail_margin(DLOG, mode, axis = "x") +
+  b <- ggplot() + ratio_margin(mode) +
     ail_pointintervals(h3g, blue, mode, x = "y", levels = 0.9, horizontal = TRUE) +
-    labs(subtitle = "Cumulative gaps vs 2009–15, log ratio (no common label)", x = "log ratio", y = NULL) +
+    ratio_axis(c(0.02, 0.1, 0.5, 1, 10, 100)) +
+    labs(subtitle = "Cumulative gaps vs 2009–15, percent difference (no common label)",
+         x = "cumulative gap vs 2009–15 (percent difference; log-ratio axis)", y = NULL) +
     theme_paper(mode) + theme(panel.grid.major.y = element_blank())
   (a / b) + plot_layout(heights = c(3, 4)) + plot_annotation(
     title = "How long the bound would bind, by modeling tradition",
     caption = cap(BAND_NOTE, NO_DRAWS,
-                  "Grey: Δ3 = ±4 quarters, or a gap ratio outside [0.8, 1.25] = ±0.223 in logs (prereg. §2, l. 150).",
+                  "Grey: Δ3 = ±4 quarters, or a gap between −20% and +25% of 2009–15 (a ratio in [0.8, 1.25]; prereg. §2, l. 150).",
                   "The NK ΔQ band is dominated by explosive equilibria at the bound (METHODS.md §7; reporting note §6a)."),
     theme = theme_paper(mode))
 }
 
 # ---- 4. H4: constraints (FRB/US carries the verdict) ------------------------------------------
-h4 <- rd("h4.csv")
+h4 <- as_ratio(rd("h4.csv"))
 h4$estimate <- h4$median
 slab <- c(lr_h4a_1 = "De-anchoring, starting gap 1.0 pp (verdict)", lr_h4a_0 = "De-anchoring, starting gap 0",
           `lr_h4a_0.5` = "De-anchoring, starting gap 0.5 pp",
@@ -149,29 +161,34 @@ slab <- c(lr_h4a_1 = "De-anchoring, starting gap 1.0 pp (verdict)", lr_h4a_0 = "
 h4$y <- factor(slab[h4$scenario], levels = rev(slab))
 h4_fig <- function(mode) {
   ggplot() +
-    ail_margin(DLOG, mode, axis = "x") +
+    ratio_margin(mode) +
     ail_pointintervals(h4[h4$role != "verdict scenario", ], AIL_OKABE_ITO[["skyblue"]], mode,
                        x = "y", levels = 0.9, horizontal = TRUE) +
     ail_pointintervals(h4[h4$role == "verdict scenario", ], blue, mode, x = "y", levels = 0.9,
                        horizontal = TRUE) +
+    ratio_axis(c(0.8, 1, 1.25, 1.5, 2, 2.5)) +
     labs(title = "Do de-anchoring and a term premium tighten the constraint? (FRB/US)",
-         x = "log ratio of cumulative output loss, constrained vs unconstrained (> 0: worse)", y = NULL,
+         x = "change in cumulative output loss with the constraint (%; > 0: worse)", y = NULL,
          caption = cap(BAND_NOTE, NO_DRAWS,
-                       "Grey: ±Δ4 = log 1.25 = 0.223 (prereg. §2, l. 151). Dark blue: the scenarios that carry the verdict (both: constraint worsens);",
+                       "Grey: Δ4, a loss ratio of 0.8 to 1.25, −20% to +25% (prereg. §2, l. 151). Dark blue: verdict scenarios (both: constraint worsens);",
                        "light blue: the other preregistered scenarios, reported only. The NK differences carry no verdict and are not drawn.")) +
     theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 
 # ---- 5. JST local projection contrast ---------------------------------------------------------
+# 100 x log differences shown as percent differences, 100(exp(x/100) - 1) (house rule 2026-11-23)
+lp2pct <- function(x) 100 * (exp(x / 100) - 1)
 jst <- rd("jst.csv")
+for (k in grep("^(estimate|wcr_lower|wcr_upper|lower_|upper_)", names(jst), value = TRUE)) jst[[k]] <- lp2pct(jst[[k]])
 ref <- rd("jst_reference.csv")
+for (k in c("value", "high", "low")) ref[[k]] <- lp2pct(ref[[k]])
 clab <- c(primary = "Primary contrast (β⁵ + γ⁵ Hi) − γ⁵ Lo (the test, h = 5)",
           secondary = "γ Hi − γ Lo (reported, no test)")
 jst$panel <- factor(clab[jst$contrast], levels = clab)
 jst$x <- jst$h
 wcr <- transform(jst, x = h + 0.22)
 refs <- merge(ref, data.frame(panel = factor(clab, levels = clab)), by = NULL)
-refs$lab <- sprintf("JST %s: %s", ifelse(grepl("Table 5", refs$source), "T5", "T6"), num(refs$value))
+refs$lab <- sprintf("JST %s: %s%%", ifelse(grepl("Table 5", refs$source), "T5", "T6"), num(refs$value))
 jst_fig <- function(mode) {
   ggplot() +
     geom_hline(yintercept = 0, colour = ink_mix(mode, 0.5), linewidth = 0.3) +
@@ -186,12 +203,12 @@ jst_fig <- function(mode) {
     facet_wrap(~panel, ncol = 2) +
     scale_x_continuous(breaks = 1:5, limits = c(0.7, 6.6)) +
     labs(title = "Equity busts in high- vs low-credit booms (secondary sampling test)",
-         x = "Horizon h (years)", y = "100 × log real GDP per capita, h years after the peak",
+         x = "Horizon h (years)", y = "Real GDP per capita, percent difference, h years after the peak",
          caption = cap(
            "Blue: 50%, 90%, 95% intervals from the stored SE with t(15), 16 countries (computed, as in reporting note §5; not the frozen method).",
-           "Grey, offset: the stored 90% wild-cluster-bootstrap-t interval (frozen method). h = 5: −3.64, p(WCR) 0.096.",
-           "Dashed: JST's published year-5 γ contrasts, −2.34 (Table 5) and −1.32 (Table 6): reference values from the frozen text (l. 581–583),",
-           "applied after the run. No margin Δ was preregistered for this contrast; MDE 4.4 pp, power 45% at −3 pp (dry run). 16 countries, n 204–234.")) +
+           "Grey, offset: the stored 90% wild-cluster-bootstrap-t interval (frozen method). h = 5: −3.58%, p(WCR) 0.096.",
+           "Dashed: JST's published year-5 γ contrasts, −2.31% (Table 5) and −1.31% (Table 6): reference values from the frozen text (l. 581–583),",
+           "applied after the run. No margin Δ was preregistered for this contrast; MDE 4.3%, power 45% at −3.0% (dry run). 16 countries, n 204–234.")) +
     coord_cartesian(clip = "off") +
     theme_paper(mode) + theme(panel.spacing = unit(14, "pt"))
 }
