@@ -1,0 +1,210 @@
+rules_frozen:
+  corr_room_suffices_t0: 0.7705092592592594
+  gross_exceed_t0: 0.15986111111111112
+  corr_room_suffices_t1: 0.8853703703703707
+  gross_exceed_t1: 0.08611111111111114
+  corr_room_suffices_t2: 0.9410185185185187
+  gross_exceed_t2: 0.04347222222222224
+  corr_room_suffices_t3: 0.9744444444444446
+  gross_exceed_t3: 0.01666666666666667
+  sim_binding_t3: 0.01666666666666667
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.05374999999999999
+    '1.0': 0.4258333333333333
+rules_0.418:
+  corr_room_suffices_t0: 0.7913888888888891
+  gross_exceed_t0: 0.14189814814814816
+  corr_room_suffices_t1: 0.8993518518518521
+  gross_exceed_t1: 0.07236111111111111
+  corr_room_suffices_t2: 0.9504629629629633
+  gross_exceed_t2: 0.03166666666666667
+  corr_room_suffices_t3: 0.9844444444444445
+  gross_exceed_t3: 0.009444444444444445
+  sim_binding_t3: 0.009444444444444445
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.03166666666666666
+    '1.0': 0.39402777777777775
+rules_0.518:
+  corr_room_suffices_t0: 0.7590740740740742
+  gross_exceed_t0: 0.17449074074074078
+  corr_room_suffices_t1: 0.8720370370370372
+  gross_exceed_t1: 0.09851851851851853
+  corr_room_suffices_t2: 0.9294444444444446
+  gross_exceed_t2: 0.0500925925925926
+  corr_room_suffices_t3: 0.9637500000000001
+  gross_exceed_t3: 0.02444444444444445
+  sim_binding_t3: 0.02444444444444445
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.07777777777777778
+    '1.0': 0.4456944444444443
+rules_0.487:
+  corr_room_suffices_t0: 0.7649074074074076
+  gross_exceed_t0: 0.16430555555555557
+  corr_room_suffices_t1: 0.8806944444444447
+  gross_exceed_t1: 0.08953703703703704
+  corr_room_suffices_t2: 0.9362037037037041
+  gross_exceed_t2: 0.04722222222222223
+  corr_room_suffices_t3: 0.9722222222222222
+  gross_exceed_t3: 0.018333333333333333
+  sim_binding_t3: 0.018333333333333333
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.06041666666666666
+    '1.0': 0.4324999999999999
+rules_0.371:
+  corr_room_suffices_t0: 0.8101388888888889
+  gross_exceed_t0: 0.12990740740740742
+  corr_room_suffices_t1: 0.9125462962962966
+  gross_exceed_t1: 0.06287037037037038
+  corr_room_suffices_t2: 0.9611111111111112
+  gross_exceed_t2: 0.022222222222222227
+  corr_room_suffices_t3: 0.9894444444444446
+  gross_exceed_t3: 0.006111111111111113
+  sim_binding_t3: 0.006111111111111113
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.021666666666666667
+    '1.0': 0.36805555555555547
+nk_frozen:
+  corr_room_suffices_t0: 0.7593055555555557
+  gross_exceed_t0: 0.14819444444444443
+  corr_room_suffices_t1: 0.9073148148148151
+  gross_exceed_t1: 0.05708333333333335
+  corr_room_suffices_t2: 0.9689814814814816
+  gross_exceed_t2: 0.015231481481481486
+  corr_room_suffices_t3: 0.994351851851852
+  gross_exceed_t3: 0.0011574074074074078
+  sim_binding_t3: 0.0011574074074074078
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.049861111111111106
+    '1.0': 0.39472222222222214
+nk_0.418:
+  corr_room_suffices_t0: 0.7891666666666668
+  gross_exceed_t0: 0.1251851851851852
+  corr_room_suffices_t1: 0.9221296296296299
+  gross_exceed_t1: 0.042314814814814826
+  corr_room_suffices_t2: 0.9805092592592594
+  gross_exceed_t2: 0.00875
+  corr_room_suffices_t3: 0.9993518518518519
+  gross_exceed_t3: 0.0
+  sim_binding_t3: 0.0
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.02569444444444444
+    '1.0': 0.34986111111111107
+nk_0.518:
+  corr_room_suffices_t0: 0.7260185185185187
+  gross_exceed_t0: 0.1742592592592593
+  corr_room_suffices_t1: 0.8885648148148151
+  gross_exceed_t1: 0.06953703703703705
+  corr_room_suffices_t2: 0.9572685185185187
+  gross_exceed_t2: 0.025787037037037042
+  corr_room_suffices_t3: 0.9878703703703704
+  gross_exceed_t3: 0.006111111111111113
+  sim_binding_t3: 0.006111111111111113
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.09041666666666666
+    '1.0': 0.432361111111111
+nk_0.487:
+  corr_room_suffices_t0: 0.7493055555555559
+  gross_exceed_t0: 0.15689814814814815
+  corr_room_suffices_t1: 0.8997685185185189
+  gross_exceed_t1: 0.0638888888888889
+  corr_room_suffices_t2: 0.9637962962962964
+  gross_exceed_t2: 0.01810185185185185
+  corr_room_suffices_t3: 0.9926851851851852
+  gross_exceed_t3: 0.0037037037037037043
+  sim_binding_t3: 0.0037037037037037043
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.06166666666666666
+    '1.0': 0.4090277777777777
+nk_0.371:
+  corr_room_suffices_t0: 0.818101851851852
+  gross_exceed_t0: 0.10620370370370372
+  corr_room_suffices_t1: 0.9393981481481484
+  gross_exceed_t1: 0.03018518518518519
+  corr_room_suffices_t2: 0.9870370370370369
+  gross_exceed_t2: 0.003564814814814816
+  corr_room_suffices_t3: 1.0
+  gross_exceed_t3: 0.0
+  sim_binding_t3: 0.0
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.00875
+    '1.0': 0.3098611111111111
+frbus_frozen:
+  corr_room_suffices_t0: 0.6502314814814816
+  gross_exceed_t0: 0.2680555555555556
+  corr_room_suffices_t1: 0.7997685185185186
+  gross_exceed_t1: 0.14828703703703702
+  corr_room_suffices_t2: 0.8864814814814818
+  gross_exceed_t2: 0.08717592592592593
+  corr_room_suffices_t3: 0.9320833333333338
+  gross_exceed_t3: 0.05037037037037038
+  sim_binding_t3: 0.05037037037037038
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.23888888888888882
+    '1.0': 0.5652777777777778
+frbus_0.418:
+  corr_room_suffices_t0: 0.6708796296296297
+  gross_exceed_t0: 0.2439351851851852
+  corr_room_suffices_t1: 0.8284259259259261
+  gross_exceed_t1: 0.12731481481481483
+  corr_room_suffices_t2: 0.9051851851851853
+  gross_exceed_t2: 0.07180555555555557
+  corr_room_suffices_t3: 0.9458333333333334
+  gross_exceed_t3: 0.03851851851851852
+  sim_binding_t3: 0.03851851851851852
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.1831944444444444
+    '1.0': 0.5486111111111112
+frbus_0.518:
+  corr_room_suffices_t0: 0.6339814814814816
+  gross_exceed_t0: 0.28708333333333336
+  corr_room_suffices_t1: 0.7772685185185186
+  gross_exceed_t1: 0.17277777777777784
+  corr_room_suffices_t2: 0.8677314814814817
+  gross_exceed_t2: 0.10342592592592594
+  corr_room_suffices_t3: 0.9178703703703706
+  gross_exceed_t3: 0.06319444444444446
+  sim_binding_t3: 0.06319444444444446
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.2856944444444445
+    '1.0': 0.5755555555555555
+frbus_0.487:
+  corr_room_suffices_t0: 0.6428240740740743
+  gross_exceed_t0: 0.2762962962962963
+  corr_room_suffices_t1: 0.7905092592592595
+  gross_exceed_t1: 0.15851851851851853
+  corr_room_suffices_t2: 0.8796296296296299
+  gross_exceed_t2: 0.0940740740740741
+  corr_room_suffices_t3: 0.9281481481481484
+  gross_exceed_t3: 0.05629629629629631
+  sim_binding_t3: 0.05629629629629631
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.2587499999999999
+    '1.0': 0.5701388888888889
+frbus_0.371:
+  corr_room_suffices_t0: 0.6955092592592594
+  gross_exceed_t0: 0.2144907407407408
+  corr_room_suffices_t1: 0.8501388888888891
+  gross_exceed_t1: 0.10699074074074076
+  corr_room_suffices_t2: 0.9212500000000002
+  gross_exceed_t2: 0.058148148148148164
+  corr_room_suffices_t3: 0.9589814814814815
+  gross_exceed_t3: 0.028009259259259265
+  sim_binding_t3: 0.028009259259259265
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.13458333333333336
+    '1.0': 0.508888888888889

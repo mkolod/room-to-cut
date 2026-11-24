@@ -546,10 +546,1426 @@ families:
           p025: 4.499546344207862
           p975: 18143.054155825805
           n: 3201
-    '0.418': not run
-    '0.518': not run
-    '0.487': not run
-    '0.371': not run
+    '0.418':
+      simulated_binding_share: 0.1251851851851852
+      gross_exceedance_share: 0.1251851851851852
+      cells_at_least_half_bind: 20
+      cells_any_bind: 48
+      H2_tools0:
+        P_bind: 0.05125
+        P_room: 0.9104629629629629
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -3.0422974839596444
+          hi: 0.018967114733651032
+          median: -2.07995238559661
+          share_pos: 0.05125
+          share_neg: 0.94875
+      H2_tools3:
+        P_bind: 0.0
+        P_room: 1.0
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.042297483959644
+          hi: -2.981032885266349
+          median: -5.07995238559661
+          share_pos: 0.0
+          share_neg: 1.0
+      H3_Q:
+        band:
+          lo: -24.0
+          hi: -8.0
+          median: -9.0
+          share_pos: 0.0
+          share_neg: 1.0000000000000002
+        mean: -10.451183431952662
+        share_binding: 0.12518518518518518
+        verdict: shorter detected
+      H4a:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4a_1
+        difference_band:
+          lo: -0.48570497264676693
+          hi: -0.1490585972490237
+          median: -0.3516225495263835
+          share_pos: 0.003207318996792681
+          share_neg: 0.9967926810032073
+        difference_other_scenarios:
+          dl_h4a_0:
+            lo: -0.5518143902158477
+            hi: -0.2409843067508297
+            median: -0.4194773954271467
+            share_pos: 0.0029954280309002048
+            share_neg: 0.9970045719690998
+          dl_h4a_0.5:
+            lo: -0.5097769796039366
+            hi: -0.18968257039729075
+            median: -0.3787369303185413
+            share_pos: 0.0030508652885171744
+            share_neg: 0.9969491347114829
+        share_log_ratio_undefined: 0.12087962962962963
+      H4b:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4b_73_half
+        difference_band:
+          lo: 6.7902131536170325
+          hi: 18162.55318151
+          median: 2462.042942750221
+          share_pos: 1.0
+          share_neg: 0.0
+        difference_other_scenarios:
+          dl_h4b_35_full:
+            lo: 3.0836879268518214
+            hi: 8453.013682009832
+            median: 3.083687926851824
+            share_pos: 1.0
+            share_neg: 0.0
+          dl_h4b_73_withdrawn_after_4:
+            lo: 6.347219704966794
+            hi: 18177.584004934597
+            median: 2477.0737661748176
+            share_pos: 1.0
+            share_neg: 0.0
+        share_log_ratio_undefined: 0.0044907407407407405
+      fiscal:
+        fisc_1_multiplier: 0.23997020041355405
+        fisc_1_share_filled: 0.017105548260408464
+        fisc_2_multiplier: 0.23997020041355405
+        fisc_2_share_filled: 0.03421109652081701
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.0023701638853447036
+        stimulus_needed_pp: 421.91175309996146
+      - multiplier: 1.5
+        share_filled: 0.0044440572850213194
+        stimulus_needed_pp: 225.01960165331278
+      - multiplier: 2.3
+        share_filled: 0.006814221170366022
+        stimulus_needed_pp: 146.75191412172575
+      - multiplier: 3.7
+        share_filled: 0.010962007969719256
+        stimulus_needed_pp: 91.2241628324241
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 2704
+        aud_rec_gap_q_binding_censored: 0.0
+        aud_rec_u_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 2704
+        aud_rec_u_q_binding_censored: 0.0
+      loss:
+        aud_loss60_bound_binding:
+          median: 2702.2559707814644
+          p05: 3.878442881042021
+          p95: 13038.99806119812
+          p025: 2.8615797237025444
+          p975: 14432.629445117742
+          n: 2704
+        aud_loss20_bound_binding:
+          median: 2704.208922612189
+          p05: 5.483043674455498
+          p95: 13041.119325645894
+          p025: 4.367689895542164
+          p975: 14434.735383050785
+          n: 2704
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 0
+        cells: []
+        to_binding: 0
+        to_not_binding: 0
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.26902777777777775
+        robust: 0.20000000000000004
+      sensitivity:
+        sens_nk_wealth_permanent_flow:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.9664010978568387
+            C_gross_median: 2.8327527393528076
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.9907407407407408
+              verdict: room suffices by a practical margin
+            C_median: 1.9100938390201276
+            C_gross_median: 2.776445480516096
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+        sens_nk_dimaggio_gradient:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276035981422
+            C_gross_median: 2.6939552396381687
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.807121660696573
+            C_gross_median: 2.6734733021925416
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+        sens_nk_nk_no_smoothing:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.5925925925925926
+              P_room: 0.31481481481481477
+              verdict: inconclusive (split)
+            C_median: 4.040906514478497
+            C_gross_median: 4.907258155974467
+            share_binding: 0.75
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: 0.07683229560335833
+              median: -0.0957006029099817
+              share_pos: 0.15384615384615385
+              share_neg: 0.846153846153846
+            dl_h4a_1:
+              lo: -0.52402770009399
+              hi: 1.1293496209197373
+              median: -0.25404056376098666
+              share_pos: 0.08333333333333333
+              share_neg: 0.9166666666666667
+            n_pairs_with_any_failed_run: 60
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.564814814814815
+              P_room: 0.31481481481481477
+              verdict: inconclusive (split)
+            C_median: 4.040906514478497
+            C_gross_median: 4.907258155974467
+            share_binding: 0.7222222222222222
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: 0.06436817261474073
+              median: -0.0957006029099817
+              share_pos: 0.07692307692307693
+              share_neg: 0.9230769230769231
+            dl_h4a_1:
+              lo: -0.4524404744241236
+              hi: -0.09252610627923563
+              median: -0.25404056376098666
+              share_pos: 0.041666666666666664
+              share_neg: 0.9583333333333335
+            n_pairs_with_any_failed_run: 60
+        sens_nk_okun_0.5:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.8108995445068452
+            C_gross_median: 2.677251186002814
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+        sens_nk_gain_const_0.02:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.020259826071667573
+              hi: 0.13917101641231652
+              median: 0.0466930576414359
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.11341941440842876
+              hi: 0.3279480035237675
+              median: 0.2077716320541426
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.8108995445068452
+            C_gross_median: 2.677251186002814
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.009968797163969678
+              hi: 0.13911858280621714
+              median: 0.0527493723331679
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.04975640300712086
+              hi: 0.3275924529931494
+              median: 0.20962671345969675
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 11
+        sens_nk_gain_const_0.145:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.17625552952462442
+              hi: -0.04546377492291003
+              median: -0.09216613616395919
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.5152379048080387
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.8108995445068452
+            C_gross_median: 2.677251186002814
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.1749024764695834
+              hi: -0.04546377492291003
+              median: -0.0890913075151953
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.4978131281798374
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+    '0.518':
+      simulated_binding_share: 0.1742592592592593
+      gross_exceedance_share: 0.1742592592592593
+      cells_at_least_half_bind: 20
+      cells_any_bind: 48
+      H2_tools0:
+        P_bind: 0.08023148148148149
+        P_room: 0.8731944444444444
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -3.0422974839596444
+          hi: 0.5122770384109667
+          median: -1.930584188280362
+          share_pos: 0.08023148148148149
+          share_neg: 0.9197685185185185
+      H2_tools3:
+        P_bind: 0.0005092592592592592
+        P_room: 0.99625
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.042297483959644
+          hi: -2.4877229615890335
+          median: -4.930584188280362
+          share_pos: 0.0005092592592592592
+          share_neg: 0.9994907407407407
+      H3_Q:
+        band:
+          lo: -23.0
+          hi: -8.0
+          median: -9.0
+          share_pos: 0.0
+          share_neg: 0.9999999999999996
+        mean: -10.197396386822529
+        share_binding: 0.17425925925925928
+        verdict: shorter detected
+      H4a:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4a_1
+        difference_band:
+          lo: -0.5397442868917156
+          hi: -0.14467320517469728
+          median: -0.3533993777393647
+          share_pos: 0.0033003300330033012
+          share_neg: 0.9966996699669968
+        difference_other_scenarios:
+          dl_h4a_0:
+            lo: -0.6056012377809912
+            hi: -0.2409843067508297
+            median: -0.42124063616356544
+            share_pos: 0.002942972957965462
+            share_neg: 0.9970570270420347
+          dl_h4a_0.5:
+            lo: -0.5684441683234003
+            hi: -0.1851715335465344
+            median: -0.37666215232132094
+            share_pos: 0.0032306449751932616
+            share_neg: 0.9967693550248068
+        share_log_ratio_undefined: 0.1736111111111111
+      H4b:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4b_73_half
+        difference_band:
+          lo: 6.7902131536170325
+          hi: 26879.69216046234
+          median: 7439.513283713871
+          share_pos: 1.0
+          share_neg: 0.0
+        difference_other_scenarios:
+          dl_h4b_35_full:
+            lo: 3.0836879268518214
+            hi: 8920.285136412836
+            median: 3.0836879268518245
+            share_pos: 1.0
+            share_neg: 0.0
+          dl_h4b_73_withdrawn_after_4:
+            lo: 6.347219704966794
+            hi: 26894.722983886917
+            median: 7454.544107138532
+            share_pos: 1.0
+            share_neg: 0.0
+        share_log_ratio_undefined: 0.004166666666666667
+      fiscal:
+        fisc_1_multiplier: 0.23997020041355405
+        fisc_1_share_filled: 0.014058323164528512
+        fisc_2_multiplier: 0.23997020041355405
+        fisc_2_share_filled: 0.028116646329056538
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.0019479422641984646
+        stimulus_needed_pp: 513.3622378748879
+      - multiplier: 1.5
+        share_filled: 0.003652391745372121
+        stimulus_needed_pp: 273.7931935332736
+      - multiplier: 2.3
+        share_filled: 0.005600334009570585
+        stimulus_needed_pp: 178.5607783912654
+      - multiplier: 3.7
+        share_filled: 0.0090092329719179
+        stimulus_needed_pp: 110.9972406215974
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 3764
+        aud_rec_gap_q_binding_censored: 0.0
+        aud_rec_u_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 3764
+        aud_rec_u_q_binding_censored: 0.0
+      loss:
+        aud_loss60_bound_binding:
+          median: 3289.6514472511535
+          p05: 5.161449933779927
+          p95: 17691.696293994843
+          p025: 3.5118268312536536
+          p975: 22240.580670773565
+          n: 3764
+        aud_loss20_bound_binding:
+          median: 3291.394923702041
+          p05: 6.557911433973117
+          p95: 17693.180150401582
+          p025: 4.73017576583224
+          p975: 22242.15978713048
+          n: 3764
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 0
+        cells: []
+        to_binding: 0
+        to_not_binding: 0
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.26902777777777775
+        robust: 0.34722222222222215
+      sensitivity:
+        sens_nk_wealth_permanent_flow:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.9664010978568387
+            C_gross_median: 2.8327527393528076
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.1111111111111111
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.9664010978568387
+            C_gross_median: 2.8327527393528076
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+        sens_nk_dimaggio_gradient:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276035981422
+            C_gross_median: 2.6939552396381687
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.05555555555555555
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8615043848155537
+            C_gross_median: 2.7278560263115224
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+        sens_nk_nk_no_smoothing:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.5925925925925926
+              P_room: 0.31481481481481477
+              verdict: inconclusive (split)
+            C_median: 4.040906514478497
+            C_gross_median: 4.907258155974467
+            share_binding: 0.75
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: 0.07683229560335833
+              median: -0.0957006029099817
+              share_pos: 0.15384615384615385
+              share_neg: 0.846153846153846
+            dl_h4a_1:
+              lo: -0.52402770009399
+              hi: 1.1293496209197373
+              median: -0.25404056376098666
+              share_pos: 0.08333333333333333
+              share_neg: 0.9166666666666667
+            n_pairs_with_any_failed_run: 60
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.6018518518518519
+              P_room: 0.2962962962962963
+              verdict: inconclusive (split)
+            C_median: 4.150374228915927
+            C_gross_median: 5.016725870411897
+            share_binding: 0.7592592592592593
+            lr_h4a_1:
+              lo: -1.0356776490444046
+              hi: 0.7759239346350798
+              median: -0.06296302423413391
+              share_pos: 0.2333333333333333
+              share_neg: 0.7666666666666666
+            dl_h4a_1:
+              lo: -0.4489754937413392
+              hi: 4.812602657925387
+              median: -0.24338577015007137
+              share_pos: 0.14583333333333331
+              share_neg: 0.8541666666666666
+            n_pairs_with_any_failed_run: 60
+        sens_nk_okun_0.5:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.05555555555555555
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8639625208720536
+            C_gross_median: 2.730314162368022
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+        sens_nk_gain_const_0.02:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.020259826071667573
+              hi: 0.13917101641231652
+              median: 0.0466930576414359
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.11341941440842876
+              hi: 0.3279480035237675
+              median: 0.2077716320541426
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.05555555555555555
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8639625208720536
+            C_gross_median: 2.730314162368022
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.014805801904944488
+              hi: 0.13917101641231652
+              median: 0.0466930576414359
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.08022121186237954
+              hi: 0.3279480035237675
+              median: 0.2077716320541426
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 15
+        sens_nk_gain_const_0.145:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.17625552952462442
+              hi: -0.04546377492291003
+              median: -0.09216613616395919
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.5152379048080387
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.05555555555555555
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8639625208720536
+            C_gross_median: 2.730314162368022
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.18108437046216477
+              hi: -0.04546377492291003
+              median: -0.09500500569097131
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.5714501367676559
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+    '0.487':
+      simulated_binding_share: 0.15689814814814815
+      gross_exceedance_share: 0.15689814814814815
+      cells_at_least_half_bind: 20
+      cells_any_bind: 48
+      H2_tools0:
+        P_bind: 0.07125000000000001
+        P_room: 0.8860648148148147
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -3.0422974839596444
+          hi: 0.33068066572067434
+          median: -1.9604914137558789
+          share_pos: 0.07125000000000001
+          share_neg: 0.92875
+      H2_tools3:
+        P_bind: 0.0
+        P_room: 0.9993518518518518
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.042297483959644
+          hi: -2.6693193342793258
+          median: -4.960491413755879
+          share_pos: 0.0
+          share_neg: 1.0
+      H3_Q:
+        band:
+          lo: -23.0
+          hi: -8.0
+          median: -9.0
+          share_pos: 0.0
+          share_neg: 0.9999999999999996
+        mean: -10.196813219238711
+        share_binding: 0.15689814814814818
+        verdict: shorter detected
+      H4a:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4a_1
+        difference_band:
+          lo: -0.5251052456575912
+          hi: -0.14626457588456776
+          median: -0.3553481555827753
+          share_pos: 0.0032133326071564733
+          share_neg: 0.9967866673928436
+        difference_other_scenarios:
+          dl_h4a_0:
+            lo: -0.5907236870245888
+            hi: -0.2409843067508297
+            median: -0.4235151478991141
+            share_pos: 0.0032131576081036923
+            share_neg: 0.9967868423918964
+          dl_h4a_0.5:
+            lo: -0.5500766276520063
+            hi: -0.18739116693907612
+            median: -0.381634758651864
+            share_pos: 0.0032654838358550133
+            share_neg: 0.996734516164145
+        share_log_ratio_undefined: 0.1512037037037037
+      H4b:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4b_73_half
+        difference_band:
+          lo: 6.7902131536170325
+          hi: 19997.05066553588
+          median: 3675.3645080294637
+          share_pos: 1.0
+          share_neg: 0.0
+        difference_other_scenarios:
+          dl_h4b_35_full:
+            lo: 3.0836879268518214
+            hi: 8920.285136412833
+            median: 3.083687926851824
+            share_pos: 1.0
+            share_neg: 0.0
+          dl_h4b_73_withdrawn_after_4:
+            lo: 6.347219704966794
+            hi: 20012.081488960463
+            median: 3690.3953314540313
+            share_pos: 1.0
+            share_neg: 0.0
+        share_log_ratio_undefined: 0.004166666666666667
+      fiscal:
+        fisc_1_multiplier: 0.23997020041355405
+        fisc_1_share_filled: 0.014901525879860508
+        fisc_2_multiplier: 0.23997020041355405
+        fisc_2_share_filled: 0.02980305175971999
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.002064777699583252
+        stimulus_needed_pp: 484.31363831653005
+      - multiplier: 1.5
+        share_filled: 0.003871458186718597
+        stimulus_needed_pp: 258.3006071021494
+      - multiplier: 2.3
+        share_filled: 0.0059362358863018485
+        stimulus_needed_pp: 168.45691767531483
+      - multiplier: 3.7
+        share_filled: 0.009549596860572539
+        stimulus_needed_pp: 104.7164623387092
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 3389
+        aud_rec_gap_q_binding_censored: 0.0
+        aud_rec_u_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 3389
+        aud_rec_u_q_binding_censored: 0.0
+      loss:
+        aud_loss60_bound_binding:
+          median: 3100.510707065828
+          p05: 4.834229765818172
+          p95: 15456.192243128924
+          p025: 3.358649209982169
+          p975: 19672.82576749782
+          n: 3389
+        aud_loss20_bound_binding:
+          median: 3102.0200424478385
+          p05: 6.091614299628586
+          p95: 15457.897525138658
+          p025: 4.637051442190532
+          p975: 19674.56705827162
+          n: 3389
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 0
+        cells: []
+        to_binding: 0
+        to_not_binding: 0
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.26902777777777775
+        robust: 0.2951388888888889
+      sensitivity:
+        sens_nk_wealth_permanent_flow:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.9664010978568387
+            C_gross_median: 2.8327527393528076
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.018518518518518517
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.9664010978568387
+            C_gross_median: 2.8327527393528076
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+        sens_nk_dimaggio_gradient:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276035981422
+            C_gross_median: 2.6939552396381687
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8450236335253833
+            C_gross_median: 2.711375275021352
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+        sens_nk_nk_no_smoothing:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.5925925925925926
+              P_room: 0.31481481481481477
+              verdict: inconclusive (split)
+            C_median: 4.040906514478497
+            C_gross_median: 4.907258155974467
+            share_binding: 0.75
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: 0.07683229560335833
+              median: -0.0957006029099817
+              share_pos: 0.15384615384615385
+              share_neg: 0.846153846153846
+            dl_h4a_1:
+              lo: -0.52402770009399
+              hi: 1.1293496209197373
+              median: -0.25404056376098666
+              share_pos: 0.08333333333333333
+              share_neg: 0.9166666666666667
+            n_pairs_with_any_failed_run: 60
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.6018518518518519
+              P_room: 0.31481481481481477
+              verdict: inconclusive (split)
+            C_median: 4.068626071035693
+            C_gross_median: 4.934977712531662
+            share_binding: 0.7592592592592593
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: 0.07781524937425915
+              median: -0.0957006029099817
+              share_pos: 0.15384615384615385
+              share_neg: 0.846153846153846
+            dl_h4a_1:
+              lo: -0.5420993726226068
+              hi: 1.4961950969026387
+              median: -0.25404056376098666
+              share_pos: 0.08333333333333333
+              share_neg: 0.9166666666666667
+            n_pairs_with_any_failed_run: 60
+        sens_nk_okun_0.5:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.848833056444988
+            C_gross_median: 2.7151846979409564
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+        sens_nk_gain_const_0.02:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.020259826071667573
+              hi: 0.13917101641231652
+              median: 0.0466930576414359
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.11341941440842876
+              hi: 0.3279480035237675
+              median: 0.2077716320541426
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.848833056444988
+            C_gross_median: 2.7151846979409564
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.017998750248975532
+              hi: 0.13917101641231652
+              median: 0.0466930576414359
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.10110278063092634
+              hi: 0.3279480035237675
+              median: 0.2077716320541426
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 15
+        sens_nk_gain_const_0.145:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.17625552952462442
+              hi: -0.04546377492291003
+              median: -0.09216613616395919
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.5152379048080387
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.848833056444988
+            C_gross_median: 2.7151846979409564
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.1791120605208728
+              hi: -0.04546377492291003
+              median: -0.09327539335441311
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.5358335825175361
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+    '0.371':
+      simulated_binding_share: 0.10620370370370372
+      gross_exceedance_share: 0.10620370370370372
+      cells_at_least_half_bind: 8
+      cells_any_bind: 38
+      H2_tools0:
+        P_bind: 0.036944444444444446
+        P_room: 0.9274537037037036
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -3.0422974839596444
+          hi: -0.20765316786923696
+          median: -2.1619502866342484
+          share_pos: 0.036944444444444446
+          share_neg: 0.9630555555555556
+      H2_tools3:
+        P_bind: 0.0
+        P_room: 1.0
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.042297483959644
+          hi: -3.207653167869237
+          median: -5.161950286634248
+          share_pos: 0.0
+          share_neg: 1.0
+      H3_Q:
+        band:
+          lo: -24.0
+          hi: -8.0
+          median: -9.0
+          share_pos: 0.0
+          share_neg: 0.9999999999999998
+        mean: -10.542284219703573
+        share_binding: 0.1062037037037037
+        verdict: shorter detected
+      H4a:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4a_1
+        difference_band:
+          lo: -0.46902030732682465
+          hi: -0.15084451752684985
+          median: -0.33678398087776884
+          share_pos: 0.0025755936743419353
+          share_neg: 0.9974244063256579
+        difference_other_scenarios:
+          dl_h4a_0:
+            lo: -0.5361574111342038
+            hi: -0.241401209961929
+            median: -0.4023251818670608
+            share_pos: 0.0024215570096347053
+            share_neg: 0.9975784429903655
+          dl_h4a_0.5:
+            lo: -0.4927007213632127
+            hi: -0.18982075202071202
+            median: -0.36157037487381016
+            share_pos: 0.002470660901791229
+            share_neg: 0.9975293390982085
+        share_log_ratio_undefined: 0.10296296296296296
+      H4b:
+        verdict: reported only (H4 verdict carried by frbus)
+        scenario: dl_h4b_73_half
+        difference_band:
+          lo: 6.7902131536170325
+          hi: 17685.9141951942
+          median: 2202.6866999906915
+          share_pos: 1.0
+          share_neg: 0.0
+        difference_other_scenarios:
+          dl_h4b_35_full:
+            lo: 3.0836879268518214
+            hi: 7977.938750856871
+            median: 3.083687926851824
+            share_pos: 1.0
+            share_neg: 0.0
+          dl_h4b_73_withdrawn_after_4:
+            lo: 6.347219704966794
+            hi: 17700.94501861879
+            median: 2217.717523415291
+            share_pos: 1.0
+            share_neg: 0.0
+        share_log_ratio_undefined: 0.004861111111111111
+      fiscal:
+        fisc_1_multiplier: 0.23997020041355405
+        fisc_1_share_filled: 0.01970825498631117
+        fisc_2_multiplier: 0.23997020041355405
+        fisc_2_share_filled: 0.03941650997262117
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.002730783286005137
+        stimulus_needed_pp: 366.19529829585997
+      - multiplier: 1.5
+        share_filled: 0.005120218661259632
+        stimulus_needed_pp: 195.30415909112534
+      - multiplier: 2.3
+        share_filled: 0.007851001947264768
+        stimulus_needed_pp: 127.37227766812522
+      - multiplier: 3.7
+        share_filled: 0.012629872697773761
+        stimulus_needed_pp: 79.17736179369946
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 2294
+        aud_rec_gap_q_binding_censored: 0.0
+        aud_rec_u_q_binding:
+          median: 20.0
+          p05: 20.0
+          p95: 20.0
+          p025: 20.0
+          p975: 20.0
+          n: 2294
+        aud_rec_u_q_binding_censored: 0.0
+      loss:
+        aud_loss60_bound_binding:
+          median: 2346.674102056302
+          p05: 3.813884346603591
+          p95: 10864.67959558976
+          p025: 2.6801257866018373
+          p975: 12646.430648893052
+          n: 2294
+        aud_loss20_bound_binding:
+          median: 2348.77832415918
+          p05: 5.4908428769299675
+          p95: 10866.890065816619
+          p025: 4.271256382933344
+          p975: 12648.651036907951
+          n: 2294
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 12
+        cells:
+        - 8
+        - 17
+        - 26
+        - 35
+        - 44
+        - 53
+        - 62
+        - 71
+        - 80
+        - 89
+        - 98
+        - 107
+        to_binding: 0
+        to_not_binding: 12
+        n_any_draw_switch: 10
+      d2000_cells_binding_share:
+        frozen: 0.26902777777777775
+        robust: 0.14305555555555555
+      sensitivity:
+        sens_nk_wealth_permanent_flow:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.9664010978568387
+            C_gross_median: 2.8327527393528076
+            share_binding: 0.2222222222222222
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.8257090262467426
+            C_gross_median: 2.6920606677427115
+            share_binding: 0.12962962962962962
+            n_pairs_with_any_failed_run: 0
+        sens_nk_dimaggio_gradient:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276035981422
+            C_gross_median: 2.6939552396381687
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.6870606873507257
+            C_gross_median: 2.5534123288466946
+            share_binding: 0.06481481481481481
+            n_pairs_with_any_failed_run: 0
+        sens_nk_nk_no_smoothing:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.5925925925925926
+              P_room: 0.31481481481481477
+              verdict: inconclusive (split)
+            C_median: 4.040906514478497
+            C_gross_median: 4.907258155974467
+            share_binding: 0.75
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: 0.07683229560335833
+              median: -0.0957006029099817
+              share_pos: 0.15384615384615385
+              share_neg: 0.846153846153846
+            dl_h4a_1:
+              lo: -0.52402770009399
+              hi: 1.1293496209197373
+              median: -0.25404056376098666
+              share_pos: 0.08333333333333333
+              share_neg: 0.9166666666666667
+            n_pairs_with_any_failed_run: 60
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.5277777777777778
+              P_room: 0.35185185185185175
+              verdict: inconclusive (split)
+            C_median: 3.841002520489028
+            C_gross_median: 4.707354161984998
+            share_binding: 0.7222222222222222
+            lr_h4a_1:
+              lo: -1.2529424898290784
+              hi: -0.029345659113001483
+              median: -0.21061184327251983
+              share_pos: 0.0
+              share_neg: 1.0
+            dl_h4a_1:
+              lo: -0.4807826980160283
+              hi: -0.1797432666963805
+              median: -0.2869888789729969
+              share_pos: 0.0
+              share_neg: 0.9999999999999999
+            n_pairs_with_any_failed_run: 60
+        sens_nk_okun_0.5:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            n_pairs_with_any_failed_run: 0
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.6876443971653197
+            C_gross_median: 2.553996038661288
+            share_binding: 0.06481481481481481
+            n_pairs_with_any_failed_run: 0
+        sens_nk_gain_const_0.02:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: 0.020259826071667573
+              hi: 0.13917101641231652
+              median: 0.0466930576414359
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.11341941440842876
+              hi: 0.3279480035237675
+              median: 0.2077716320541426
+              share_pos: 1.0000000000000002
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.6876443971653197
+            C_gross_median: 2.553996038661288
+            share_binding: 0.06481481481481481
+            lr_h4a_1:
+              lo: 0.02697659347727128
+              hi: 0.13901371559401837
+              median: 0.057413479011656283
+              share_pos: 0.9999999999999998
+              share_neg: 0.0
+            dl_h4a_1:
+              lo: 0.11486505398004332
+              hi: 0.32688135193191314
+              median: 0.21893563283459264
+              share_pos: 0.9999999999999998
+              share_neg: 0.0
+            n_pairs_with_any_failed_run: 3
+        sens_nk_gain_const_0.145:
+          frozen:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 0.8888888888888888
+              verdict: room suffices by a practical margin
+            C_median: 1.8276495482438138
+            C_gross_median: 2.694001189739782
+            share_binding: 0.16666666666666666
+            lr_h4a_1:
+              lo: -0.17625552952462442
+              hi: -0.04546377492291003
+              median: -0.09216613616395919
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            dl_h4a_1:
+              lo: -0.5152379048080387
+              hi: -0.1601708193396413
+              median: -0.35867147047120257
+              share_pos: 0.03225806451612903
+              share_neg: 0.9677419354838712
+            n_pairs_with_any_failed_run: 15
+          robust:
+            label: point inputs, equal cell weights, no verdict
+            n: 108
+            H2_tools0:
+              P_bind: 0.0
+              P_room: 1.0
+              verdict: room suffices by a practical margin
+            C_median: 1.6876443971653197
+            C_gross_median: 2.553996038661288
+            share_binding: 0.06481481481481481
+            lr_h4a_1:
+              lo: -0.18980233279761083
+              hi: -0.04625626007597557
+              median: -0.09723323471275967
+              share_pos: 0.028571428571428574
+              share_neg: 0.9714285714285711
+            dl_h4a_1:
+              lo: -0.49095732290888916
+              hi: -0.1590567684227353
+              median: -0.34345614886407044
+              share_pos: 0.028571428571428574
+              share_neg: 0.9714285714285711
+            n_pairs_with_any_failed_run: 3
   frbus:
     frozen:
       simulated_binding_share: 0.2680555555555556
@@ -682,10 +2098,592 @@ families:
           p025: 42.897056827302045
           p975: 136.75736488382162
           n: 5790
-    '0.418': not run
-    '0.518': not run
-    '0.487': not run
-    '0.371': not run
-seconds: 13.3
+    '0.418':
+      simulated_binding_share: 0.2439351851851852
+      gross_exceedance_share: 0.2439351851851852
+      cells_at_least_half_bind: 24
+      cells_any_bind: 60
+      H2_tools0:
+        P_bind: 0.1563888888888889
+        P_room: 0.7793981481481482
+        verdict: inconclusive (split)
+        G_band:
+          lo: -3.132893740786893
+          hi: 1.9968215492179857
+          median: -2.064551805983001
+          share_pos: 0.1563888888888889
+          share_neg: 0.8436111111111111
+      H2_tools3:
+        P_bind: 0.024814814814814817
+        P_room: 0.9650462962962962
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.132893740786892
+          hi: -1.0031784507820143
+          median: -5.064551805983001
+          share_pos: 0.024814814814814817
+          share_neg: 0.9751851851851852
+      H3_Q:
+        band:
+          lo: -27.0
+          hi: -17.0
+          median: -23.0
+          share_pos: 0.0
+          share_neg: 1.0
+        mean: -22.647750996394006
+        share_binding: 0.24393518518518514
+        verdict: shorter detected
+      H4a:
+        scenario: lr_h4a_1
+        band:
+          lo: 0.10235783265985406
+          hi: 0.5872563987355031
+          median: 0.30930633117440065
+          share_pos: 1.0
+          share_neg: 0.0
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4a_0:
+            lo: -0.003236065706410366
+            hi: 0.00028899706267196206
+            median: -0.0011400211905060072
+            share_pos: 0.10175925925925926
+            share_neg: 0.8982407407407407
+          lr_h4a_0.5:
+            lo: 0.06877789567190785
+            hi: 0.39190105263574937
+            median: 0.1998889553404462
+            share_pos: 1.0
+            share_neg: 0.0
+      H4b:
+        scenario: lr_h4b_73_half
+        band:
+          lo: 0.17907079382560528
+          hi: 0.44672083498171994
+          median: 0.24159605124893277
+          share_pos: 1.0
+          share_neg: 0.0
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4b_35_full:
+            lo: 0.09085364782410163
+            hi: 0.23685052982471863
+            median: 0.12238359587917005
+            share_pos: 1.0
+            share_neg: 0.0
+          lr_h4b_73_withdrawn_after_4:
+            lo: 0.18310889669445551
+            hi: 0.44725015542265223
+            median: 0.24193996070627544
+            share_pos: 1.0
+            share_neg: 0.0
+      fiscal:
+        fisc_1_multiplier: 0.6905229226614998
+        fisc_1_share_filled: -0.10359329673249587
+        fisc_2_multiplier: 0.6296406401898131
+        fisc_2_share_filled: -0.2612649577556527
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.9210466591047339
+        stimulus_needed_pp: 1.0857213259662757
+      - multiplier: 1.5
+        share_filled: 1.7269624858213761
+        stimulus_needed_pp: 0.5790513738486803
+      - multiplier: 2.3
+        share_filled: 2.64800914492611
+        stimulus_needed_pp: 0.3776422003360959
+      - multiplier: 3.7
+        share_filled: 4.259840798359394
+        stimulus_needed_pp: 0.23475055696568123
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 24.0
+          p05: 22.0
+          p95: 26.0
+          p025: 20.0
+          p975: 27.0
+          n: 5269
+        aud_rec_gap_q_binding_censored: 0.0
+        aud_rec_u_q_binding:
+          median: 60.0
+          p05: 30.0
+          p95: 60.0
+          p025: 24.0
+          p975: 60.0
+          n: 5269
+        aud_rec_u_q_binding_censored: 0.8665780983108751
+      loss:
+        aud_loss60_bound_binding:
+          median: 61.14236995205897
+          p05: 49.680063962799814
+          p95: 105.97816242637732
+          p025: 33.0189231599935
+          p975: 117.84913527846892
+          n: 5269
+        aud_loss20_bound_binding:
+          median: 60.09067278640891
+          p05: 44.27664117522177
+          p95: 114.92239527644111
+          p025: 42.64818125754463
+          p975: 129.1047740392679
+          n: 5269
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 4
+        cells:
+        - 7
+        - 34
+        - 61
+        - 88
+        to_binding: 0
+        to_not_binding: 4
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.4422222222222222
+        robust: 0.36986111111111114
+    '0.518':
+      simulated_binding_share: 0.28708333333333336
+      gross_exceedance_share: 0.28708333333333336
+      cells_at_least_half_bind: 36
+      cells_any_bind: 60
+      H2_tools0:
+        P_bind: 0.20662037037037034
+        P_room: 0.7330092592592595
+        verdict: inconclusive (split)
+        G_band:
+          lo: -3.132893740786893
+          hi: 2.898082567870478
+          median: -1.9684508508039589
+          share_pos: 0.20662037037037034
+          share_neg: 0.7933796296296297
+      H2_tools3:
+        P_bind: 0.04745370370370372
+        P_room: 0.9402777777777777
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.132893740786892
+          hi: -0.10191743212952227
+          median: -4.968450850803959
+          share_pos: 0.04745370370370372
+          share_neg: 0.9525462962962962
+      H3_Q:
+        band:
+          lo: -27.0
+          hi: -14.0
+          median: -22.0
+          share_pos: 0.0
+          share_neg: 0.9999999999999998
+        mean: -21.667311723915496
+        share_binding: 0.28708333333333336
+        verdict: shorter detected
+      H4a:
+        scenario: lr_h4a_1
+        band:
+          lo: 0.06533490906843917
+          hi: 0.5872563987355031
+          median: 0.29625281049650437
+          share_pos: 0.9932407407407406
+          share_neg: 0.006759259259259259
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4a_0:
+            lo: -0.003239443184329328
+            hi: 0.0002883284734929134
+            median: -0.0011407394823717977
+            share_pos: 0.1025
+            share_neg: 0.8974999999999999
+          lr_h4a_0.5:
+            lo: 0.04505466784373658
+            hi: 0.39190105263574937
+            median: 0.19266269897965144
+            share_pos: 0.9944907407407407
+            share_neg: 0.005509259259259258
+      H4b:
+        scenario: lr_h4b_73_half
+        band:
+          lo: 0.15208133344683095
+          hi: 0.44672083498171994
+          median: 0.237941833938674
+          share_pos: 1.0
+          share_neg: 0.0
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4b_35_full:
+            lo: 0.07690818333720352
+            hi: 0.23685052982471863
+            median: 0.12114405984540831
+            share_pos: 1.0
+            share_neg: 0.0
+          lr_h4b_73_withdrawn_after_4:
+            lo: 0.15586050789758968
+            hi: 0.44725015542265223
+            median: 0.23896464857512079
+            share_pos: 1.0
+            share_neg: 0.0
+      fiscal:
+        fisc_1_multiplier: 0.6906791694676987
+        fisc_1_share_filled: -0.0757404768103058
+        fisc_2_multiplier: 0.6297672423150519
+        fisc_2_share_filled: -0.1970755621791373
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.7242325186008913
+        stimulus_needed_pp: 1.3807720232334364
+      - multiplier: 1.5
+        share_filled: 1.357935972376671
+        stimulus_needed_pp: 0.7364117457244994
+      - multiplier: 2.3
+        share_filled: 2.0821684909775624
+        stimulus_needed_pp: 0.48026852982032575
+      - multiplier: 3.7
+        share_filled: 3.3495753985291223
+        stimulus_needed_pp: 0.298545302320743
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 27.0
+          p05: 22.0
+          p95: 60.0
+          p025: 20.0
+          p975: 60.0
+          n: 6201
+        aud_rec_gap_q_binding_censored: 0.3194646024834704
+        aud_rec_u_q_binding:
+          median: 60.0
+          p05: 30.0
+          p95: 60.0
+          p025: 24.0
+          p975: 60.0
+          n: 6201
+        aud_rec_u_q_binding_censored: 0.8958232543138205
+      loss:
+        aud_loss60_bound_binding:
+          median: 72.40309464478578
+          p05: 50.176626417407384
+          p95: 136.9437538528028
+          p025: 33.60336751481657
+          p975: 157.31380270299474
+          n: 6201
+        aud_loss20_bound_binding:
+          median: 64.68533869797089
+          p05: 44.715450889085666
+          p95: 136.42718163864353
+          p025: 43.04924911276844
+          p975: 154.70992911940215
+          n: 6201
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 8
+        cells:
+        - 16
+        - 25
+        - 43
+        - 52
+        - 70
+        - 79
+        - 97
+        - 106
+        to_binding: 8
+        to_not_binding: 0
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.4422222222222222
+        robust: 0.4993055555555555
+    '0.487':
+      simulated_binding_share: 0.2762962962962963
+      gross_exceedance_share: 0.2762962962962963
+      cells_at_least_half_bind: 34
+      cells_any_bind: 60
+      H2_tools0:
+        P_bind: 0.19273148148148153
+        P_room: 0.7450462962962965
+        verdict: inconclusive (split)
+        G_band:
+          lo: -3.132893740786893
+          hi: 2.561973950860973
+          median: -2.018802051947957
+          share_pos: 0.19273148148148153
+          share_neg: 0.8072685185185184
+      H2_tools3:
+        P_bind: 0.04097222222222223
+        P_room: 0.9484722222222222
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.132893740786892
+          hi: -0.43802604913902693
+          median: -5.018802051947957
+          share_pos: 0.04097222222222223
+          share_neg: 0.9590277777777778
+      H3_Q:
+        band:
+          lo: -27.0
+          hi: -16.0
+          median: -22.0
+          share_pos: 0.0
+          share_neg: 1.0000000000000002
+        mean: -22.019772117962464
+        share_binding: 0.27629629629629626
+        verdict: shorter detected
+      H4a:
+        scenario: lr_h4a_1
+        band:
+          lo: 0.07694207447995083
+          hi: 0.5872563987355031
+          median: 0.2962578943889595
+          share_pos: 0.9951851851851852
+          share_neg: 0.004814814814814815
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4a_0:
+            lo: -0.003245066800814597
+            hi: 0.00028619182659520427
+            median: -0.001136531137019044
+            share_pos: 0.10217592592592592
+            share_neg: 0.8978240740740739
+          lr_h4a_0.5:
+            lo: 0.05180795271383487
+            hi: 0.39190105263574937
+            median: 0.19266269897965144
+            share_pos: 0.9970370370370369
+            share_neg: 0.002962962962962963
+      H4b:
+        scenario: lr_h4b_73_half
+        band:
+          lo: 0.15882049028236694
+          hi: 0.44672083498171994
+          median: 0.237941833938674
+          share_pos: 1.0
+          share_neg: 0.0
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4b_35_full:
+            lo: 0.08117373469996884
+            hi: 0.23685052982471863
+            median: 0.12114405984540831
+            share_pos: 1.0
+            share_neg: 0.0
+          lr_h4b_73_withdrawn_after_4:
+            lo: 0.1625916345823222
+            hi: 0.44725015542265223
+            median: 0.23896464857512079
+            share_pos: 1.0
+            share_neg: 0.0
+      fiscal:
+        fisc_1_multiplier: 0.690659704724863
+        fisc_1_share_filled: -0.08518636740305412
+        fisc_2_multiplier: 0.6297612215287667
+        fisc_2_share_filled: -0.21877182120827104
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 0.7903371971359057
+        stimulus_needed_pp: 1.2652827218861633
+      - multiplier: 1.5
+        share_filled: 1.481882244629823
+        stimulus_needed_pp: 0.6748174516726205
+      - multiplier: 2.3
+        share_filled: 2.2722194417657287
+        stimulus_needed_pp: 0.4400983380473612
+      - multiplier: 3.7
+        share_filled: 3.6553095367535637
+        stimulus_needed_pp: 0.27357464256998126
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 26.0
+          p05: 22.0
+          p95: 60.0
+          p025: 20.0
+          p975: 60.0
+          n: 5968
+        aud_rec_gap_q_binding_censored: 0.2404490616621984
+        aud_rec_u_q_binding:
+          median: 60.0
+          p05: 30.0
+          p95: 60.0
+          p025: 24.0
+          p975: 60.0
+          n: 5968
+        aud_rec_u_q_binding_censored: 0.8925938337801608
+      loss:
+        aud_loss60_bound_binding:
+          median: 68.58864426828548
+          p05: 50.07633347631648
+          p95: 124.65556910605119
+          p025: 33.45797001412655
+          p975: 140.3006277696831
+          n: 5968
+        aud_loss20_bound_binding:
+          median: 62.75541738161933
+          p05: 44.66477671278612
+          p95: 128.86042553723027
+          p025: 42.85301912629552
+          p975: 142.72579886854473
+          n: 5968
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 6
+        cells:
+        - 16
+        - 43
+        - 70
+        - 79
+        - 97
+        - 106
+        to_binding: 6
+        to_not_binding: 0
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.4422222222222222
+        robust: 0.4669444444444444
+    '0.371':
+      simulated_binding_share: 0.2144907407407408
+      gross_exceedance_share: 0.2144907407407408
+      cells_at_least_half_bind: 24
+      cells_any_bind: 60
+      H2_tools0:
+        P_bind: 0.13592592592592595
+        P_room: 0.8074537037037037
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -3.132893740786893
+          hi: 1.5899126080694825
+          median: -2.1072998286527116
+          share_pos: 0.13592592592592595
+          share_neg: 0.864074074074074
+      H2_tools3:
+        P_bind: 0.01712962962962963
+        P_room: 0.9751851851851852
+        verdict: room suffices by a practical margin
+        G_band:
+          lo: -6.132893740786892
+          hi: -1.4100873919305175
+          median: -5.107299828652712
+          share_pos: 0.01712962962962963
+          share_neg: 0.9828703703703703
+      H3_Q:
+        band:
+          lo: -27.0
+          hi: -18.0
+          median: -23.0
+          share_pos: 0.0
+          share_neg: 1.0
+        mean: -22.856896179581266
+        share_binding: 0.2144907407407407
+        verdict: shorter detected
+      H4a:
+        scenario: lr_h4a_1
+        band:
+          lo: 0.11850660263672792
+          hi: 0.5872563987355031
+          median: 0.32781591966699153
+          share_pos: 1.0
+          share_neg: 0.0
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4a_0:
+            lo: -0.0032394431841539007
+            hi: 0.0002809561352482704
+            median: -0.0011487377233396305
+            share_pos: 0.10175925925925926
+            share_neg: 0.8982407407407407
+          lr_h4a_0.5:
+            lo: 0.07928564868770407
+            hi: 0.39190105263574937
+            median: 0.21341773835097097
+            share_pos: 1.0
+            share_neg: 0.0
+      H4b:
+        scenario: lr_h4b_73_half
+        band:
+          lo: 0.18976119637582076
+          hi: 0.44672083498171994
+          median: 0.2544917493944908
+          share_pos: 1.0
+          share_neg: 0.0
+        n_undefined: 0
+        verdict: constraint worsens
+        other_scenarios:
+          lr_h4b_35_full:
+            lo: 0.09683198958091357
+            hi: 0.23685052982471863
+            median: 0.12976964269449973
+            share_pos: 1.0
+            share_neg: 0.0
+          lr_h4b_73_withdrawn_after_4:
+            lo: 0.19357752726953958
+            hi: 0.44725015542265223
+            median: 0.2554711934692168
+            share_pos: 1.0
+            share_neg: 0.0
+      fiscal:
+        fisc_1_multiplier: 0.690461030823359
+        fisc_1_share_filled: -0.11410284433318303
+        fisc_2_multiplier: 0.629584468331688
+        fisc_2_share_filled: -0.288931130123062
+      fiscal_rules_based:
+      - multiplier: 0.8
+        share_filled: 1.0062144423931747
+        stimulus_needed_pp: 0.9938239383859426
+      - multiplier: 1.5
+        share_filled: 1.8866520794872024
+        stimulus_needed_pp: 0.5300394338058361
+      - multiplier: 2.3
+        share_filled: 2.892866521880377
+        stimulus_needed_pp: 0.3456778916125018
+      - multiplier: 3.7
+        share_filled: 4.653741796068433
+        stimulus_needed_pp: 0.2148808515429065
+      recovery:
+        aud_rec_gap_q_binding:
+          median: 24.0
+          p05: 22.0
+          p95: 26.0
+          p025: 20.0
+          p975: 26.0
+          n: 4633
+        aud_rec_gap_q_binding_censored: 0.0
+        aud_rec_u_q_binding:
+          median: 60.0
+          p05: 28.0
+          p95: 60.0
+          p025: 24.0
+          p975: 60.0
+          n: 4633
+        aud_rec_u_q_binding_censored: 0.8145909777681847
+      loss:
+        aud_loss60_bound_binding:
+          median: 57.83804594579474
+          p05: 46.293272919120845
+          p95: 98.35817165941056
+          p025: 32.467356326577274
+          p975: 107.9394957410867
+          n: 4633
+        aud_loss20_bound_binding:
+          median: 59.5330136858237
+          p05: 44.00042218053519
+          p95: 109.72036369443471
+          p025: 42.29067726848747
+          p975: 119.85054590753374
+          n: 4633
+      cells_switching_status:
+        rule: at least half of the cell's draws bind (simulated lower bound)
+        n: 4
+        cells:
+        - 7
+        - 34
+        - 61
+        - 88
+        to_binding: 0
+        to_not_binding: 4
+        n_any_draw_switch: 0
+      d2000_cells_binding_share:
+        frozen: 0.4422222222222222
+        robust: 0.2815277777777777
+seconds: 25.0
 cores:
 - 0

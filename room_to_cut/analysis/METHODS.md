@@ -752,10 +752,13 @@ number. The frozen paths (ingest.room_to_cut, measure.shock, config/prereg.yaml)
   `timing`: a reproduction check at the frozen d2000 (rules 200 pairs and NK 4 pairs: every numeric
   column equal to the audit's). Outputs `analysis/v4/*.yaml`; tables `data/interim/v4/`.
   Text: `paper/v4_text.py` writes `tables/v4_drawdown.tex`.
-- **Run so far:** rules, all four values (about a minute each on one shared core). NK and FRB/US not
-  yet run: from the frozen run's timing (NK 1,729 s and FRB/US 3,212 s on 12 workers for 21,600
-  pairs) the 7,200 pairs per value cost about 1.9 (NK) and 3.6 (FRB/US) core-hours, about 22
-  core-hours for the four values, above the 6-hour budget; awaiting an author decision on cores.
+- **Runs:** rules, all four values, on machine-A (about a minute each). NK and FRB/US, all four
+  values, on machine-B (author approval 2026-11-23), one process per core free on that machine, `taskset`, from a copy of this branch in a copy of this repository (logged in [internal file], removed
+  afterwards); a reproduction check there (`timing --fam nk --n 2`) equalled the audit table exactly.
+  Wall times: NK 0.4–2.6 h and FRB/US 2.8–7.2 h per value on one core; scheduler log
+  `logs/v4_machineB_sched.log` (not committed). Corrected statistics (room to spare with 0–3 pp of
+  tools, gross exceedance, binding with 3 pp, binding by w): `analysis/v4/summary_corrected.yaml`,
+  computed by the same splice from the saved tables.
 - **House rule (percent, not log points).** Ratios are reported as 100(exp(x) − 1); the ±log 1.25
   margins become −20% and +25% (labels unchanged: the map is monotone). JST coefficients (100 × log
   GDP per capita) are reported as 100(exp(b/100) − 1), standard errors by the delta method
