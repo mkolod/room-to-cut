@@ -110,6 +110,9 @@ def frbus_run(s, cells, draws, runs, cores, imp=None, extra_specs=None) -> pd.Da
         specs = a.run_specs(s["c"], runs)
         if extra_specs:
             specs.update(extra_specs)
+        # pyfrbus orders equations by string hashing: a fixed seed makes reruns bit-reproducible
+        # (author decision 2026-11-24); the frozen driver's workers inherit this environment
+        os.environ["PYTHONHASHSEED"] = "0"
         drv = P.FrbusDriver(io.ROOT, len(cores))
         try:
             tab = a.frbus_block(cells, draws, s["c"], s["inp"], s["basis"], len(cores), drv, specs)

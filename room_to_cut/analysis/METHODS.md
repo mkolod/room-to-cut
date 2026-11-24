@@ -759,6 +759,7 @@ number. The frozen paths (ingest.room_to_cut, measure.shock, config/prereg.yaml)
   `logs/v4_machineB_sched.log` (not committed). Corrected statistics (room to spare with 0–3 pp of
   tools, gross exceedance, binding with 3 pp, binding by w): `analysis/v4/summary_corrected.yaml`,
   computed by the same splice from the saved tables.
+- **Hash seed.** pyfrbus orders equations by Python string hashing, so with `PYTHONHASHSEED` unset two FRB/US runs on the same requests differ by up to about 1e-10 in the solved paths (the source of the about 1e-12 to 1.5e-9 differences against the audit; profiling, an internal review); from 2026-11-24 every FRB/US run sets `PYTHONHASHSEED=0` (`v3.frbus_run` sets it before spawning the workers; the frozen entry points `run` and `audit` are launched with it in the environment), and the existing results stand.
 - **House rule (percent, not log points).** Ratios are reported as 100(exp(x) − 1); the ±log 1.25
   margins become −20% and +25% (labels unchanged: the map is monotone). JST coefficients (100 × log
   GDP per capita) are reported as 100(exp(b/100) − 1), standard errors by the delta method
