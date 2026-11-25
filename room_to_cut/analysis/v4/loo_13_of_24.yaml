@@ -1,0 +1,13 @@
+chunk: 13
+chunks: 24
+cells:
+- 20
+- 56
+- 92
+draws: 200
+pairs: 600
+seconds_main: 223.8
+seconds_per_pair: 0.37307486255963646
+seconds: 227.5
+cores:
+- 19

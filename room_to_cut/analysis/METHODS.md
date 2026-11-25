@@ -767,6 +767,83 @@ number. The frozen paths (ingest.room_to_cut, measure.shock, config/prereg.yaml)
 - **Tests:** `tests/estimators/test_d2000.py` (planted series for the rule; ERP value, months and
   levels; config unchanged; month-end and OECD values).
 
+## 19. Post-freeze, v5: checks from stored outputs and the leave-1928–30-out sensitivity (author decisions 2026-11-24)
+
+- **Checks** (`src/roomtocut/analysis/v5.py all`, output `analysis/v5/checks.yaml`; pure post-processing of
+  the audit's `tables.pkl` and `paths_*.npz`, v3's `fitted.pkl` and `calib_nocredit_paths.pkl`, v4's robustness
+  tables; no model is re-solved):
+  - `s8`: the NK exclusion table from the run IDs (explosive = bound-run minimum gap below −10 over 60
+    quarters); counts, unweighted and equal-cell-weighted binding shares, duration bands. Finding: v4's 0.029 is
+    the equal-cell-weighted share; the count ratio is 323 / 18,722 = 0.017.
+  - `mc`: Monte Carlo error clustered by draw ID: an indicator is averaged over the cells within each of the
+    200 draw IDs (equal cell weights), and SE = SD across IDs / √200; differences use the per-ID paired change.
+    Indicators: binding, corrected room to spare at 0 and 1 pp of tools, frozen P_room and P_net.
+  - `pairs`: per drawdown value, binding within the 36 d2000 cells, matched (cell, draw) gains and losses of
+    binding, cells binding at ≥ 100 and > 100 of 200 draws, switching cells under both, and (models) the
+    binding count and quarter-60 censoring behind the recovery share.
+  - `rule`: the literal preregistered rule (investment clause OR room clause on the frozen labels) at the
+    frozen calibration and each drawdown, with the frozen common room label (`policy.common_verdict`).
+  - `path`: one high-stress FRB/US scenario (cell 89; the median-recovery binding input-output draw, a fixed
+    rule): historical target, add-factor, fitted response (no-bound run minus the no-historical-term run),
+    no-bound and bound paths (`figures/data/v5_path.csv`, figure `v5_path`); the quarter-60 recovery tail
+    (gap in quarter 59 of censored and recovered binding scenarios).
+  - `signed`: the sign of the investment impulse (`shock.capex_path` keeps it), a traced draw, binding by R
+    within negative-run-up draws and the slope used for the flooring estimate.
+  - `units`: ERP endpoints (46.7841%) against the configuration (0.468216), OECD drawdown from FRED levels and
+    CPI-U, JST contrast in 100 × log and percent.
+- **Sensitivity (approved, not yet run)**: `v4.py` commands `loo_est` (the frozen `lp_estimate` with the
+  1928–30 peaks removed; `analysis/v4/loo_est.yaml`), `loo --chunk k --chunks K` (FRB/US, the 72 cells with
+  w > 0, every K-th from k, runs nobound / bound / tools; `setup_loo` substitutes only the mean and
+  covariance passed to `jst.draw_paths`, so the same standard normals and every other draw field are
+  kept, checked against the audit's draws at start) and `loo_summary` (splices the audit's w = 0 cells).
+  Launcher `analysis/v5/launch_loo.py` (one chunk per given core, `taskset`, claims by exclusive file,
+  `PYTHONHASHSEED=0`). Smoke test on machine-A core 0: a w = 0 pair equals the audit to 1e-12; 12 pairs took
+  35 s (about 2.9 s per pair with three runs). Tests: `tests/unit/test_v5.py`.
+- **Text**: `paper/v5_text.py` writes `tables/v5_*.tex`.
+
+## 20. Post-freeze, v6: four sensitivity runs and checks (author approval 2026-11-24)
+
+Logged in the internal decision log ("the paper v6") before any run; all results reported. Not frozen; nothing
+replaces a frozen number; no frozen code path is edited. Module `src/roomtocut/analysis/v6.py`
+(main venv, `PYTHONPATH=src`, `RTC_AUDIT_RAW=<checkout>/data/raw`, `PYTHONHASHSEED=0`), launcher
+`analysis/v6/launch.py` (claim files, one task per given core, `taskset`, MemAvailable ≥ 40 GB). Every
+run goes through `v4.setup` (= `v3.setup` with the audit hooks: frozen inputs, frozen random
+stream, the audit's saved credit basis).
+
+- **B1 `zeroinv --fam F`** (rules, nk, frbus): the 59 draws with A_AI < 0 (trade-code elements) with
+  A_AI set to 0 in the draw dictionary, so `capex_path` gives a zero investment impulse; all 108 cells;
+  rules every frozen variant, models runs `nobound`, `bound`, `tools`. `zeroinv_summary` splices the rows
+  into the audit tables (those (cell, draw) rows replaced) and recomputes, with the frozen `verdicts` and
+  equal cell weights, the H2 labels (0 and 3 pp tools), H3 labels, corrected binding, room to spare at
+  0–3 pp, binding with 3 pp tools, cell counts, recovery, the common room label, and the paired change
+  with the draw-clustered SE. Not covered: H4 labels and fiscal results.
+- **B2 `samedraw --fam F`** (rules, frbus): each draw re-run under every import element it was not drawn
+  with (`V`, `A_AI`, `rho2001` replaced from `h1["_rows"]`; historical coefficients and r* kept); rules all
+  200 draws, FRB/US draws 0–49, runs `nobound`, `bound`; the draw's own element comes from the audit.
+  `samedraw_summary`: binding and room by element on the same draws, the intended weights (1/3, 1/3,
+  1/9 × 3) on the same draws against the realized elements, paired element differences with SEs across
+  draws.
+- **B3 `misses`** (stored outputs only): signed annual misses (v3 `calib_residuals.pkl`, realized minus
+  target) by binding status and within 0.5 pp of the floor (gross cut − 3.75), and the refit selection (10
+  binding pairs with the smallest positive distance, 10 nonbinding with the largest negative distance).
+  **`refit`**: four quasi-Newton steps a ← a + M⁻¹(target − realized) on the no-bound run (the realized
+  response is the no-bound gap minus the stored no-historical-term no-bound gap), then the bound run;
+  the add-factor override enters through read-only wrappers of `impulses` and `credit_invest` that are
+  restored afterwards. **`refit_approx`** (added after the refit, descriptive, not a run): ΔG ≈ k × the
+  summed five-year miss, k fitted through the origin on the 20 cases, applied to every pair.
+- **B4 `xmachine --host H`**: cell 89 draw 67 and the binding pair closest to the floor (cell 5, draw 16),
+  runs `nobound`, `bound`, `tools`, one FRB/US worker, on machine-A core 0 and on one idle core of
+  machine-B (a copy of this repository, the v4/v5 copy with `v4.py`, `v5.py` and `v6.py` synced; a watcher
+  waited for an idle core). `xmachine_compare`: every numeric column and every stored path across hosts,
+  and each host against the audit.
+- **Text:** `paper/v6_text.py` writes `tables/v6_*.tex` and `figures/data/popsci_shock_v6.csv`; the
+  figure script draws JST's published interaction contrasts only on the interaction panel and redraws the
+  two plain-language figures (presentation only).
+- **Windows (no new run):** `v3 windows` uses rolling 14-quarter windows for the 1990s (start
+  1994Q1–1997Q2) and, for the AI side, a fixed 2026Q2 end with starts 2021Q4–2023Q4 (10–18 quarters);
+  v6 reports the exact 14-quarter AI value (0.44) as the equal-length comparison and the other starts as
+  a timing check.
+
 ## Open items
 
 The open items of the first version were decided by the author on 2026-10-25 and 2026-10-26

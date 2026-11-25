@@ -1,0 +1,101 @@
+label: 'SENSITIVITY (post-freeze, author decision 2026-11-24): FRB/US with the historical path re-estimated
+  without the 1928-30 peaks; w = 0 cells from the audit (no historical term); the frozen results stay
+  primary'
+chunks_found: 24
+cells_missing: []
+frozen:
+  pairs: 21600
+  binding: 0.2680555555555556
+  gross_exceedance: 0.2680555555555556
+  binding_tools3: 0.05037037037037038
+  room_to_spare_t0: 0.6502314814814816
+  room_to_spare_t1: 0.7997685185185186
+  room_to_spare_t2: 0.8864814814814818
+  room_to_spare_t3: 0.9320833333333338
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.23888888888888882
+    '1.0': 0.5652777777777778
+  binding_by_d:
+    '0.2': 0.025138888888888888
+    '0.4': 0.3368055555555556
+    d2000: 0.4422222222222221
+  cells_ge_half: 28
+  cells_gt_half: 26
+  H2_frozen_stat_tools0:
+    P_bind: 0.18250000000000005
+    P_room: 0.7534259259259262
+    verdict: inconclusive (split)
+  H2_frozen_stat_tools3:
+    P_bind: 0.03657407407407408
+    P_room: 0.9527777777777778
+    verdict: room suffices by a practical margin
+  dQ_mean: -22.1986183074266
+  binding_count: 5790
+  recovery_median_q: 25.0
+  not_recovered_by_q60_share: 0.16252158894645943
+  not_recovered_by_q60_count: 941
+loo:
+  pairs: 21600
+  binding: 0.028518518518518526
+  gross_exceedance: 0.028518518518518526
+  binding_tools3: 0.0009259259259259264
+  room_to_spare_t0: 0.9497685185185188
+  room_to_spare_t1: 0.982962962962963
+  room_to_spare_t2: 0.9930092592592594
+  room_to_spare_t3: 0.9972222222222223
+  binding_by_w:
+    '0.0': 0.0
+    '0.5': 0.009861111111111112
+    '1.0': 0.07569444444444444
+  binding_by_d:
+    '0.2': 0.0
+    '0.4': 0.0325
+    d2000: 0.05305555555555555
+  cells_ge_half: 0
+  cells_gt_half: 0
+  H2_frozen_stat_tools0:
+    P_bind: 0.015694444444444445
+    P_room: 0.9737962962962964
+    verdict: room suffices by a practical margin
+  H2_frozen_stat_tools3:
+    P_bind: 0.0005555555555555557
+    P_room: 0.9994444444444445
+    verdict: room suffices by a practical margin
+  dQ_mean: -23.24350649350649
+  binding_count: 616
+  recovery_median_q: 25.0
+  not_recovered_by_q60_share: 0.2662337662337662
+  not_recovered_by_q60_count: 164
+mc_se_binding_loo: 0.005525369321944747
+paired_change_binding: -0.23953703703703705
+paired_change_binding_se: 0.013040717260849573
+loo_est:
+  '1':
+    diff: 0.04186663418851211
+    se_diff: 0.7274600397949933
+    high: 0.3421062139541419
+    low: 0.30023957976579263
+  '2':
+    diff: -0.0551147909278864
+    se_diff: 0.8280458593029864
+    high: -1.7315118581767206
+    low: -1.676397067249464
+  '3':
+    diff: 0.5219350660000881
+    se_diff: 1.5833213176066183
+    high: -2.0724023217324534
+    low: -2.5943373877347464
+  '4':
+    diff: -0.3948427215405559
+    se_diff: 1.8406197908323263
+    high: -2.5318310504129844
+    low: -2.136988328873545
+  '5':
+    diff: -0.18182021547234228
+    se_diff: 1.878748301275043
+    high: -2.3804262623844683
+    low: -2.198606046906215
+seconds: 0.1
+cores:
+- 0

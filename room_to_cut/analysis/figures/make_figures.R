@@ -275,22 +275,27 @@ ps_lab <- c(io = "Input-output tables (main measure)", enduse = "Import statisti
             hs1 = "Trade data, chip codes, version 1", hs2 = "Trade data, chip codes, version 2",
             hs3 = "Trade data, chip codes, version 3")
 ps <- data.frame(y = factor(ps_lab[h1v$key], levels = rev(ps_lab)), value = h1v$D)
+ps$kind <- ifelse(grepl("^hs", h1v$key), "Trade-code measurement check (negative run-up)", "Main measures")
 popsci_shock_fig <- function(mode) {
+  kc <- c(`Main measures` = ail_col(blue, mode),
+          `Trade-code measurement check (negative run-up)` = ink_mix(mode, 0.45))
   ggplot(ps) +
     geom_vline(xintercept = 0, colour = ink_mix(mode, 0.55), linewidth = 0.4) +
-    geom_segment(aes(x = 0, xend = value, y = y, yend = y), colour = ail_col(blue, mode),
-                 linewidth = 0.8) +
-    geom_point(aes(value, y), colour = ail_col(blue, mode), size = 2.6) +
+    geom_segment(aes(x = 0, xend = value, y = y, yend = y, colour = kind), linewidth = 0.8) +
+    geom_point(aes(value, y, colour = kind), size = 2.6) +
+    scale_colour_manual(values = kc, name = NULL) +
     geom_text(aes(value, y, label = num(value)), hjust = 1.3, size = 9, size.unit = "pt",
               family = ail_font(), colour = ink_mix(mode, 0.8)) +
     scale_x_continuous(limits = c(-1.35, 0.15), breaks = seq(-1.25, 0, 0.25)) +
     labs(title = "Reversing the AI-related investment boom: a smaller direct hit than 2000–02",
-         x = "Difference from the 2000–02 investment fall (% of GDP; below zero = smaller)",
+         x = "Difference in percentage points of GDP (below zero = smaller than the 2000–02 fall)",
          y = NULL,
          caption = cap("Each bar is one way of netting out imported chips and servers from US equipment investment.",
-                       "The AI-related run-up since late 2022 is reversed in the same proportion as the 1990s boom was.",
-                       "This compares direct investment hits only, not the size of a whole downturn.")) +
-    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
+                       "Main measure: a 0.44-point run-up reversed like the 1990s boom gives a direct loss of about 0.47 points,",
+                       "against 0.95 in 2000–02: −0.48. Grey: the trade-code checks, whose estimated run-up is negative,",
+                       "so they are measurement checks, not an AI investment loss. Direct investment hits only.")) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank(), legend.position = "top",
+                                legend.justification = "left")
 }
 
 # ---- 8. post-freeze audit (deviation 1): tools curve, technical and plain-language ---------------
@@ -308,7 +313,11 @@ if (has_audit) {
       names(cols) <- pl[names(cols)]
       d$model <- factor(pl[as.character(d$model)], levels = pl)
     }
+    ann <- if (plain) list(annotate("text", x = 1.25, y = 0.255, hjust = 0, vjust = 1, lineheight = 1.1,
+                                    label = "FRB/US with no extra tools (left end of its line):\n27% exhaust the room\n65% have at least half a point left\nabout 8% lie in between",
+                                    size = 8, size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.8))) else list()
     ggplot(d, aes(tools_pp, gross_exceedance_share, colour = model)) +
+      ann +
       geom_line(linewidth = 0.8) + geom_point(size = 1.6) +
       scale_colour_manual(values = cols, name = NULL) +
       scale_x_continuous(breaks = 0:3, limits = c(0, 3)) +
@@ -317,9 +326,10 @@ if (has_audit) {
                    else "POST-FREEZE (deviation 1): gross cut above the room, by assumed tool effectiveness",
            x = if (plain) "Assumed stimulus from bond buying and guidance (percentage points of rate cuts)"
                else "Assumed effectiveness of new tools (pp of equivalent rate cuts)",
-           y = if (plain) "Share of stress scenarios" else "Share of scenarios, gross cut > room",
+           y = if (plain) "Share of simulated combinations" else "Share of scenarios, gross cut > room",
            caption = if (plain) cap("108 equally weighted stress scenarios, each run 200 ways; not probabilities.",
-                                     "Counts the cut the Fed would make anyway on both sides of the ledger.")
+                                     "Some easing was already expected. The calculation counts that easing when it measures",
+                                     "how much room the Fed uses.")
                      else cap("Gross cut C_gross = i0 − min unconstrained rate, against room 3.75 pp + tools; equal cell weights,",
                               "21,600 scenarios per approach. Unconstrained-path measure: no model is re-solved at intermediate values.",
                               "The NK model's bound results are outside its credible domain; the rules have no output feedback.")) +
@@ -353,6 +363,42 @@ if (file.exists(file.path(data_dir, "survival.csv"))) {
       theme_paper(mode) + theme(legend.position = "top", legend.justification = "left")
   }
   figs$v3_survival <- list(surv_fig, 3.4)
+}
+if (file.exists(file.path(data_dir, "v5_path.csv"))) {
+  vp <- rd("v5_path.csv")
+  lv <- c("No lower bound", "Lower bound (constrained)", "Historical term alone: fitted response", "Historical term: annual target")
+  g1 <- rbind(data.frame(quarter = vp$quarter, value = vp$nobound_gap, series = lv[1]),
+              data.frame(quarter = vp$quarter, value = vp$bound_gap, series = lv[2]),
+              data.frame(quarter = vp$quarter, value = vp$historical_fit, series = lv[3]),
+              data.frame(quarter = vp$quarter, value = vp$historical_target, series = lv[4]))
+  g1$panel <- "Output gap relative to the no-shock path (pp)"
+  g2 <- rbind(data.frame(quarter = vp$quarter, value = vp$nobound_i, series = lv[1]),
+              data.frame(quarter = vp$quarter, value = vp$bound_i, series = lv[2]))
+  g2$panel <- "Policy rate (%)"
+  gg <- rbind(g1, g2); gg$series <- factor(gg$series, levels = lv)
+  gg$panel <- factor(gg$panel, levels = c("Output gap relative to the no-shock path (pp)", "Policy rate (%)"))
+  path_fig <- function(mode) {
+    cols <- c(ail_col(AIL_OKABE_ITO[["blue"]], mode), ail_col(AIL_OKABE_ITO[["vermillion"]], mode),
+              ail_col(AIL_OKABE_ITO[["green"]], mode), ink_mix(mode, 0.55))
+    names(cols) <- lv
+    ggplot(gg[is.finite(gg$value), ], aes(quarter, value, colour = series)) +
+      geom_vline(xintercept = 19.5, colour = ink_mix(mode, 0.5), linewidth = 0.3, linetype = "22") +
+      geom_hline(data = data.frame(panel = factor("Policy rate (%)", levels = levels(gg$panel)), y = 0.125),
+                 aes(yintercept = y), colour = ink_mix(mode, 0.5), linewidth = 0.3) +
+      geom_line(data = function(x) x[x$series != lv[4], ], linewidth = 0.7) +
+      geom_step(data = function(x) x[x$series == lv[4], ], linewidth = 0.7, linetype = "42") +
+      facet_wrap(~panel, ncol = 2, scales = "free_y") +
+      scale_colour_manual(values = cols, name = NULL) +
+      scale_x_continuous(breaks = seq(0, 60, 10)) +
+      labs(title = "POST-FREEZE: one high-stress FRB/US scenario (stored audit paths)",
+           x = "Quarters after the bust", y = NULL,
+           caption = cap("Cell: full reversal (R = 1) over 4 quarters, d2000 drawdown, full historical weight (w = 1); draw 67 (input-output measure),",
+                         "the median-recovery binding draw of the cell. Dashed line: end of year 5 (quarter 20), where the historical add-factor stops.",
+                         "Fitted response: full no-bound run minus the same run without the historical term. Floor at 0.125%.")) +
+      theme_paper(mode) + theme(legend.position = "top", legend.justification = "left") +
+      guides(colour = guide_legend(nrow = 2))
+  }
+  figs$v5_path <- list(path_fig, 3.8)
 }
 if (has_audit) {
   figs$audit_tools <- list(function(mode) tools_fig(mode), 3.6)

@@ -1,0 +1,30 @@
+hosts:
+- machine-A
+- machine-B
+pairs:
+- - 5
+  - 16
+- - 89
+  - 67
+host_vs_host:
+  machine-A vs machine-B:
+    max_abs_diff_columns: 0.0
+    columns_compared: 20
+    max_abs_diff_paths: 0.0
+    bit_identical: true
+host_vs_audit:
+  machine-A:
+    max_abs_diff: 3.97193389289896e-11
+    worst_column: h3_horizon_cum_gap_cost
+    max_rel_diff: 2.9900091600264913e-12
+    binding_equal: true
+    Q_equal: true
+  machine-B:
+    max_abs_diff: 3.97193389289896e-11
+    worst_column: h3_horizon_cum_gap_cost
+    max_rel_diff: 2.9900091600264913e-12
+    binding_equal: true
+    Q_equal: true
+seconds: 0.1
+cores:
+- 0
