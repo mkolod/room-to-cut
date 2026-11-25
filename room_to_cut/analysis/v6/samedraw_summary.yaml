@@ -1,0 +1,155 @@
+label: 'SENSITIVITY (post-freeze, author approval 2026-11-24, logged before the run): each draw re-run
+  under every import element, historical coefficients and r* kept; intended weights 1/3, 1/3, 1/9 x 3
+  on the same draws'
+intended_weights:
+  io: 0.3333333333333333
+  enduse: 0.3333333333333333
+  hs1: 0.1111111111111111
+  hs2: 0.1111111111111111
+  hs3: 0.1111111111111111
+families:
+  rules:
+    draws: 200
+    pairs: 108000
+    complete: true
+    pairs_per_element:
+      io: 21600
+      enduse: 21600
+      hs1: 21600
+      hs2: 21600
+      hs3: 21600
+    same_draw_by_element:
+      io:
+        bind: 0.16208333333333336
+        spare: 0.7655092592592593
+        P_room_frozen: 0.8751388888888889
+      enduse:
+        bind: 0.15986111111111112
+        spare: 0.7695833333333334
+        P_room_frozen: 0.8762962962962964
+      hs1:
+        bind: 0.1584722222222222
+        spare: 0.7721296296296296
+        P_room_frozen: 0.8775925925925927
+      hs2:
+        bind: 0.1585185185185185
+        spare: 0.7717592592592594
+        P_room_frozen: 0.8775
+      hs3:
+        bind: 0.15875
+        spare: 0.7717129629629631
+        P_room_frozen: 0.8774074074074075
+      hs (mean of 3):
+        bind: 0.15858024691358025
+        spare: 0.7718672839506173
+        P_room_frozen: 0.8775
+    intended_weights_same_draws:
+      bind: 0.16017489711934157
+      spare: 0.7689866255144032
+      P_room_frozen: 0.8763117283950618
+    realized_elements_same_draws:
+      bind: 0.15986111111111112
+      spare: 0.7705092592592593
+    realized_draws_by_own_element:
+      io:
+        n_draws: 62
+        bind: 0.1674133811230585
+      enduse:
+        n_draws: 79
+        bind: 0.13127051101734646
+      hs1:
+        n_draws: 26
+        bind: 0.19230769230769232
+      hs2:
+        n_draws: 12
+        bind: 0.1851851851851852
+      hs3:
+        n_draws: 21
+        bind: 0.19047619047619047
+    paired_binding_differences:
+      hs (mean of 3) minus enduse:
+        mean: -0.0012808641975308643
+        se: 0.0005531885230056648
+      io minus enduse:
+        mean: 0.0022222222222222227
+        se: 0.0004744072205578378
+      hs (mean of 3) minus io:
+        mean: -0.0035030864197530863
+        se: 0.0009157048773122442
+    intended_minus_realized_binding:
+      mean: 0.00031378600823045205
+      se: 0.0002493739795630132
+  frbus:
+    draws: 50
+    pairs: 27000
+    complete: true
+    pairs_per_element:
+      io: 5400
+      enduse: 5400
+      hs1: 5400
+      hs2: 5400
+      hs3: 5400
+    same_draw_by_element:
+      io:
+        bind: 0.2824074074074074
+        spare: 0.6349999999999999
+        P_room_frozen: 0.7407407407407408
+      enduse:
+        bind: 0.26944444444444443
+        spare: 0.65
+        P_room_frozen: 0.7518518518518519
+      hs1:
+        bind: 0.2437037037037037
+        spare: 0.677037037037037
+        P_room_frozen: 0.7762962962962964
+      hs2:
+        bind: 0.24555555555555553
+        spare: 0.6729629629629629
+        P_room_frozen: 0.7737037037037037
+      hs3:
+        bind: 0.2485185185185185
+        spare: 0.6703703703703704
+        P_room_frozen: 0.7714814814814815
+      hs (mean of 3):
+        bind: 0.24592592592592596
+        spare: 0.6734567901234568
+        P_room_frozen: 0.7738271604938273
+    intended_weights_same_draws:
+      bind: 0.2659259259259259
+      spare: 0.6528189300411523
+      P_room_frozen: 0.7554732510288065
+    realized_elements_same_draws:
+      bind: 0.2644444444444444
+      spare: 0.6525925925925925
+    realized_draws_by_own_element:
+      io:
+        n_draws: 11
+        bind: 0.33754208754208753
+      enduse:
+        n_draws: 25
+        bind: 0.23814814814814814
+      hs1:
+        n_draws: 5
+        bind: 0.24814814814814815
+      hs2:
+        n_draws: 6
+        bind: 0.25925925925925924
+      hs3:
+        n_draws: 3
+        bind: 0.2530864197530864
+    paired_binding_differences:
+      hs (mean of 3) minus enduse:
+        mean: -0.023518518518518508
+        se: 0.0029549868498522495
+      io minus enduse:
+        mean: 0.012962962962962963
+        se: 0.0022291401516339572
+      hs (mean of 3) minus io:
+        mean: -0.03648148148148147
+        se: 0.0036141112236852055
+    intended_minus_realized_binding:
+      mean: 0.0014814814814814645
+      se: 0.0024709128288088857
+seconds: 8.2
+cores:
+- 0
