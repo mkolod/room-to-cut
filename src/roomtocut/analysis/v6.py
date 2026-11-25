@@ -25,6 +25,10 @@ Commands (main venv, PYTHONPATH=<worktree>/src, RTC_AUDIT_RAW=<checkout>/data/ra
   refit
         B3: paired nonlinear refit of the 20 borderline cases (four quasi-Newton steps on the
         add-factor), then the bound run
+  refit_full [--chunk k --chunks K] [--limit n]
+        full refit (approval 2026-11-24): the same refit for every w > 0 FRB/US pair
+  refit_full_summary
+        the refit spliced into the audit FRB/US table: binding, room to spare, misses
   xmachine --host H
         B4: two FRB/US cases (binding: cell 89 draw 67; borderline: the binding pair closest to the
         floor) with runs nobound, bound, tools; rows and paths saved per host
@@ -434,6 +438,106 @@ def cmd_refit(args) -> dict:
                                float((R.G_after - R.G_before).max())]}
 
 
+REFIT_FULL_CHUNKS = 48
+
+
+def refit_pairs_all(t) -> list[tuple[int, int]]:
+    """Every positive-weight FRB/US pair (the rows of the miss table), sorted by cell, draw."""
+    return sorted((int(c_), int(d_)) for c_, d_ in zip(t.cell, t.draw))
+
+
+def cmd_refit_full(args) -> dict:
+    """Full refit (author approval 2026-11-24, logged before the run): the B3 refit applied to every
+    positive-weight pair, chunk k of K (pairs sorted by cell, draw, taken k::K). Same steps as
+    cmd_refit: four quasi-Newton steps on the add-factor (no-bound run), then the bound run."""
+    s = v4.setup()
+    c = s["c"]
+    t = _miss_table().set_index(["cell", "draw"])
+    pairs = refit_pairs_all(t.reset_index())[args.chunk::args.chunks]
+    if args.limit:
+        pairs = pairs[:args.limit]
+    nq = int(c["frbus"]["horizon_quarters"])
+    M, B = s["basis"], P.basis_impulses(nq)
+    fit = pd.read_pickle(V3C / "fitted.pkl").set_index(["cell", "draw"])
+    with open(V3C / "calib_nocredit_paths.pkl", "rb") as f:
+        nc = pickle.load(f)
+    z = np.load(io.ROOT / "data/interim/audit/paths_frbus.npz")
+    zi = {(int(c_), int(d_)): k for k, (c_, d_) in enumerate(zip(z["cell"], z["draw"]))}
+    runs_, vars_ = list(z["runs"]), list(z["vars"])
+    zg = z["paths"][:, runs_.index("nobound"), vars_.index("gap_dev")]
+    tgt = {p: np.array([fit.loc[p][f"target_y{j}"] for j in range(1, 6)]) for p in pairs}
+    av = {p: np.array([fit.loc[p][f"a_y{j}"] for j in range(1, 6)]) for p in pairs}
+    noc = {p: np.asarray(nc[p]["nobound"]["gap_dev"], float) for p in pairs}
+    del nc
+    real = {p: P.annual_means(zg[zi[p]] - noc[p]) for p in pairs}
+    hist = {p: [(real[p] - tgt[p]).tolist()] for p in pairs}
+    t0 = time.time()
+    for step in range(1, REFIT_STEPS + 1):
+        for p in pairs:
+            av[p] = av[p] + np.linalg.solve(M, tgt[p] - real[p])
+        last = step == REFIT_STEPS
+        tab = _driver_runs(s, pairs, ["nobound", "bound"] if last else ["nobound"],
+                           {p: av[p] @ B for p in pairs})
+        for ce, d, pth in zip(tab.cell, tab.draw, tab["_paths"]):
+            p = (int(ce), int(d))
+            real[p] = P.annual_means(np.asarray(pth["nobound"]["gap_dev"], float) - noc[p])
+            hist[p].append((real[p] - tgt[p]).tolist())
+    final = tab.drop(columns=["_paths"], errors="ignore")
+    final = final.assign(
+        G_before=[float(t.loc[p].G) for p in pairs],
+        binds_before=[bool(t.loc[p].binds) for p in pairs],
+        h3_Q_before=[float(t.loc[p].h3_Q) for p in pairs],
+        a_final=[av[p].tolist() for p in pairs], miss_history=[hist[p] for p in pairs])
+    final["G_after"] = final.C_gross - ROOM0
+    nm = f"refit_full_{args.chunk}_of_{args.chunks}"
+    if args.limit:  # probes go to a subdirectory the summary does not read
+        (CACHE / "probe").mkdir(parents=True, exist_ok=True)
+        final.to_pickle(CACHE / "probe" / f"{nm}_limit{args.limit}.pkl")
+    else:
+        _save(final, nm)
+    return {"chunk": args.chunk, "chunks": args.chunks, "pairs": len(pairs),
+            "seconds_main": round(time.time() - t0, 1),
+            "seconds_per_pair": (time.time() - t0) / max(len(pairs), 1)}
+
+
+def cmd_refit_full_summary(args) -> dict:
+    """The full refit spliced into the audit FRB/US table (every w > 0 pair replaced), equal cell
+    weights as frozen; the same measures as refit_approx, plus the actual binding share."""
+    parts = sorted(CACHE.glob("refit_full_*_of_*.pkl"))
+    R = pd.concat([pd.read_pickle(f) for f in parts], ignore_index=True)
+    n_exp = len(_miss_table())
+    fr = v3.load_audit()["tables"]["frbus"].sort_values(["cell", "draw"], kind="stable")
+    fr = fr.reset_index(drop=True)
+    key = fr.set_index(["cell", "draw"]).index
+    rr = R.set_index(["cell", "draw"])
+    hit = key.isin(rr.index)
+    new = fr.copy()
+    for col in ("C", "C_gross", "h3_Q"):
+        new.loc[hit, col] = rr.loc[key[hit], col].to_numpy()
+    w = au.pair_weights(fr)
+    out = {"label": "SENSITIVITY (post-freeze, author approval 2026-11-24, logged before the run): "
+                    "every w > 0 FRB/US pair refit (four quasi-Newton steps on the add-factor, then "
+                    "the bound run); frozen numbers and labels stand",
+           "pairs_refit": int(len(R)), "pairs_expected": int(n_exp), "complete": bool(len(R) == n_exp),
+           "failed_runs": int(R.failed_runs.astype(bool).sum()) if "failed_runs" in R else None}
+    for nm, col in (("corrected_gross", "C_gross"), ("frozen_net", "C")):
+        x0, x1 = fr[col].to_numpy(float), new[col].to_numpy(float)
+        out[nm] = {"exceed_or_bind": [au.wshare(x0 - ROOM0 > 0, w), au.wshare(x1 - ROOM0 > 0, w)],
+                   "room_to_spare": [au.wshare(x0 - ROOM0 < -0.5, w),
+                                     au.wshare(x1 - ROOM0 < -0.5, w)]}
+    out["binding_h3_Q"] = [au.wshare(fr.h3_Q > 0, w), au.wshare(new.h3_Q > 0, w)]
+    mb = np.array([np.max(np.abs(h[0])) for h in R.miss_history])
+    ma = np.array([np.max(np.abs(h[-1])) for h in R.miss_history])
+    out["max_abs_miss_median"] = [float(np.median(mb)), float(np.median(ma))]
+    out["max_abs_miss_p95"] = [float(np.quantile(mb, 0.95)), float(np.quantile(ma, 0.95))]
+    out["binding_switches"] = {"start": int((~R.binds_before & (R.h3_Q > 0)).sum()),
+                               "stop": int((R.binds_before & ~(R.h3_Q > 0)).sum())}
+    dG = R.G_after - R.G_before
+    out["G_change"] = {"median": float(dG.median()), "p05": float(dG.quantile(0.05)),
+                       "p95": float(dG.quantile(0.95))}
+    return out
+
+
 def cmd_refit_approx(args) -> dict:
     """Descriptive only (added after the refit, not logged in advance): a linear approximation of what a
     full refit would do, from the 20 refit cases. dG = k x (sum of the five signed annual misses), k by
@@ -534,7 +638,8 @@ def cmd_xmachine_compare(args) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["zeroinv", "zeroinv_summary", "samedraw", "samedraw_summary",
-                                    "misses", "refit", "refit_approx", "xmachine",
+                                    "misses", "refit", "refit_approx", "refit_full",
+                                    "refit_full_summary", "xmachine",
                                     "xmachine_compare"])
     ap.add_argument("--fam", choices=["rules", "nk", "frbus"])
     ap.add_argument("--chunk", type=int, default=0)
@@ -542,6 +647,7 @@ def main() -> None:
     ap.add_argument("--cores", default="0")
     ap.add_argument("--host", default=None)
     ap.add_argument("--pair", default=None)
+    ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
     args.cores = au.parse_cores(args.cores)
     v3.pin(args.cores)
@@ -551,8 +657,10 @@ def main() -> None:
     res["cores"] = args.cores
     OUT.mkdir(parents=True, exist_ok=True)
     name = args.cmd + (f"_{args.fam}" if args.fam else "")
-    if args.cmd in ("zeroinv", "samedraw"):
+    if args.cmd in ("zeroinv", "samedraw", "refit_full"):
         name += f"_{args.chunk}_of_{args.chunks}"
+    if args.limit:
+        name += f"_limit{args.limit}"
     if args.cmd == "xmachine":
         name += "_" + res["host"]
     from roomtocut.analysis.dryrun import plain

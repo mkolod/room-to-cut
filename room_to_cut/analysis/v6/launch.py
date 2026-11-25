@@ -7,6 +7,7 @@ Never touches other processes.
 
   cd <worktree> && nohup python3 room_to_cut/analysis/v6/launch.py --cores 0 \
       > logs/v6/launcher_$(date +%H%M%S).log 2>&1 &
+  --tasks refit_full: the 48 chunks of the full refit (the internal decision log, 2026-11-25 entry) instead.
 """
 import argparse
 import os
@@ -25,10 +26,14 @@ SD_CHUNKS = 6
 TASKS = ([("zeroinv", "rules", 0, 1), ("refit", None, 0, 1), ("xmachine", None, 0, 1),
           ("zeroinv", "frbus", 0, 1), ("zeroinv", "nk", 0, 1), ("samedraw", "rules", 0, 1)]
          + [("samedraw", "frbus", k, SD_CHUNKS) for k in range(SD_CHUNKS)])
+RF_CHUNKS = 48  # = v6.REFIT_FULL_CHUNKS
+TASKS_REFIT_FULL = [("refit_full", None, k, RF_CHUNKS) for k in range(RF_CHUNKS)]
 
 
 def name(t):
     cmd, fam, k, K = t
+    if cmd == "refit_full":
+        return f"{cmd}_{k}_of_{K}"
     return f"{cmd}_{fam}_{k}_of_{K}" if fam else cmd
 
 
@@ -38,7 +43,7 @@ def done(t):
         return os.path.exists(os.path.join(ROOT, "room_to_cut/analysis/v6",
                                            (cmd + ".yaml") if cmd == "refit"
                                            else "xmachine_machine-A.yaml"))
-    return os.path.exists(os.path.join(TABLES, f"{cmd}_{fam}_{k}_of_{K}.pkl"))
+    return os.path.exists(os.path.join(TABLES, name(t) + ".pkl"))
 
 
 def memavail() -> int:
@@ -52,6 +57,7 @@ def memavail() -> int:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cores", required=True)
+    ap.add_argument("--tasks", choices=["v6", "refit_full"], default="v6")
     args = ap.parse_args()
     cores = [int(x) for x in args.cores.split(",") if x.strip()]
     os.makedirs(LOGS, exist_ok=True)
@@ -74,7 +80,7 @@ def main() -> None:
         os.close(fd)
         return True
 
-    todo = list(TASKS)
+    todo = list(TASKS if args.tasks == "v6" else TASKS_REFIT_FULL)
     running = {}
     say("launcher start, cores", cores)
     while True:
@@ -93,6 +99,8 @@ def main() -> None:
                     "--cores", str(c)]
             if fam:
                 argv += ["--fam", fam, "--chunk", str(k), "--chunks", str(K)]
+            if cmd == "refit_full":
+                argv += ["--chunk", str(k), "--chunks", str(K)]
             if cmd == "xmachine":
                 argv += ["--host", "machine-A"]
             out = open(os.path.join(LOGS, name(t) + ".log"), "w")
