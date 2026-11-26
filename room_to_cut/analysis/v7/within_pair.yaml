@@ -1,0 +1,17 @@
+held_binding: 5790
+fading_binding: 4507
+both: 4507
+held_only: 1283
+fading_only: 0
+held_censored_in_both: 319
+fading_censored_in_both: 0
+median_held: 25.0
+median_fading: 22.0
+median_diff_held_minus_fading: 3.0
+diff_p05: 2.0
+diff_p95: 38.0
+share_held_longer: 0.9760372753494564
+share_equal: 0.0239627246505436
+share_fading_longer: 0.0
+note: held values censored at quarter 59 set to 60 (lower bound); medians weighted by the frozen equal
+  cell weights over the full grid
