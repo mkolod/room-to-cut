@@ -1,0 +1,8 @@
+chunk: 10
+chunks: 48
+pairs: 300
+seconds_main: 535.0
+seconds_per_pair: 1.7832415461540223
+seconds: 544.4
+cores:
+- 0

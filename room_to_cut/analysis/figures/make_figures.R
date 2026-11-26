@@ -187,7 +187,9 @@ clab <- c(primary = "Primary contrast (β⁵ + γ⁵ Hi) − γ⁵ Lo (the test,
 jst$panel <- factor(clab[jst$contrast], levels = clab)
 jst$x <- jst$h
 wcr <- transform(jst, x = h + 0.22)
-refs <- merge(ref, data.frame(panel = factor(clab, levels = clab)), by = NULL)
+# v6: JST's published contrasts are interaction (gamma Hi - gamma Lo) contrasts, so they are drawn on that
+# panel only (interaction against interaction); the total contrast has no published counterpart
+refs <- merge(ref, data.frame(panel = factor(clab[["secondary"]], levels = clab)), by = NULL)
 refs$lab <- sprintf("JST %s: %s%%", ifelse(grepl("Table 5", refs$source), "T5", "T6"), num(refs$value))
 jst_fig <- function(mode) {
   ggplot() +
@@ -207,8 +209,9 @@ jst_fig <- function(mode) {
          caption = cap(
            "Blue: 50%, 90%, 95% intervals from the stored SE with t(15), 16 countries (computed, as in reporting note §5; not the frozen method).",
            "Grey, offset: the stored 90% wild-cluster-bootstrap-t interval (frozen method). h = 5: −3.58%, p(WCR) 0.096.",
-           "Dashed: JST's published year-5 γ contrasts, −2.31% (Table 5) and −1.31% (Table 6): reference values from the frozen text (l. 581–583),",
-           "applied after the run. No margin Δ was preregistered for this contrast; MDE 4.3%, power 45% at −3.0% (dry run). 16 countries, n 204–234.")) +
+           "Dashed, right panel only: JST's year-5 γ Hi − γ Lo contrasts, −2.31% (T5) and −1.31% (T6), from their −2.34 and −1.32",
+           "(100 × log; prereg. l. 581–583) as 100(exp(b/100) − 1). No margin Δ was preregistered for this contrast;",
+           "MDE 4.3%, power 45% at −3.0% (dry run). 16 countries, n 204–234.")) +
     coord_cartesian(clip = "off") +
     theme_paper(mode) + theme(panel.spacing = unit(14, "pt"))
 }
@@ -271,31 +274,25 @@ expl_fig <- function(mode) {
 }
 
 # ---- 7. plain-language version: the investment shock, one comparison --------------------------
-ps_lab <- c(io = "Input-output tables (main measure)", enduse = "Import statistics by end use",
-            hs1 = "Trade data, chip codes, version 1", hs2 = "Trade data, chip codes, version 2",
-            hs3 = "Trade data, chip codes, version 3")
-ps <- data.frame(y = factor(ps_lab[h1v$key], levels = rev(ps_lab)), value = h1v$D)
-ps$kind <- ifelse(grepl("^hs", h1v$key), "Trade-code measurement check (negative run-up)", "Main measures")
+# v6: two numbers on one scale, observed 2000-02 fall vs the
+# hypothetical proportional reversal of the measured boom (input-output measure); the trade-code checks
+# move to the methods note. Data: popsci_shock_v6.csv (v6_text.py, from findings.yaml H1 io row).
 popsci_shock_fig <- function(mode) {
-  kc <- c(`Main measures` = ail_col(blue, mode),
-          `Trade-code measurement check (negative run-up)` = ink_mix(mode, 0.45))
-  ggplot(ps) +
-    geom_vline(xintercept = 0, colour = ink_mix(mode, 0.55), linewidth = 0.4) +
-    geom_segment(aes(x = 0, xend = value, y = y, yend = y, colour = kind), linewidth = 0.8) +
-    geom_point(aes(value, y, colour = kind), size = 2.6) +
-    scale_colour_manual(values = kc, name = NULL) +
-    geom_text(aes(value, y, label = num(value)), hjust = 1.3, size = 9, size.unit = "pt",
-              family = ail_font(), colour = ink_mix(mode, 0.8)) +
-    scale_x_continuous(limits = c(-1.35, 0.15), breaks = seq(-1.25, 0, 0.25)) +
-    labs(title = "Reversing the AI-related investment boom: a smaller direct hit than 2000–02",
-         x = "Difference in percentage points of GDP (below zero = smaller than the 2000–02 fall)",
-         y = NULL,
-         caption = cap("Each bar is one way of netting out imported chips and servers from US equipment investment.",
-                       "Main measure: a 0.44-point run-up reversed like the 1990s boom gives a direct loss of about 0.47 points,",
-                       "against 0.95 in 2000–02: −0.48. Grey: the trade-code checks, whose estimated run-up is negative,",
-                       "so they are measurement checks, not an AI investment loss. Direct investment hits only.")) +
-    theme_paper(mode) + theme(panel.grid.major.y = element_blank(), legend.position = "top",
-                                legend.justification = "left")
+  pv <- rd("popsci_shock_v6.csv")
+  pv$y <- factor(pv$label, levels = rev(pv$label))
+  kc <- c(observed = ink_mix(mode, 0.55), hypothetical = ail_col(blue, mode))
+  ggplot(pv) +
+    geom_col(aes(value, y, fill = kind), width = 0.55) +
+    scale_fill_manual(values = kc, guide = "none") +
+    geom_text(aes(value, y, label = sprintf("%s points of GDP", num(value))), hjust = -0.08, size = 9,
+              size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.85)) +
+    scale_x_continuous(limits = c(0, 1.35), breaks = seq(0, 1, 0.25), expand = c(0, 0)) +
+    labs(title = "Reversing the AI-related investment boom so far: about half the 2000–02 fall",
+         x = "Fall in direct investment, percentage points of GDP", y = NULL,
+         caption = cap("Main measure: US-made information-processing equipment plus software, as a share of GDP.",
+                       "Imported equipment is removed, software is assumed to be made in the US, and construction is left out.",
+                       "Hypothetical: the 0.44-point rise of 2022–2026 reversed in the same proportion as the 1990s boom.")) +
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 
 # ---- 8. post-freeze audit (deviation 1): tools curve, technical and plain-language ---------------
@@ -313,9 +310,40 @@ if (has_audit) {
       names(cols) <- pl[names(cols)]
       d$model <- factor(pl[as.character(d$model)], levels = pl)
     }
-    ann <- if (plain) list(annotate("text", x = 1.25, y = 0.255, hjust = 0, vjust = 1, lineheight = 1.1,
-                                    label = "FRB/US with no extra tools (left end of its line):\n27% exhaust the room\n65% have at least half a point left\nabout 8% lie in between",
-                                    size = 8, size.unit = "pt", family = ail_font(), colour = ink_mix(mode, 0.8))) else list()
+    if (plain) {
+      # v6: FRB/US in the foreground; the other two approaches in grey; the study's yardstick (at least
+      # half a point of room left) as a separate FRB/US line with a labelled point at 1 pp of tools
+      fr <- d[d$model == "FRB/US", ]
+      oth <- d[d$model != "FRB/US", ]
+      p1 <- fr[fr$tools_pp == 1, ]
+      return(ggplot() +
+        geom_line(data = oth, aes(tools_pp, gross_exceedance_share, group = model), colour = ink_mix(mode, 0.35),
+                  linewidth = 0.5) +
+        geom_line(data = fr, aes(tools_pp, gross_exceedance_share), colour = ail_col(blue, mode), linewidth = 1.0) +
+        geom_line(data = fr, aes(tools_pp, room_suffices_share), colour = ail_col(blue, mode), linewidth = 0.8,
+                  linetype = "42") +
+        geom_hline(yintercept = 0.8, colour = ink_mix(mode, 0.45), linewidth = 0.3, linetype = "22") +
+        geom_point(data = p1, aes(tools_pp, room_suffices_share), colour = ail_col(verm, mode), size = 2.6) +
+        annotate("text", x = 1.08, y = 0.72, hjust = 0, vjust = 1, lineheight = 1.05, size = 8, size.unit = "pt",
+                 family = ail_font(), colour = ail_col(verm, mode),
+                 label = "At 1 point of extra stimulus, 80 in 100 FRB/US\ncombinations keep at least half a point\nof room: the study's yardstick") +
+        annotate("text", x = 1.45, y = 0.99, hjust = 0, vjust = 1, size = 8, size.unit = "pt", family = ail_font(),
+                 colour = ail_col(blue, mode), label = "FRB/US: at least half a point of room left (dashed)") +
+        annotate("text", x = 0.05, y = 0.33, hjust = 0, vjust = 0, size = 8, size.unit = "pt", family = ail_font(),
+                 colour = ail_col(blue, mode),
+                 label = "FRB/US: needs more stimulus than all the assumed tools provide (solid)") +
+        scale_x_continuous(breaks = 0:3, limits = c(0, 3)) +
+        scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(0, 1),
+                           breaks = seq(0, 1, 0.2)) +
+        labs(title = "How often the Fed runs short, by how well its other tools work (FRB/US)",
+             x = "Assumed stimulus from bond buying and guidance (percentage points of rate cuts)",
+             y = "Share of tested combinations",
+             caption = cap("21,600 simulated combinations (108 equally weighted stress scenarios, each run 200 ways); not probabilities.",
+                           "Solid and dashed lines are different outcomes, so one is not 100% minus the other. Grey: a simple",
+                           "policy rule and a textbook model, solid outcome only. Easing that was already expected is counted.")) +
+        theme_paper(mode))
+    }
+    ann <- list()
     ggplot(d, aes(tools_pp, gross_exceedance_share, colour = model)) +
       ann +
       geom_line(linewidth = 0.8) + geom_point(size = 1.6) +
@@ -338,7 +366,6 @@ if (has_audit) {
 }
 
 figs <- list(
-  popsci_shock = list(popsci_shock_fig, 3.2),
   h1_shock = list(h1_fig, 4.6),
   h2_room = list(h2_fig, 3.8),
   h3_duration = list(h3_fig, 5.0),
@@ -346,6 +373,9 @@ figs <- list(
   jst_contrast = list(jst_fig, 4.2),
   exploratory_frbus_fiscal_rule_off = list(expl_fig, 3.8)
 )
+# the plain-language shock figure needs v6_text.py's CSV (not written by make_inputs.py)
+if (file.exists(file.path(data_dir, "popsci_shock_v6.csv")))
+  figs <- c(list(popsci_shock = list(popsci_shock_fig, 3.2)), figs)
 if (has_corr) figs$h2_corrected <- list(h2c_fig, 3.8)
 if (file.exists(file.path(data_dir, "survival.csv"))) {
   sv <- rd("survival.csv")
