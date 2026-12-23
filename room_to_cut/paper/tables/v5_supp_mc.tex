@@ -1,0 +1,20 @@
+% written by v5_text.py
+\begin{table}[ht]
+\centering\small
+\caption{Shares near the 80\% convention with Monte Carlo errors clustered by draw ID.}\label{tab:mc80}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Statistic & Share, \% & MC SE, pp & (share $-$ 80) / SE \\
+\midrule
+FRB/US, room to spare with 1 pp of tools, 46.8\% & 79.98 & 1.00 & $-$0.02 \\
+FRB/US, frozen $P_{room}$, 37.1\% & 80.75 & 1.08 & +0.69 \\
+FRB/US, room to spare, 37.1\% & 69.55 & 1.26 & $-$8.31 \\
+Rules, room to spare, 37.1\% & 81.01 & 1.16 & +0.87 \\
+NK, room to spare, 37.1\% & 81.81 & 1.00 & +1.81 \\
+FRB/US, frozen $P_{room}$, 46.8\% & 75.34 & 1.09 & $-$4.28 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+The binomial standard error would be 0.30 pp if all 21,600 pairs were independent. Accounting for the reuse of 200 draws gives 1.12 pp for FRB/US binding. This measures Monte Carlo precision conditional on the chosen grid.
+\end{minipage}
+\end{table}

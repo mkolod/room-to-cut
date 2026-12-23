@@ -1,0 +1,9 @@
+package,quantity,setting,value,lower_0.9,upper_0.9,n
+fisc_1,share_filled,Frozen record (rule on),-0.0901607464,,,
+fisc_1,share_filled,Rule off (exploratory),0.5180642335,0.1009327093,9.203236758,6075
+fisc_1,multiplier,Frozen record (rule on),0.6906474807,,,
+fisc_1,multiplier,Rule off (exploratory),0.7492938348,0.7433496545,0.7546252425,21600
+fisc_2,share_filled,Frozen record (rule on),-0.2304897286,,,
+fisc_2,share_filled,Rule off (exploratory),0.9495103224,0.183319522,16.91057868,6075
+fisc_2,multiplier,Frozen record (rule on),0.6297345042,,,
+fisc_2,multiplier,Rule off (exploratory),0.6880567687,0.6826322237,0.6929986676,21600

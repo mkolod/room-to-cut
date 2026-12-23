@@ -1,0 +1,73 @@
+fam: nk
+pairs: 4
+seconds: 62.5
+seconds_per_pair: 8.686412990093231
+rows_matched: 4
+max_abs_diff_vs_audit:
+  C_gross: 0.0
+  C_gross_nan_pattern_equal: true
+  C_noshock: 0.0
+  C_noshock_nan_pattern_equal: true
+  C: 0.0
+  C_nan_pattern_equal: true
+  h3_Q: 0.0
+  h3_Q_nan_pattern_equal: true
+  h3_binds: 0.0
+  h3_binds_nan_pattern_equal: true
+  h3_tools_Q: 0.0
+  h3_tools_Q_nan_pattern_equal: true
+  lr_h4a_0: 0.0
+  lr_h4a_0_nan_pattern_equal: true
+  dl_h4a_0: 0.0
+  dl_h4a_0_nan_pattern_equal: true
+  lr_h4a_0.5: 0.0
+  lr_h4a_0.5_nan_pattern_equal: true
+  dl_h4a_0.5: 0.0
+  dl_h4a_0.5_nan_pattern_equal: true
+  lr_h4a_1: 0.0
+  lr_h4a_1_nan_pattern_equal: true
+  dl_h4a_1: 0.0
+  dl_h4a_1_nan_pattern_equal: true
+  lr_h4b_35_full: 0.0
+  lr_h4b_35_full_nan_pattern_equal: true
+  dl_h4b_35_full: 0.0
+  dl_h4b_35_full_nan_pattern_equal: true
+  lr_h4b_73_half: 0.0
+  lr_h4b_73_half_nan_pattern_equal: true
+  dl_h4b_73_half: 0.0
+  dl_h4b_73_half_nan_pattern_equal: true
+  lr_h4b_73_withdrawn_after_4: 0.0
+  lr_h4b_73_withdrawn_after_4_nan_pattern_equal: true
+  dl_h4b_73_withdrawn_after_4: 0.0
+  dl_h4b_73_withdrawn_after_4_nan_pattern_equal: true
+  bound_cost_cum_gap: 0.0
+  bound_cost_cum_gap_nan_pattern_equal: true
+  fisc_1_multiplier: 0.0
+  fisc_1_multiplier_nan_pattern_equal: true
+  fisc_1_share_filled: 'non-numeric, equal: True'
+  fisc_2_multiplier: 0.0
+  fisc_2_multiplier_nan_pattern_equal: true
+  fisc_2_share_filled: 'non-numeric, equal: True'
+  aud_gap_basis: 'non-numeric, equal: True'
+  aud_rec_gap_q: 0.0
+  aud_rec_gap_q_nan_pattern_equal: true
+  aud_rec_u_q: 0.0
+  aud_rec_u_q_nan_pattern_equal: true
+  aud_loss60_bound: 0.0
+  aud_loss60_bound_nan_pattern_equal: true
+  aud_loss20_bound: 0.0
+  aud_loss20_bound_nan_pattern_equal: true
+  aud_loss60_nobound: 0.0
+  aud_loss60_nobound_nan_pattern_equal: true
+  aud_loss20_nobound: 0.0
+  aud_loss20_nobound_nan_pattern_equal: true
+  aud_fiscgain60_1: 0.0
+  aud_fiscgain60_1_nan_pattern_equal: true
+  aud_fiscgain20_1: 0.0
+  aud_fiscgain20_1_nan_pattern_equal: true
+  aud_fiscgain60_2: 0.0
+  aud_fiscgain60_2_nan_pattern_equal: true
+  aud_fiscgain20_2: 0.0
+  aud_fiscgain20_2_nan_pattern_equal: true
+cores:
+- 0

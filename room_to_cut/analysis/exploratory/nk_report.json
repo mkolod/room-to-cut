@@ -1,0 +1,592 @@
+{
+ "seconds": 1750.4454596042633,
+ "repro_max_abs_diff_per_cell_median": 2.5389454094693065e-08,
+ "repro_nan_pattern_equal": true,
+ "repro_verdicts": {
+  "n_pairs_with_any_failed_run": [
+   3056,
+   3056
+  ],
+  "H2_tools0.P_bind": [
+   0.06777777777777778,
+   0.06777777777777778
+  ],
+  "H2_tools0.P_room": [
+   0.8926388888888889,
+   0.8926388888888889
+  ],
+  "H2_tools0.verdict": [
+   "room suffices by a practical margin",
+   "room suffices by a practical margin"
+  ],
+  "H2_tools3.P_bind": [
+   0.0,
+   0.0
+  ],
+  "H2_tools3.P_room": [
+   0.9999537037037037,
+   0.9999537037037037
+  ],
+  "H2_tools3.verdict": [
+   "room suffices by a practical margin",
+   "room suffices by a practical margin"
+  ],
+  "H3_Q.verdict": [
+   "shorter detected",
+   "shorter detected"
+  ],
+  "H3_Q.share_binding": [
+   0.14819444444444443,
+   0.14819444444444443
+  ],
+  "H3_full_horizon.cum_gap.median": [
+   -2986.807924253272,
+   -2986.8079242626823
+  ]
+ },
+ "failed_runs_by_spec": {
+  "nobound": 0,
+  "bound": 0,
+  "tools": 0,
+  "h4a_0": 3029,
+  "h4a_0.5": 3015,
+  "h4a_1": 3029,
+  "fisc_1": 0,
+  "fisc_2": 0,
+  "h4b_35_full": 0,
+  "h4b_73_half": 0,
+  "h4b_73_withdrawn_after_4": 0
+ },
+ "explosive_runs_by_spec": {
+  "-5": {
+   "nobound": 0,
+   "bound": 2898,
+   "tools": 11,
+   "h4a_0": 5,
+   "h4a_0.5": 4,
+   "h4a_1": 4,
+   "fisc_1": 2838,
+   "fisc_2": 2812,
+   "h4b_35_full": 7253,
+   "h4b_73_half": 18008,
+   "h4b_73_withdrawn_after_4": 18063
+  },
+  "-10": {
+   "nobound": 0,
+   "bound": 2878,
+   "tools": 11,
+   "h4a_0": 5,
+   "h4a_0.5": 4,
+   "h4a_1": 4,
+   "fisc_1": 2828,
+   "fisc_2": 2802,
+   "h4b_35_full": 7212,
+   "h4b_73_half": 17556,
+   "h4b_73_withdrawn_after_4": 17851
+  },
+  "-20": {
+   "nobound": 0,
+   "bound": 2837,
+   "tools": 11,
+   "h4a_0": 4,
+   "h4a_0.5": 3,
+   "h4a_1": 4,
+   "fisc_1": 2811,
+   "fisc_2": 2774,
+   "h4b_35_full": 7158,
+   "h4b_73_half": 17013,
+   "h4b_73_withdrawn_after_4": 17197
+  },
+  "-50": {
+   "nobound": 0,
+   "bound": 2773,
+   "tools": 10,
+   "h4a_0": 2,
+   "h4a_0.5": 1,
+   "h4a_1": 1,
+   "fisc_1": 2737,
+   "fisc_2": 2703,
+   "h4b_35_full": 6989,
+   "h4b_73_half": 16315,
+   "h4b_73_withdrawn_after_4": 16348
+  }
+ },
+ "failed_error_max": {
+  "count": 9073.0,
+  "mean": 1094883.0410521515,
+  "std": 103094665.3327886,
+  "min": 0.00357,
+  "25%": 56.3,
+  "50%": 285.0,
+  "75%": 1120.0,
+  "max": 9820000000.0
+ },
+ "bound_binding": {
+  "n": 3201,
+  "n_start_q0": 2897,
+  "n_explosive_lt_-10": 2878,
+  "n_start_q0_and_explosive": 2878,
+  "min_gap_quantiles_mild": {
+   "0.0": -9.915665487357138,
+   "0.5": -1.8551471233030667,
+   "1.0": -0.8217187101357615
+  },
+  "min_gap_quantiles_explosive": {
+   "0.0": -7336.068071568154,
+   "0.5": -1242.0819663984898,
+   "1.0": -10.032308129277537
+  },
+  "Q_explosive": {
+   "15": 14,
+   "16": 91,
+   "17": 95,
+   "18": 431,
+   "19": 1166,
+   "20": 1081
+  },
+  "Q_mild": {
+   "1": 36,
+   "2": 55,
+   "3": 52,
+   "4": 42,
+   "5": 34,
+   "6": 24,
+   "7": 14,
+   "8": 13,
+   "9": 8,
+   "10": 5,
+   "11": 1,
+   "12": 2,
+   "13": 3,
+   "14": 4,
+   "15": 6,
+   "16": 11,
+   "17": 6,
+   "18": 6,
+   "19": 1
+  }
+ },
+ "affected_share_by_dimension": {
+  "R_label": {
+   "0.25": {
+    "F_any_failed_run": 0.1417,
+    "EB_explosive_bound_run": 0.1317,
+    "F_or_EB": 0.1417,
+    "EA_any_explosive_run": 0.8248,
+    "F_or_EA": 0.8252
+   },
+   "0.5": {
+    "F_any_failed_run": 0.1406,
+    "EB_explosive_bound_run": 0.1328,
+    "F_or_EB": 0.1406,
+    "EA_any_explosive_run": 0.825,
+    "F_or_EA": 0.825
+   },
+   "1.0": {
+    "F_any_failed_run": 0.1409,
+    "EB_explosive_bound_run": 0.1339,
+    "F_or_EB": 0.1409,
+    "EA_any_explosive_run": 0.8272,
+    "F_or_EA": 0.8274
+   },
+   "rho2001": {
+    "F_any_failed_run": 0.1428,
+    "EB_explosive_bound_run": 0.1346,
+    "F_or_EB": 0.1428,
+    "EA_any_explosive_run": 0.8287,
+    "F_or_EA": 0.8287
+   }
+  },
+  "speed": {
+   "4": {
+    "F_any_failed_run": 0.1336,
+    "EB_explosive_bound_run": 0.1243,
+    "F_or_EB": 0.1336,
+    "EA_any_explosive_run": 0.7981,
+    "F_or_EA": 0.7981
+   },
+   "8": {
+    "F_any_failed_run": 0.1376,
+    "EB_explosive_bound_run": 0.131,
+    "F_or_EB": 0.1376,
+    "EA_any_explosive_run": 0.8357,
+    "F_or_EA": 0.836
+   },
+   "12": {
+    "F_any_failed_run": 0.1532,
+    "EB_explosive_bound_run": 0.1444,
+    "F_or_EB": 0.1532,
+    "EA_any_explosive_run": 0.8456,
+    "F_or_EA": 0.8457
+   }
+  },
+  "d_label": {
+   "0.2": {
+    "F_any_failed_run": 0.0021,
+    "EB_explosive_bound_run": 0.0,
+    "F_or_EB": 0.0021,
+    "EA_any_explosive_run": 0.5158,
+    "F_or_EA": 0.5162
+   },
+   "0.4": {
+    "F_any_failed_run": 0.1678,
+    "EB_explosive_bound_run": 0.155,
+    "F_or_EB": 0.1678,
+    "EA_any_explosive_run": 0.964,
+    "F_or_EA": 0.964
+   },
+   "d2000": {
+    "F_any_failed_run": 0.2546,
+    "EB_explosive_bound_run": 0.2447,
+    "F_or_EB": 0.2546,
+    "EA_any_explosive_run": 0.9994,
+    "F_or_EA": 0.9994
+   }
+  },
+  "w": {
+   "0.0": {
+    "F_any_failed_run": 0.0,
+    "EB_explosive_bound_run": 0.0,
+    "F_or_EB": 0.0,
+    "EA_any_explosive_run": 0.6339,
+    "F_or_EA": 0.6339
+   },
+   "0.5": {
+    "F_any_failed_run": 0.0465,
+    "EB_explosive_bound_run": 0.0365,
+    "F_or_EB": 0.0465,
+    "EA_any_explosive_run": 0.8806,
+    "F_or_EA": 0.8808
+   },
+   "1.0": {
+    "F_any_failed_run": 0.3779,
+    "EB_explosive_bound_run": 0.3632,
+    "F_or_EB": 0.3779,
+    "EA_any_explosive_run": 0.9649,
+    "F_or_EA": 0.965
+   }
+  },
+  "V": {
+   "enduse": {
+    "F_any_failed_run": 0.1234,
+    "EB_explosive_bound_run": 0.1173,
+    "F_or_EB": 0.1234,
+    "EA_any_explosive_run": 0.8323,
+    "F_or_EA": 0.8325
+   },
+   "hs1": {
+    "F_any_failed_run": 0.151,
+    "EB_explosive_bound_run": 0.1389,
+    "F_or_EB": 0.151,
+    "EA_any_explosive_run": 0.8002,
+    "F_or_EA": 0.8002
+   },
+   "hs2": {
+    "F_any_failed_run": 0.1451,
+    "EB_explosive_bound_run": 0.1397,
+    "F_or_EB": 0.1451,
+    "EA_any_explosive_run": 0.7832,
+    "F_or_EA": 0.7832
+   },
+   "hs3": {
+    "F_any_failed_run": 0.1614,
+    "EB_explosive_bound_run": 0.1539,
+    "F_or_EB": 0.1614,
+    "EA_any_explosive_run": 0.8007,
+    "F_or_EA": 0.8011
+   },
+   "io": {
+    "F_any_failed_run": 0.1531,
+    "EB_explosive_bound_run": 0.1429,
+    "F_or_EB": 0.1531,
+    "EA_any_explosive_run": 0.8471,
+    "F_or_EA": 0.8471
+   }
+  }
+ },
+ "affected_counts": {
+  "F_any_failed_run": 3056,
+  "EB_explosive_bound_run": 2878,
+  "F_or_EB": 3056,
+  "EA_any_explosive_run": 17851,
+  "F_or_EA": 17854
+ },
+ "recomputed_without_affected": {
+  "EB_explosive_bound_run@-5": {
+   "n_kept": 18702,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0000000000000002,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0000000000000002,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.027502502116308086,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -15.0,
+    "median": -24.0,
+    "share_pos": 0.0,
+    "share_neg": 0.9999999999999999
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "F_or_EB@-5": {
+   "n_kept": 18544,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.01801259478123302,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -23.0,
+    "median": -25.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "F_any_failed_run": {
+   "n_kept": 18544,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.01801259478123302,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -23.0,
+    "median": -25.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "EB_explosive_bound_run@-10": {
+   "n_kept": 18722,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.028852596461484376,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -12.0,
+    "median": -24.0,
+    "share_pos": 0.0,
+    "share_neg": 0.9999999999999999
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "F_or_EB@-10": {
+   "n_kept": 18544,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.01801259478123302,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -23.0,
+    "median": -25.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "EA_any_explosive_run@-10": {
+   "n_kept": 3749,
+   "cells_kept": 61,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "not applicable",
+   "H3_Q.share_binding": 0.0,
+   "H3_Q.band": null,
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "F_or_EA@-10": {
+   "n_kept": 3746,
+   "cells_kept": 61,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "not applicable",
+   "H3_Q.share_binding": 0.0,
+   "H3_Q.band": null,
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "EB_explosive_bound_run@-20": {
+   "n_kept": 18763,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.032199243251473574,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -10.0,
+    "median": -24.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0000000000000002
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "F_or_EB@-20": {
+   "n_kept": 18544,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.01801259478123302,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -23.0,
+    "median": -25.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "EB_explosive_bound_run@-50": {
+   "n_kept": 18827,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.03712152001764584,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -10.0,
+    "median": -23.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  },
+  "F_or_EB@-50": {
+   "n_kept": 18544,
+   "cells_kept": 108,
+   "H2_tools0.P_bind": 0.0,
+   "H2_tools0.P_room": 1.0,
+   "H2_tools0.verdict": "room suffices by a practical margin",
+   "H2_tools3.P_bind": 0.0,
+   "H2_tools3.P_room": 1.0,
+   "H2_tools3.verdict": "room suffices by a practical margin",
+   "H3_Q.verdict": "shorter detected",
+   "H3_Q.share_binding": 0.01801259478123302,
+   "H3_Q.band": {
+    "lo": -27.0,
+    "hi": -23.0,
+    "median": -25.0,
+    "share_pos": 0.0,
+    "share_neg": 1.0
+   },
+   "common": {
+    "H2_tools0": "inconclusive: the traditions disagree",
+    "H2_tools3": "room suffices by a practical margin",
+    "H3_Q": "inconclusive: the traditions disagree"
+   }
+  }
+ },
+ "frozen_common": {
+  "H2_tools0": "inconclusive: the traditions disagree",
+  "H2_tools3": "room suffices by a practical margin",
+  "H3_Q": "inconclusive: the traditions disagree",
+  "H4a": "constraint worsens",
+  "H4b": "constraint worsens"
+ },
+ "frozen_nk": {
+  "H2_tools0.P_bind": 0.06777777777777778,
+  "H2_tools0.P_room": 0.8926388888888889,
+  "H2_tools0.verdict": "room suffices by a practical margin",
+  "H2_tools3.P_bind": 0.0,
+  "H2_tools3.P_room": 0.9999537037037037,
+  "H2_tools3.verdict": "room suffices by a practical margin",
+  "H3_Q.verdict": "shorter detected",
+  "H3_Q.share_binding": 0.14819444444444443,
+  "H3_Q.band": {
+   "lo": -24.0,
+   "hi": -8.0,
+   "median": -9.0,
+   "share_pos": 0.0,
+   "share_neg": 1.0
+  }
+ }
+}

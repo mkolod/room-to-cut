@@ -1,0 +1,9 @@
+{
+ "tag": "prereg-v2",
+ "tag_commit": "2ff008fe167e2b8f9f4fe77968dcadbe2f432764",
+ "head": "a7ec6a4ba6ae96d5f225675e9eea736cc2ec7444",
+ "dirty": false,
+ "config_sha256": "edb45eb72109ef89c2b6eefc9e9b6a1f92beadada8811339743272bac3abdeda",
+ "prereg_sha256": "ffd1206abd0e2f0015801c35e7e696e329df1259e37f9714249b0d6978ec588b",
+ "run_utc": "2026-10-26T18:28:04Z"
+}

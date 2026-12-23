@@ -1,0 +1,7 @@
+hypothesis,scenario,verdict,role,common,lower_0.9,median,upper_0.9,share_pos,share_neg
+H4a,lr_h4a_1,constraint worsens,verdict scenario,constraint worsens,0.08371867817,0.2962909189,0.5872563987,0.9974074074,0.002592592593
+H4a,lr_h4a_0,reported only,other scenario,,-0.003239443184,-0.001141861519,0.0002890696244,0.1016203704,0.8983796296
+H4a,lr_h4a_0.5,reported only,other scenario,,0.05648555589,0.1927011227,0.3919010526,0.9989814815,0.001018518519
+H4b,lr_h4b_73_half,constraint worsens,verdict scenario,constraint worsens,0.165303298,0.2379418339,0.446720835,1,0
+H4b,lr_h4b_35_full,reported only,other scenario,,0.08449241459,0.1211440598,0.2368505298,1,0
+H4b,lr_h4b_73_withdrawn_after_4,reported only,other scenario,,0.1693524707,0.2389646486,0.4472501555,1,0

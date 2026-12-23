@@ -1,0 +1,3 @@
+quantity,primary,verdict,lower_0.9,median,upper_0.9,share_pos,share_neg
+D,-0.475588638,smaller detected,-1.075120715,-0.475588638,-0.4281213224,0,1
+D_T,-0.5863589917,"secondary, no verdict",-0.8595211153,-0.5863589917,-0.5863589917,0,1

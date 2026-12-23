@@ -1,0 +1,7 @@
+model,tools,P_bind,P_room,verdict,common,lower_0.9,median,upper_0.9,share_pos,share_neg
+Rules,0,0.09078703704,0.8761111111,room suffices by a practical margin,inconclusive: the traditions disagree,-3.42980435,-2.570138393,0.9735011464,0.09078703704,0.909212963
+NK,0,0.06777777778,0.8926388889,room suffices by a practical margin,inconclusive: the traditions disagree,-3.042297484,-1.975549511,0.2267873468,0.06777777778,0.9322222222
+FRB/US,0,0.1825,0.7534259259,inconclusive (split),inconclusive: the traditions disagree,-3.132893741,-2.032224039,2.373559623,0.1825,0.8175
+Rules,3,0.004444444444,0.9911111111,room suffices by a practical margin,room suffices by a practical margin,-6.42980435,-5.570138393,-2.026498854,0.004444444444,0.9955555556
+NK,3,0,0.9999537037,room suffices by a practical margin,room suffices by a practical margin,-6.042297484,-4.975549511,-2.773212653,0,1
+FRB/US,3,0.03657407407,0.9527777778,room suffices by a practical margin,room suffices by a practical margin,-6.132893741,-5.032224039,-0.6264403773,0.03657407407,0.9634259259

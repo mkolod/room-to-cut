@@ -1,0 +1,1124 @@
+% Online supplement, version 7.4 (2026-12-23): working-paper build of v7.1; no number changed.
+% Frozen numbers are read from the frozen record, the reporting note, the exploratory diagnosis, the
+% descriptive FRB/US breakdown, the dry-run README,
+% config/prereg.yaml and the analysis code. Post-freeze audit numbers
+% (deviation 1) enter through tables/audit_macros.tex and tables/audit_supp.tex (make_audit_tex.py).
+% Monte Carlo standard errors marked "computed here" are binomial formulas on stored rates.
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt}
+\usepackage{xurl}
+\usepackage{adjustbox}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.85}\setcounter{totalnumber}{6}\setcounter{topnumber}{4}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\newcommand{\lab}[1]{\emph{#1}}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\supp}[1]{Section~\ref{#1}}
+\newcommand{\dtwo}{d_{2000}}
+\newcommand{\dev}{\textsuperscript{D1}}
+\newcommand{\Pnet}{P_{\mathrm{net}}}\newcommand{\Psim}{P_{\mathrm{sim}}}\newcommand{\Pgross}{P_{\mathrm{gross}}}
+\newcommand{\tbd}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}
+\input{tables/audit_macros.tex}
+\newcommand{\matchedtab}{Table~\ref{tab:matched}}
+\input{tables/v3_macros.tex}
+\input{tables/v4_macros.tex}
+\input{tables/v6_macros.tex}
+\input{tables/v7_macros.tex}
+
+\title{Supplement to ``Room to Cut? An AI Investment Bust at the Lower Bound''}
+\author{Marek Kolodziej}
+\date{Version 7.4, 23 December 2026}
+
+\externaldocument[M-]{paper}
+\begin{document}
+\maketitle
+
+\noindent The supplement documents how the investment and financial shocks enter each model, what the
+author knew when the design was fixed, and how the reported numbers can be reproduced.
+Table~\ref{tab:auditindex} identifies the input or output file behind each main-text table.
+
+Sections~\ref{sec:spec}--\ref{sec:timeline} give the equations, timing, validation criteria and decision
+chronology. Sections~\ref{sec:sens}--\ref{sec:diag} compare policy rules, break down the FRB/US grid and
+diagnose the explosive NK solutions. \supp{sec:repro} provides the reproduction commands. \supp{sec:auditfull}
+reports the corrected policy-room accounts alongside the frozen results.
+
+Sections~\ref{sec:v3checks}--\ref{sec:v6checks} cover the later checks, including shock persistence,
+simulation error, import measurement, nonlinear fitting and the cross-machine comparison. The version 7
+calculations use stored outputs to assess fit against a declared tolerance and compare recovery for the
+same scenarios. Sections~\ref{sec:pretests}--\ref{sec:notrecorded} document pretests, comparisons with
+earlier work, alternative stock-market drawdowns, errata and quantities the original run did not store.
+Stored outputs are under
+\path{room_to_cut/} in the repository (\url{https://github.com/mkolod/room-to-cut}). The plan is \path{preregistration/room_to_cut.md}.
+
+%==================================================================================================
+\section{Equations, parameters and implementation}\label{sec:spec}
+
+\paragraph{Investment proxy.} $A_t = ((1-\mu_t)E_t + S_t)/Y_t$ in current dollars (BEA series
+Y034RC, B985RC, GDP). Input-output $\mu$: imported over total use of the IT commodities (summary code
+334, scaled by the 2017 detail share of codes 334111--334290) in the private equipment-investment
+column F02E; annual shares 1997--2023 apply to every quarter of their year; the 1997 share is used for
+1985--1996 (so for 1995Q1) and the 2023 share is carried forward to 2026Q2. End-use $\mu$: B852RC
+over B935RC each quarter, capped to $[0,1]$. Trade $\mu$: Census general imports of the HS code set,
+summed to complete quarters and multiplied by 4 (an annual rate, billions of current dollars, as
+$E$), over $E$, from 2010Q1; the end-use share fills earlier quarters. Imports are at customs value;
+$E$ at purchasers' prices. The 2023 input-output share carried to 2026 is a maintained assumption,
+not an observed sourcing share, across much of the AI build-out. Software
+is wholly domestic. The import shares by element and quarter are written by the audit
+(\path{analysis/audit/import_shares_by_element.csv}).
+
+\paragraph{Timing conventions.} Quarter 0 is 2026Q3, the first simulated quarter; the final simulated
+and recorded quarter is 59 (2041Q2). Year $k$ is quarters $4(k-1)$ to $4k-1$, so year 5 ends in quarter 19.
+
+For a reversal lasting $S$ quarters (4, 8 or 12), investment reaches its trough in quarter $S-1$. It stays
+there for four more quarters and returns linearly to zero by quarter $S+11$ (15, 19 or 23). Only the
+slowest reversal remains active at quarter 20. Its last three nonzero values are $3/8$, $2/8$ and $1/8$ of
+the trough. The direct wealth response ends by $S+2$, at latest quarter 14. In FRB/US and NK the
+historical add-factor ends before quarter 20. The equity drawdown and spread remain at their stressed
+levels from $S-1$ through 59.
+
+\emph{Output recovery} begins in the first quarter from which the gap stays within 0.5 pp of its
+no-shock path through quarter 59. A run still outside that band in quarter 59 is censored and recorded
+as 60.
+
+\paragraph{Impulses (pp of GDP, quarterly, annual rates).}
+\begin{itemize}
+\item Investment: falls linearly to $-R\,A_{AI}$ over the speed $S$ (reached in quarter $S-1$), flat
+for 4 quarters, back to zero over 8 (zero from quarter $S+11$).
+\item Investment, signed: the impulse is $-R\,A_{AI}$ times the profile, with the sign of $A_{AI}$ kept
+(no floor at zero, no common run-up). On the trade-code measures $A_{AI} < 0$, so the impulse is positive.
+Draw 0 (trade set 1, $A_{AI} = -0.713$, $\rho_{2001} = 0.732$) in cell 81 ($R = 1$, speed 4, $d = 0.2$, $w =
+0$) has an investment impulse of $+0.18$, $+0.36$, $+0.53$ and $+0.71$ pp of GDP in quarters 0--3 (quarter
+$S-1 = 3$ is the trough of a normal reversal), held at $+0.71$ for four quarters. Its effect is in
+\supp{sec:v5checks}; the run with no investment response on those draws is in \supp{sec:v6checks}.
+\item Wealth: the drawdown accrues linearly over the same $S$ quarters; each quarter's loss $\ell_q$
+(share of $W_0$ times $W_0/Y$) lowers spending by $100\,m\,\ell_q$ at an annual rate in each of the
+next four quarters. Four quarters at an annual rate of $m\ell_q$ is a total of $m\ell_q$ of one
+year's GDP, so the response adds up to $m$ times the loss: $m = 0.032$ is dollars of total spending per
+dollar of wealth lost, over the four-quarter window.
+\item Historical term: $\Delta y^{hist}_h = w\,s\,(\beta^{high}_h - \beta^{low}_h)$, $h = 1..5$, with
+$s = d/0.466$ (the drawdown over the average historical equity drawdown $\bar d_{JST}$), $\beta^{high}_h =
+\beta^h + \gamma^{eq,Hi}_h$ and $\beta^{low}_h = \gamma^{eq,Lo}_h$ (the primary contrast; not
+$\gamma^{Hi}-\gamma^{Lo}$). The coefficients are in 100 $\times$ log GDP per capita: $-3.64$ at $h=5$, which is
+$100[\exp(-3.64/100) - 1] \approx -3.57\%$ (the main text's $-3.58\%$ is the same estimate converted before
+rounding). They enter the target vector in that scale, as pp of the output gap, with no conversion; the
+percent form is used only in reporting. Each draw takes the ten coefficients
+(high and low at five horizons) from $N(\hat\theta, \hat V)$, with $\hat V$ the country-clustered
+covariance across all horizons built from the stacked score contributions; draws of either sign are
+kept. The annual targets map to an investment add-factor $a$ by least squares,
+$a = \arg\min \lVert M a - \Delta y^{credit}\rVert$, where $M$ is the $5\times5$ matrix of FRB/US
+no-bound annual-mean output-gap responses to 1 pp of investment in each quarter of year $k$; with a
+square, full-rank $M$ (diagonal 0.79--0.84 at the real start, condition number 1.47) the linear
+inversion is exact. The nonlinear FRB/US simulation at the resulting shock sizes is not: in the
+calibration check of version 3 (all 14,400 scenarios with $w > 0$, no bound, with and without the
+historical term), the largest annual miss of the realized incremental response has a median of 0.191 pp,
+a 95th percentile of 1.818 pp and a maximum of 5.787 pp of GDP, mostly in years 4--5, and almost always
+in the direction of more loss (signed misses by binding status in \supp{sec:v6checks}).
+\item From history to the model, a worked year-5 row (cell 89, draw 67 of Figure~\ref{fig:path}). The
+draw's coefficients, in 100 $\times$ log real GDP per capita five years after a peak, are $\beta^{high}_5 =
+-3.21$ and $\beta^{low}_5 = +1.67$, a contrast of $-4.88$ ($-4.76\%$). With weight $w = 1$ and scale $s =
+0.468216/0.4660 = 1.0047$, the target is $-4.88 \times 1.0047 = -4.90$, read as pp of the annual mean of the
+output gap in year 5 (every target and realized response here is an annual mean).
+The fitted add-factor for year 5 is $-5.88$ pp of GDP of investment in each quarter of year 5 (annual
+rate). The nonlinear no-bound run delivers an annual-mean incremental response of $-6.40$, a signed miss
+of $-1.50$ pp: a well-conditioned linear inverse can still overshoot at these shock sizes. \vsevenExample{}
+Two substantive assumptions sit in this mapping: a level difference observed at the five-year horizon is
+matched as an annual average of the gap, and a per-capita GDP difference is treated as a cyclical gap,
+which assumes the bust changes neither potential output nor population.
+\item From quarter 20 (after year 5): in FRB/US and the NK model the historical add-factor is zero, the equity
+drawdown (FRB/US \texttt{wpsn}) and the spread stay at their trough levels through quarter 59, and the
+investment impulse has ended except at speed 12 (zero from quarter 23); the solver determines output, the policy rate,
+inflation, unemployment and (FRB/US) wealth. In the rules the historical output path is held at its year-5
+value and enters the rule directly, the wealth response has ended, and nothing feeds back. A fixed output
+loss (rules) and a fixed add-factor ending at year 5 (models) therefore imply different paths: in FRB/US the
+incremental response to the historical term reverses after year 5, averaging $+0.70$ pp in years 6--10 across
+the 14,400 scenarios (5th--95th percentile 0.08 to 2.54). Figure~\ref{fig:path} shows one high-stress
+scenario.
+\item Spread: BBB spread $= 0.014 \times 100 \times$ cumulative drawdown (pp), held after the reversal;
+the NK model's IS curve takes it with weight 0.5.
+\end{itemize}
+
+\paragraph{Rules.} $i^u_t = \lambda i_{t-1} + (1-\lambda)\left[r^* + \pi + 0.5(\pi - \pi^*) +
+\phi_y y_t\right]$ with $\lambda = 0.85$, $\phi_y = 1.0$, $\pi = \pi^* = 2$, and $y_t$ the total impulse
+at a multiplier of one; the floor run takes $\max(i_{ELB} - \Delta_{tools}, \cdot)$. There is no
+feedback from the rate to $y$.
+
+\paragraph{NK model} (deviations from the steady state $i_{ss} = r^* + \pi^*$; annualized rates):
+\begin{align*}
+\Pi_t &= \beta\,\Pi_{t+1} + 4\kappa\, x_t + (1-\beta)\,\ell_t \\
+x_t &= x_{t+1} - \tfrac{1}{4\sigma}\left(i_t + tp_t + 0.5\,sp_t - \Pi_{t+1} - u_t\right) + (d_t - d_{t+1}) \\
+i^u_t &= \rho_i\, i_{t-1} + (1-\rho_i)(\phi_\pi \Pi_t + \phi_y x_t), \qquad i_t = \max(lb, i^u_t) \\
+\ell_t &= \ell_{t-1} + \text{learn}\cdot g_t (\Pi_{t-1} - \ell_{t-1}), \quad
+g_t = \begin{cases} \bar g & |\ell_{t-1}| > \text{thr} \\ g_{t-1}/(1+g_{t-1}) & \text{otherwise} \end{cases}
+\end{align*}
+with $\beta = 0.99$, $\sigma = 1$, $\varphi = 5$, $\alpha = 1/4$, $\epsilon = 9$, $\theta = 3/4$
+(so $4\kappa = 0.687$), $\phi_\pi = 1.5$, $\phi_y = 0.5$ (Galí's 0.5/4 on quarterly rates), $\rho_i =
+0.85$, $\bar g = 0.145$ and a threshold of 0.45 pp on the annualized expectations gap (Carvalho et al.,
+posterior means $\bar\theta = 0.029$, $\gamma = 0.128$, $\Gamma = 0.891$; quarterly scale inferred).
+$d_t$ is the total demand impulse, $tp_t$ the term premium, $sp_t$ the spread; $lb = i_{ELB} -
+\Delta_{tools} - i_{ss}$. Solved under perfect foresight from the steady state over 200 quarters with
+econpizza 0.6.10's stacked Newton solver (tolerance $10^{-10}$, at most 200 iterations), all paths
+known at quarter 0; outputs use the first 60 quarters. Okun's coefficient $-0.41$ converts the gap to
+an unemployment gap. $u_t$ is a natural-rate shock used only in the textbook validation check
+(check 6); it is zero in every grid run. ``From the steady state'' means every variable starts at its
+steady state except the lagged policy rate, which starts at $i_0 - i_{ss}$; with no shock the rate then
+converges from $i_0$ toward $i_{ss} = r^* + 2$ through the smoothing term, and $C_0 = i_0 - \min_t
+i^{noshock}_t$ (median 0.87 pp). Terminal conditions: all variables return to the steady state by
+quarter 200.
+
+\paragraph{FRB/US.} pyfrbus 1.1.1, LONGBASE of 5 August 2026, start 2026Q3, 60 quarters. Policy rule
+\texttt{dmpintay} (inertial Taylor; \texttt{dmptay} as a sensitivity), VAR expectations
+(\texttt{mcap+wp} model-consistent as a sensitivity), fiscal switches \texttt{dfpdbt}~0,
+\texttt{dfpsrp}~1. Shocks are ex-ante add-factors: investment on \texttt{ebfi}, the drawdown on
+household equity wealth \texttt{wpsn}, the spread on \texttt{rbbbp}, the term premium on
+\texttt{rg10p}, purchases on \texttt{egfe}. The policy rate is re-centered at $i_0$ by a constant
+shift: the LONGBASE baseline starts at a different funds rate, so every reported rate is the model's
+rate plus (i$_0$ $-$ baseline rate at the start), and the floor is placed at \texttt{rffmin} $= i_{ELB} -
+\Delta_{tools} - $ shift in model units. The shift changes only reported levels and the floor's location;
+the model's own interest-rate dynamics are untouched. $C_0$ is the fall of the shifted baseline rate
+over the horizon (median 0.65 pp). Outcomes: \texttt{xgap2}
+(output gap), \texttt{lur} $-$ \texttt{lurnat} (unemployment gap), \texttt{picxfe}, \texttt{ptr}.
+Learning: \texttt{ptr} follows the same gain-switching rule. FRB/US takes the drawdown through its own
+wealth channel, so the MPC paths enter only the rules and the NK model.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/v5_path.pdf}
+\caption{One high-stress FRB/US scenario from the stored audit paths: cell 89 ($R = 1$, speed 4, $\dtwo$,
+$w = 1$), draw 67 (input-output measure), the median-recovery draw among the cell's 44 binding
+input-output draws. Historical target by year (annual means of the output gap): $-1.32$, $-0.08$,
+$-0.13$, $-2.63$, $-4.90$ pp; the fitted no-bound response (annual means) delivers $-1.46$, $-0.03$,
+$-0.14$, $-3.16$, $-6.40$ (a year-5 miss of 1.50 pp; after the version 6 refit, $-5.02$) and then
+averages $+0.85$ pp over quarters 20--59. The constrained run spends 5 quarters at the floor and recovers
+in quarter 26 (gap within 0.5 pp in every quarter from 26 through 59).}\label{fig:path}
+\end{figure}
+
+\paragraph{Category bridge} (moved from the main text; billions of current dollars at annual rates, BEA,
+30 September 2026 vintage\dev). Information-processing equipment $E$: 181, 304, 475, 836 in 1995Q1, 2000Q4,
+2022Q4, 2026Q2; software $S$: 63, 162, 620, 809; GDP: 7,522, 10,436, 26,774, 32,563; input-output import
+share 0.36, 0.41, 0.87, 0.81 (the 2023 share carried forward); estimated imports 65, 125, 414, 674; proxy
+2.38, 3.27, 2.54, 2.99\% of GDP; end-use import share 0.85, 0.87, 1.00, 1.00 (capped); end-use proxy 1.18,
+1.94, 2.31, 2.49\%.
+
+\paragraph{Grid and draws.} 108 cells $= 4 (R) \times 3 (S) \times 3 (d) \times 3 (w)$; 200 draws per
+cell, each picking an import element (weights 1/3, 1/3, 1/9 $\times$ 3), the credit coefficients and an
+$r^*$ case; seed 20261025. The rules are fed the draw's element; FRB/US does not use $r^*$ draws.
+
+%==================================================================================================
+\section{Validation record: the dry runs}\label{sec:dryrun}
+
+The first analysis-plan commit (51a60ef, 25 October 2026) set eight validation checks before any
+simulation ran. Table~\ref{tab:valid} reports the third dry run, the run the freeze rests on, including
+Monte Carlo errors and pass criteria. Two checks changed before the freeze. Check 1 adopted the paper's
+primary contrast. After the unit-shock symmetry test failed, check 5 tested a shock one tenth as large.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Validation record of the frozen design. MCSE: Monte Carlo standard error; binomial values
+are computed here from the stored rates and replication counts.}\label{tab:valid}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.2cm}X@{}}
+\toprule
+Check & Statistic (record) & MCSE & Threshold & Verdict & Note \\
+\midrule
+1a LP coverage, 4 designs $\times$ 5 horizons $\times$ 3 parameters & 60 coverage rates, 84.6--92.0\% (500 reps each) & 1.34 pts at 90\% & 85--95\% & \textbf{fail} (1 of 60 at 84.6\%) & 0.3 MCSE below the floor; diagnostic with 2,000 reps: 89.5\% (SE 0.69) \\
+1b LP size at $h=5$ & 4.8\%, 5.0\% & 0.97 pts & 3--8\% & pass & \\
+1c LP bias & $|$bias$|$/SE $\le 2.2$ (record); diagnostic bias 0.018, SE 0.005 & -- & ``within simulation error'' (working rule: $|$bias$|$/SE $< 3$) & record pass; \textbf{diagnostic fails the working rule} (3.6) & 0.018 pp is negligible against the 4.4 pp MDE; the preregistration gave no number \\
+1d LP power vs $-3$ pp & 44.6\%, 44.8\% & 2.2 pts & none & reported & MDE 4.4 pp (4.3--4.6) \\
+2 Episode coding & planted peaks 1903, 1953, 1993 found & -- & exact & pass & \\
+3 Import netting & max error $1.1\times10^{-16}$ & -- & $10^{-10}$ & pass & \\
+4 Shock arithmetic & exact; $D^T$ error $4\times10^{-15}$ & -- & exact & pass & \\
+5a FRB/US baseline & $2.3\times10^{-12}$ & -- & $10^{-6}$ & pass & \\
+5b FRB/US symmetry, unit shock & 2.6\% (7.8\% level-symmetric) & -- & 1\% & \textbf{fail} & criterion moved after this failure \\
+5c FRB/US symmetry, 0.1 unit & 0.26\% & -- & 1\% & pass & a local-linearity test only; says nothing about the grid's large shocks \\
+5d FRB/US floor & respected; $10^{-6}$ at the real start & -- & $10^{-9}$ (dry run) & pass (dry run); real start fails the strict $10^{-9}$ by solver precision & the spell counter uses $10^{-6}$ \\
+6 NK vs closed form / pydsge & $4\times10^{-16}$; same durations (5, 9, 9), gaps $\le 2\times10^{-15}$ & -- & $10^{-6}$; 1 quarter, 5\% & pass & textbook shocks only; explosive region not exercised \\
+7 Rules and weights & sums 1 ($2\times10^{-16}$) & -- & exact & pass & \\
+8 Band code & quantile error 0.008 (N(1,4)) & -- & not stated numerically & pass & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Settings of check 1.} 18 countries, 1870--2020, about 220 Bry--Boschan peaks (about 168
+enter at $h=5$); equity bubbles at 40\% of peaks, housing at 25\%, high credit at 50\%; four designs
+(correlation 0 or 0.5 $\times$ contrast 0 or $-3$ pp); 500 replications each, seeds $1000k + r$; 999
+bootstrap draws. The simulation SD of the $h = 5$ contrast was 1.52--1.63 against a mean clustered SE
+of 1.43--1.46, so the clustered SE is slightly small. For the old contrast (dry run 1) power was
+28.8--32.2\% and the MDE about 5.3 pp.
+
+\paragraph{Run times and model properties.} Dry runs 1--3 took 581, 405 and 187 s on 12 cores; the
+frozen run took 5,077 s. A $-1$ pp investment shock for 8 quarters lowers the FRB/US output gap by
+1.19\% at quarter 2 on the demo window. Failed NK de-anchoring runs fell from 432 of 648 pairs to 12 of
+648 with the gain-switching rule and were 38 of 216 in the record. The dry runs did not exercise the
+explosive NK region, the negative FRB/US fiscal share, or the grid's large shocks: the original dry runs
+validated nothing at the grid's shock sizes, spread persistence or bound regimes. The later calibration
+check (version 3, \supp{sec:spec}) is not a validation either: it measures how far the nonlinear FRB/US
+response misses the historical targets at grid magnitudes (median largest miss 0.191 pp), without a
+criterion fixed in advance.
+
+\paragraph{Choices made on simulated data} (moved from the main text's appendix).
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Choices made on simulated data before the freeze.}\label{tab:choices}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Choice & Candidates & Criterion fixed in advance & Chosen, and why & Failed or dropped \\
+\midrule
+Historical contrast & $\gamma^{Hi}-\gamma^{Lo}$; $(\delta+\gamma^{Hi})-\gamma^{Lo}$ & bias within simulation error; 90\% coverage 85--95\%; size 3--8\% & the second; MDE 4.4 vs 5.3 pp & the new one \textbf{failed} narrowly (84.6\% in 1 of 60 cells), kept as failed \\
+FRB/US symmetry & $\pm$ unit shock within 1\%; at one tenth & linearity of the no-bound response & one tenth (0.26\%) & \textbf{the original criterion failed} (2.6\%) \\
+Credit sizing & per model; once in FRB/US & identical inputs across models & once in FRB/US & NK sizing needed 10--18$\times$ the target \\
+De-anchoring rule & constant gain 0.02; gain switching & a published mechanism & gain switching & failed NK runs fell from 432 to 12 of 648 \\
+Who carries constraints & all approaches; FRB/US & none & FRB/US & NK percent changes undefined in 375 and 579 of 648 pairs \\
+Losses to spreads & one-for-one; 1.4 bp per pp of drawdown & a published estimate & drawdown mapping & credit-loss dimension dropped (324 to 108 cells) \\
+Wealth response & lasting flow; one-time & follow the source & one-time & flow kept as a sensitivity \\
+Okun coefficient & $-0.5$; $-0.41$ & the source's baseline & $-0.41$ & $-0.5$ a sensitivity \\
+Draws per cell & 200 if under 4 hours on 12 cores, else 100 & 4 hours & 200 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==================================================================================================
+\clearpage
+\section{Chronology: what was known and decided when}\label{sec:timeline}
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Knowledge and decision chronology (times $-$0700). Commit hashes in the repository.}\label{tab:timeline}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}X@{}}
+\toprule
+When & What was known or decided \\
+\midrule
+before 25 Oct & Known to the designer: Krugman's figures; FRED checks of gross IT investment (1.06 pp fall after 2000Q4; 0.96 pp rise 2022Q4--2026Q2; 1.22 pp in 1995--2000); the target range; the prior-art numbers \\
+25 Oct 16:16 & Draft preregistration with checks 1--8 and their criteria (51a60ef) \\
+25 Oct 16:37--21:50 & Author decisions E1--E15; secondary above-trend measure; dry runs 1 and 2, with the FRB/US model and data package already downloaded; $\dtwo$ computed from Shiller's monthly file (real index at the 2000 peak and 2003 trough seen; source replaced on 23 Nov by ERP Table B-95 and CPI-U, same value at the design's precision) \\
+26 Oct 07:42--08:10 & Eight more decisions (spread from drawdown; 108 cells; one-time wealth response; Okun $-0.41$; FRB/US carries constraints; pinning; distributional accounts, whose file was pulled at 07:20 and read for names, labels, definitions and date range only); dry run 3 \\
+26 Oct 08:26 & Tag \texttt{prereg-v1} \\
+26 Oct 08:55--09:30 & Loaders written; seven decisions, no outcome computed: (1) JST panel series where the paper is silent; (2) $W_0$ from Z.1 line LM153064475 in 2026Q2 over 2026Q2 GDP; (3) the 2000--02 equity loss on the same line; (4) unemployment to quarters as three-month means; (5) both $r^*$ cases at the one-sided 2026Q2 value; (6) countries without equity prices excluded by a general rule (Canada, Ireland); (7) each price run coded on its own, never across a gap. Read: file names, layouts, date ranges, missingness; one value compared (the 4.00 upper limit) \\
+26 Oct 10:01 & Tag \texttt{prereg-v2} (preregistration text unchanged) \\
+26 Oct 10:03--11:28 & Frozen main outcome run \\
+26 Oct afternoon & Exploratory diagnosis; FRB/US rule-off run; reporting note \\
+28--29 Oct & Errata; paper-text notes; descriptive FRB/US breakdown \\
+16 Nov morning & Manuscript v1; deviation 1 (audit) logged before it ran \\
+16 Nov 08:17--10:52 & Audit run; bit-identical gate fails (8,591 last-digit differences; every label and count identical); no audit result computed \\
+16 Nov, after the gate & Cause check (FRB/US credit basis rerun three times on one core: not bit-reproducible, about $10^{-12}$); deviation 2 logged before any audit result: relative tolerance $10^{-8}$; checked on the rebuilt summaries; 367 near-zero numbers fail; no audit result computed \\
+16 Nov, later & Deviation 2 revised by the author, logged before any audit result: $|\Delta| \le \max(10^{-8}|\text{frozen}|, 10^{-9})$; all 19,652 numbers pass; C1--C5 computed for the first time \\
+16 Nov, v3 & Deviation 3 logged before its runs (calibration check, anchored comparator, decaying shocks, channel removal, matched fiscal and matched baseline) \\
+23 Nov, v4 & Author decisions logged before any change: $\dtwo$ source switched to ERP Table B-95 and CPI-U (46.7841\% from the printed endpoints; the runs keep 46.822\%, configuration 0.468216); four retrospective drawdown sensitivities (41.8, 51.8, 48.7, 37.1\%) of the 36 $\dtwo$ cells; rules on machine-A, NK and FRB/US on a second machine (machine-B), whose NK reproduction check at the frozen $\dtwo$ matched the audit exactly \\
+24 Nov & Hash seed: pyfrbus orders equations by Python string hashing; every FRB/US run from now on sets \texttt{PYTHONHASHSEED=0}; existing results stand. v5 decisions logged before any change (literal decision rule; leave-1928--30-out sensitivity approved). The FRB/US sensitivity ran the same day on machine-B (72 cells with $w > 0$, 24 chunks, one core each, hash seed fixed; paper Section~\ref{M-sec:loo}) \\
+24 Nov, v6 & v6 decisions logged before any run (no investment response on the 59 negative-run-up draws; the same draws under every import measure; signed fit misses and a refit of 20 borderline cases; a second-machine FRB/US check); a linear approximation of a full refit added after the borderline refit, not logged in advance and labeled as such \\
+25 Nov & Full nonlinear refit of every FRB/US combination with $w > 0$ logged before launch, then run (14,400 pairs, 48 chunks, about 7.3 core-hours, none failed); it supersedes the approximation; the frozen numbers and labels stand. This is distinct from the 20-case borderline refit of 24 Nov \\
+26 Nov, v7 & Author decision: a targeted edit, then final, no new model runs. Logged before computing: a fit tolerance of 0.10 pp for the full refit, and recovery within the pairs that bind under both the held- and fading-shock designs; both from stored outputs \\
+26 Nov, v7.1 & The author's prose edits of v7 ported; no number, run or label changed; departures from the author's wording for correctness only, logged in the author's decision log \\
+22 Dec, v7.3 & Working-paper build: title page, availability statement, repository paths, commit hashes and spelling; no number, run or label changed \\
+23 Dec, v7.3c & Statement of the $\dtwo$ source and of what the stored runs used clarified; no run or result changed \\
+23 Dec, v7.4 & Corrected: the statement of which raw files were pulled before the first tag, and the base of the 5\textonehalf-point fall in the funds rate after 2000. Added: \citet{furman2026}, the Fed's 9 December rate increase with a recount of stored output, the database citation, and \citet{carollo2026} with an import-share calculation from stored outputs, made after the results were known (\path{analysis/METHODS.md}). No run, estimate or label changed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==================================================================================================
+\section{Sensitivities and rule variants}\label{sec:sens}
+
+\emph{Rule variants} (median net cut $C$, pp). With $i_0$ at the target-range midpoint, output-gap
+weight 0.5 gives 1.00 without smoothing and 0.55 with 0.85 smoothing; weight 1.0 gives 2.01 and 1.18
+(the verdict rule). With $i_0$ at the upper limit: 1.00, 0.54, 2.01 and 1.17.
+
+\emph{Sensitivities on point inputs} (Table~\ref{tab:sens}): one central draw (input-output element,
+the credit point estimates, the first $r^*$ case) in every cell, equal weights, no verdict.
+Matched baseline (deviation 3\dev): \auVthreeMatched
+
+\begin{table}[ht]
+\centering\small
+\caption{Point-input sensitivities against the matched primary run on the same central draw\dev.
+$\Delta$: sensitivity minus matched primary.}\label{tab:matched}
+\tabinput{tables/v3_matched.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Sensitivities on point inputs, 108 scenarios each. $\Pnet$ here is the net-cut exceedance
+share. Frozen record, \texttt{sensitivity}.}\label{tab:sens}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Sensitivity & $\Pnet$ / $P_{room}$ & Median $C$ & Share binding & Failed / scenarios \\
+\midrule
+FRB/US, non-inertial Taylor rule & 0.22 / 0.78 & 1.84 & 0.22 & 0 / 108 \\
+FRB/US, model-consistent expectations & 0.22 / 0.67 & 2.21 & 0.36 & 0 / 108 \\
+Rules, lasting wealth flow & 0.44 / 0.44 & 3.41 & 0.78 & -- \\
+NK, lasting wealth flow & 0.00 / 0.89 & 1.97 & 0.22 & 0 / 108 \\
+Rules, MPC gradient by wealth group & 0.00 / 0.89 & 1.56 & 0.22 & -- \\
+NK, MPC gradient by wealth group & 0.00 / 0.89 & 1.83 & 0.17 & 0 / 108 \\
+NK, no smoothing & 0.59 / 0.31 & 4.04 & 0.75 & 60 / 108 \\
+NK, Okun $-0.5$ & 0.00 / 0.89 & 1.83 & 0.17 & 0 / 108 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+NK no smoothing: each of the 108 scenarios has a no-bound, a bound and a de-anchoring run; all 60
+failures are in the de-anchoring learning run, so the first four columns use all 108 scenarios and
+only the de-anchoring row of that sensitivity (48 defined) is affected.
+\end{minipage}
+\end{table}
+
+The largest changes in policy room come from treating the wealth response as a lasting flow and from
+removing interest-rate smoothing. With a constant learning gain of 0.02, de-anchoring raises the FRB/US
+loss by 54.3\% \ci{25.0}{116.8}. At a gain of 0.145 the increase is 29.3\% \ci{8.8}{71.0}.
+
+\emph{Equity ownership and spending.} The 2026Q2 distributional accounts assign equity shares of 0.25 to
+the richest 0.1\%, 0.26 to the rest of the top 1\%, 0.37 to the next 9\%, 0.11 to the next 40\% and 0.006
+to the bottom half. Applying the spending responses of \citet{dimaggio2020} gives 3.18 cents per dollar of
+equity wealth (3.00--3.35 under alternative mappings for the next 40\%). This calculation uses no dot-com
+drawdown. It is close to the baseline 3.2 cents and above the post-2012 aggregate of 2.7 cents in
+\citet{beach2025}. Exposure, timing and transmission also affect the wealth channel. Combining the
+2000--02 investment fall with the baseline spending response to household equity losses gives 2.90 pp
+of GDP.
+
+%==================================================================================================
+\section{FRB/US by grid dimension (descriptive)}\label{sec:breakdown}
+
+Descriptive, not preregistered, no verdict; tabulated from the frozen per-cell medians over 200 draws
+(\path{analysis/descriptive/frbus_by_grid.py}, test \path{tests/unit/test_frbus_breakdown.py}).
+For each cell, Tables~\ref{tab:breakdown} and \ref{tab:breakdown2} compare the median net cut with the
+3.75 pp of conventional room. Audit counts\dev{} also distinguish cells where at least 100 of 200 draws
+bind from those where more than 100 bind. Version 2 summed medians of the binding indicator, giving
+exactly tied cells a value of 0.5. The tables now count such cells explicitly. The median of the 108 cell
+medians is 1.95 pp. Pooling the 21,600 scenarios before taking the weighted median gives 1.72 pp.
+
+\begin{table}[ht]
+\centering\small
+\caption{FRB/US cells by single grid dimension. Binding counts from the audit\dev.}\label{tab:breakdown}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Dimension & Value & Cells & Median of cell & Largest cell & Cells: median & Cells binding & Cells binding \\
+ & & & median net cut & median net cut & net cut $>$ room & $\ge$ half of draws & $>$ half \\
+\midrule
+all & -- & 108 & 1.95 & 5.03 & 24 & 28 & 26 \\
+\addlinespace
+reversal $R$ & 0.25 & 27 & 1.93 & 5.03 & 6 & 7 & 6 \\
+ & 0.5 & 27 & 1.94 & 5.03 & 6 & 7 & 6 \\
+ & $\rho_{2001}$ & 27 & 1.95 & 5.03 & 6 & 7 & 7 \\
+ & 1.0 & 27 & 1.96 & 5.03 & 6 & 7 & 7 \\
+\addlinespace
+speed (quarters) & 4 & 36 & 1.97 & 5.03 & 8 & 12 & 10 \\
+ & 8 & 36 & 1.94 & 4.98 & 8 & 8 & 8 \\
+ & 12 & 36 & 1.93 & 4.83 & 8 & 8 & 8 \\
+\addlinespace
+drawdown $d$ & 0.20 & 36 & 1.25 & 1.98 & 0 & 0 & 0 \\
+ & 0.40 & 36 & 2.58 & 4.21 & 12 & 12 & 12 \\
+ & $\dtwo$ & 36 & 3.06 & 5.03 & 12 & 16 & 14 \\
+\addlinespace
+credit weight $w$ & 0 & 36 & 1.28 & 1.54 & 0 & 0 & 0 \\
+ & 0.5 & 36 & 2.58 & 3.11 & 0 & 4 & 2 \\
+ & 1 & 36 & 4.13 & 5.03 & 24 & 24 & 24 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{FRB/US cells by credit weight and drawdown (12 cells each). Entries: median of cell median
+net cuts / cells with median net cut $>$ room / cells binding in at least half of draws (in more than
+half). Draw-level shares are in the main text's Table~\ref{M-tab:audit_c4}.}\label{tab:breakdown2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $d = 0.20$ & $d = 0.40$ & $d = \dtwo$ \\
+\midrule
+$w = 0$ & 0.63 / 0 / 0 (0) & 1.28 / 0 / 0 (0) & 1.52 / 0 / 0 (0) \\
+$w = 0.5$ & 1.25 / 0 / 0 (0) & 2.58 / 0 / 0 (0) & 3.06 / 0 / 4 (2) \\
+$w = 1$ & 1.95 / 0 / 0 (0) & 4.13 / 12 / 12 (12) & 4.95 / 12 / 12 (12) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The frozen room figure.}\label{sec:frozenfig} Figure~\ref{fig:frozen} is the frozen record's
+room figure, relabeled: its statistic is the net-cut exceedance, not binding. The corrected figure is
+the main text's Figure~\ref{M-fig:h2}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/h2_room.pdf}
+\caption{FROZEN RECORD: net cut needed minus room, by model, without and with 3 pp of assumed tools.
+$> 0$ means the net cut exceeds the room, which is not the same as reaching the floor. Kept as an audit
+record.}\label{fig:frozen}
+\end{figure}
+
+%==================================================================================================
+\section{NK run taxonomy and the exploratory diagnosis}\label{sec:diag}
+
+Exploratory; run after the frozen run on the same inputs and random stream (code
+\path{roomtocut.analysis.diag}, not frozen); reproduction of the NK per-cell medians to
+$2.5\times10^{-8}$.
+
+Each of the 21,600 NK scenarios has eleven runs. Three vary the lower bound and tools, three vary the
+anchoring of expectations, two vary fiscal purchases and three vary the term premium.
+Table~\ref{tab:taxonomy} distinguishes failure to converge from an explosive solution, defined as a
+minimum output gap below $-10\%$ of potential.
+
+\begin{table}[ht]
+\centering\small
+\caption{NK runs by type: scenarios with a failed run and with an explosive run.}\label{tab:taxonomy}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & nobound & bound & tools & h0 & h0.5 & h1 & fisc1 & fisc2 & tp35 & tp73h & tp73w \\
+\midrule
+Failed & 0 & 0 & 0 & 3,029 & 3,015 & 3,029 & 0 & 0 & 0 & 0 & 0 \\
+Explosive & 0 & 2,878 & 11 & 5 & 4 & 4 & 2,828 & 2,802 & 7,212 & 17,556 & 17,851 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+h0--h1: de-anchoring from 0, 0.5 and 1 pp; tp35: 35 bp with full stimulus; tp73h and tp73w: 73 bp
+with stimulus halved or withdrawn. Scenarios with any failed run: 3,056; with an explosive bound run:
+2,878 (all of them also start at the floor in quarter 0); with any explosive run of any type: 17,851
+(the 73 bp withdrawn run alone accounts for all of them); with a failed or any explosive run: 17,854.
+Of the 3,201 binding bound runs, 2,878 are explosive (median minimum gap $-1{,}242$, as low as
+$-7{,}336$); the 323 others have minimum gaps between $-9.92$ and $-0.82$.
+\end{minipage}
+\end{table}
+
+Excluding these cases leaves all common labels intact (Table~\ref{tab:excl}). The other approaches
+already disagree, and dropping NK runs on the basis of their outcomes selects the sample.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Common labels with NK scenarios excluded (rules and FRB/US as frozen).}\label{tab:excl}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lccll@{}}
+\toprule
+NK scenarios excluded & Kept & NK $\Pnet$ / $P_{room}$ & NK share binding; $\Delta Q$ 5--95th pct. (median) & Common labels (room, no tools / tools / duration) \\
+\midrule
+none (frozen) & 21,600 & 0.068 / 0.893 & 3,201 / 21,600 = 0.148; $-24$ to $-8$ ($-9$) & disagree / suffices / disagree \\
+any failed run (3,056) & 18,544 & 0.000 / 1.000 & 188 / 18,544 = 0.010 (0.018$^\ast$); $-27$ to $-23$ ($-25$) & same \\
+explosive bound run, gap $<-10$ (2,878) & 18,722 & 0.000 / 1.000 & 323 / 18,722 = 0.017 (0.029$^\ast$); $-27$ to $-12$ ($-24$) & same \\
+any explosive run (17,851) & 3,749 & 0.000 / 1.000 & no scenario binds & same \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Binding: binding scenarios / kept scenarios. $^\ast$The share printed in version 4, which is the frozen
+convention's equal-cell-weighted share: each cell keeps its weight of 1/108 however many of its draws are
+excluded, so in the 47 cells that lose draws (to as few as 65 of 200) each kept scenario counts up to
+200/65 times. It is not a different run type or conditioning event. The duration band is recomputed from
+the same scenario IDs and is the same with or without the cell weights.
+\end{minipage}
+\end{table}
+
+\paragraph{The exclusion table reconciled.} In Table~\ref{tab:excl} (Table S8 of version 4), version 4 printed 0.029 for the kept binding share after removing the
+2,878 explosive runs, while 323 binding runs remain among 18,722 kept scenarios (0.017). Recomputing from
+the run IDs (the audit's per-scenario table and the stored bound-run paths, \path{analysis/v5/checks.yaml}):
+the explosive set is exactly the 2,878 binding runs with a minimum gap below $-10$ (none of them non-binding),
+and 0.029 is the share under equal cell weights, not a count ratio. Nothing else differs. The table now
+prints both; the count ratio is the plain description, and with either one the kept NK scenarios almost never
+bind, so the qualitative comparison stands.
+
+\paragraph{NK gap ratios} (moved from the main text; frozen record, binding scenarios): cumulative output
+gap against 2009--15, median $+$3,875\% (5th--95th $-97$ to $+$19,172; inconclusive); unemployment gap
+$+$1,408\% ($-99$ to $+$7,212; inconclusive), dominated by explosive solutions.
+
+\paragraph{Explosive NK solutions.} While the rate is at the floor, the model amplifies anticipated
+shocks, especially the 60-quarter BBB spread, by about 1.5 per quarter. Over 19 quarters that is roughly
+a factor of 2,300. The median minimum output gap in the explosive runs is $-1{,}242\%$ of potential. In 36
+sampled scenarios the search found only one single-spell equilibrium. Increasing an impulse by 5\% can
+move the minimum gap from $-1.6$ to $-38$.
+
+Three checks use 24 explosive cases that reach the floor in quarter 0. Extending the solve horizon from
+200 to 300 quarters leaves all 24 explosive and binding immediately. Delaying the shocks by eight
+quarters still sends 23 to the floor in quarter 0, all explosive. Revealing shocks as they occur leaves
+22 explosive and binding, with two solver failures. Sequential revelation carries only the lagged policy
+rate forward, so it serves as a diagnostic, and under it agents still expect the current shock to
+persist. Anticipation of a lasting spread at the floor drives the result, an instance of the
+forward-guidance puzzle. In the 200-quarter solution, shocks end after 60 quarters and variables return
+to steady state by quarter 200.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/h3_duration.pdf}
+\caption{Duration at the bound and cumulative gaps against 2009--15, among binding scenarios (moved from
+the main text). Bars: 5th--95th percentiles of individual scenarios; gray: the margins. The NK results are
+dominated by explosive solutions.}\label{fig:h3supp}
+\end{figure}
+
+\paragraph{The negative FRB/US fiscal share.} On 44 binding scenarios (draws 0--1 of every cell), 1 pp
+of stimulus gains $+5.55$ pp-quarters of output in the stimulus quarters and loses $-6.19$ afterward
+under the frozen closure (net $-0.64$); with the fiscal rule off it gains $+6.02$ and loses $-2.64$
+(net $+3.36$). On one scenario, holding the policy rate at its bound-run path, the net gain is $-0.68$
+(rule on, rate free), $+4.23$ (rule on, rate held), $+3.47$ (rule off, rate free) and $+11.72$ (rule
+off, rate held): both the tax rule and the policy rate's rise claw back the stimulus. This is an
+illustration on a small subset, not a decomposition of the distribution; taxes, debt and rates over
+time, and gradual stabilization, were not run.
+
+%==================================================================================================
+\section{Reproducibility of the frozen run}\label{sec:repro}
+
+FRB/US, as run through pyfrbus 1.1.1, is not bit-reproducible from run to run. Re-running only the
+credit-basis step (five FRB/US solves) three times on one core (core 6), with the frozen thread settings
+(one BLAS/OpenMP thread per worker) and 12 workers, gave three matrices that differ from the frozen one,
+from the audit's and from each other by up to about $10^{-12}$; which step inside the solver causes this
+was not established. The frozen record itself therefore cannot be regenerated exactly; it remains the
+record of the analysis. A later profiling check found the cause: pyfrbus orders its equations by Python string hashing,
+which varies between processes unless \texttt{PYTHONHASHSEED} is fixed, so two runs of the frozen worker on the
+same requests differ by up to about $10^{-10}$ in the solved paths, which accounts for the differences of about
+$10^{-12}$ to $1.5\times10^{-9}$ between FRB/US reruns and the audit; every FRB/US run from 24 November 2026 on
+sets \texttt{PYTHONHASHSEED=0}, and the existing results stand.
+
+The audit (deviation 1; 9,316 s on cores 5--9 with 12 workers) re-ran the whole frozen analysis.
+8,591 of the 19,652 stored numbers differ from the frozen record in their last digits. The rules
+results, which do not use FRB/US, are identical. The first difference is in the FRB/US credit basis
+(0.7934705412565545 against 0.7934705412565088), and it carries into every FRB/US and NK number,
+since the NK model receives the credit impulse sized in FRB/US. The largest difference in a per-cell
+median is $6.0\times10^{-9}$ (NK; $3.2\times10^{-9}$ in FRB/US); quantities that are differences of
+two nearly equal FRB/US runs, and so zero to solver precision (the bound's extra cost in cells where the
+bound does not bind, de-anchoring from a zero gap), differ by up to $8.2\times10^{-11}$ in absolute
+terms, which is up to 14\% of their tiny size. Every preregistered label, $\Pnet$, $P_{room}$, binding
+share, $\Delta Q$ mean and failure count is identical. Under deviation 2 (author decision, logged
+before any audit result was computed), a number reproduces if $|\Delta| \le
+\max(10^{-8}|\text{frozen}|, 10^{-9})$ and every label and count is identical; all 19,652 numbers pass
+(\path{analysis/audit/reproduction_tolerance.json}). An earlier version of that rule, relative only, was
+not met by 367 near-zero numbers and was revised by the author before the audit results were computed.
+
+\paragraph{Reproduction criteria.} The first criterion required bit-identical results and failed. A
+relative tolerance of $10^{-8}$ then failed for 367 near-zero values. The combined absolute and relative
+rule above accepted all 19,652 numbers. The author logged both tolerance decisions before computing any
+audit result. The failed gate is part of the record.
+
+\paragraph{What reproduced where.} Software: Python 3.12.14, pyfrbus 1.1.1, econpizza 0.6.10, numpy and
+pandas as locked in \path{uv.lock}. The audit is the author's rerun on machine-A. On a second machine
+(machine-B, same environment copied), an exact reproduction check at the frozen $\dtwo$ matched the audit's
+NK table for the pairs run (every numeric column equal). For FRB/US, \vsixXmText{}
+Fixing the hash seed makes future FRB/US runs reproducible run to run; it does not address the original
+validation or the large-shock calibration questions.
+
+\paragraph{Manifest.} Frozen record: tag \texttt{prereg-v2} (commit 98d2863), \path{analysis/findings.yaml}.
+Audit: code \path{roomtocut.analysis.audit} (logged in c2868776, accepted in 6c3c3ccb), summaries in
+\path{analysis/audit/}. Version 3: \path{analysis/v3/*.yaml}. Version 4 sensitivities: commits 80d0053a,
+2aee4e74, 7f03d283 (\path{analysis/v4/*.yaml}), hash seed 53b1c36c. Version 5 checks:
+\path{analysis/v5/checks.yaml}; leave-1928--30-out sensitivity: \path{analysis/v4/loo_est.yaml},
+\path{analysis/v4/loo_*_of_24.yaml} and \path{analysis/v4/loo_summary.yaml}. Version 6 runs and checks:
+\path{analysis/v6/*.yaml} (module \path{roomtocut.analysis.v6}; commits 63fb96dd, 44e89a85, 54dbf0c4, faca87d6; release c3b33ef1). Version 7 statistics: \path{analysis/v7/*.yaml} (module \path{roomtocut.analysis.v7}, commit \vsevenCommit). The per-draw files are not committed;
+the commands below regenerate them.
+
+\paragraph{Reproducing the Depression-exclusion table (main-text Table~\ref{M-tab:loo}), step by step.} The acceptance target is the summary file
+\path{analysis/v4/loo_summary.yaml}: 616 binding of 21,600 (2.85\%), 0 cells binding in at least half of
+their draws, corrected room to spare 95.0\% with no tools, and the frozen column's 5,790 and 75.3\%. With
+the hash seed fixed, a rerun should reproduce it exactly; against the audit's unseeded FRB/US numbers, the
+deviation-2 tolerance applies.
+\begingroup\emergencystretch=6em
+\begin{enumerate}
+\item Environment: check out tag \texttt{prereg-v2} (commit 98d2863) for the frozen code and, for
+the post-freeze modules, commit c3b33ef1 (the version 6 release, which holds
+every module and summary that produced the post-freeze numbers through version 6; version 7 adds only
+\texttt{roomtocut.analysis.v7}, commit \vsevenCommit); \texttt{uv sync --all-extras --locked} (Python 3.12.14); \texttt{bash setup/frbus.sh}
+(pyfrbus 1.1.1 in \path{.venv-frbus}, LONGBASE of 5 August 2026, sha256-pinned).
+\item Raw vintage: \texttt{python -m roomtocut.ingest.room\_to\_cut} and the loaders' pulls into \path{data/raw/}
+(sha256 in \path{data/provenance.jsonl}); never edited.
+\item Environment variables, from the repository root:\\
+\texttt{export PYTHONPATH=src PYTHONHASHSEED=0}\\
+\texttt{export RTC\_AUDIT\_RAW=\$PWD/data/raw}
+\item Audit tables and the saved credit basis (about 2.6 h with 12 workers):
+\texttt{python -m roomtocut.analysis.audit run --jobs 12 --cores 5-9}.
+\item Leave-out estimate: \texttt{python -m roomtocut.analysis.v4 loo\_est}, which writes
+\path{analysis/v4/loo_est.yaml} (five-year contrast $-0.18$, SE 1.88).
+\item The 24 chunks, one core each (about 4 min each):
+\texttt{for k in \$(seq 0 23); do python -m roomtocut.analysis.v4 loo --chunk \$k --chunks 24 --cores \$k; done}
+(or the launcher \texttt{analysis/v5/launch\_loo.py --cores ...}); each writes
+\path{data/interim/v4/loo/loo_chunk_k_of_24.pkl}.
+\item Final count: \texttt{python -m roomtocut.analysis.v4 loo\_summary --chunks 24}, then
+\texttt{(cd room\_to\_cut/paper \&\& python v5\_text.py)} for the table and macros.
+\end{enumerate}
+The other outputs come from \texttt{python -m roomtocut.analysis.v3 X} for X in
+\texttt{post fitted matched calib calib\_post anchored anchored\_post decay channels fiscal\_off wealth
+tools\_verify nk\_diag jst\_loo bridge post2 windows survival} (version 3), \texttt{python -m
+roomtocut.analysis.v4 robust --fam F --d X} for F in \texttt{rules nk frbus} and X in \texttt{0.418
+0.518 0.487 0.371}, then \texttt{summary} (version 4), \texttt{python -m roomtocut.analysis.v5 all}
+(version 5 checks), and \texttt{python} \path{room_to_cut/analysis/v6/launch.py} \texttt{--cores 0} followed
+by \texttt{python -m roomtocut.analysis.v6 X} for X in \texttt{misses zeroinv\_summary samedraw\_summary
+xmachine\_compare}, and the same launcher with \texttt{--tasks refit\_full} followed by \texttt{python -m
+roomtocut.analysis.v6 refit\_full\_summary} (version 6), and \texttt{python -m roomtocut.analysis.v7 X}
+for X in \texttt{refit\_fit within\_pair} (version 7, stored outputs only, seconds).\par\endgroup
+
+\paragraph{What the reproduction shows.} The author reproduced the frozen numbers on the original
+machine within the stated tolerance. An independent replication would also test the implementation and
+data choices.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Audit index by main-text table: where each table's numbers come from. Frozen: the frozen record
+(tag \texttt{prereg-v2}); corrected: the post-freeze audit's corrected accounting (deviations 1--2);
+post-freeze runs: logged before they ran. Paths under \texttt{room\_to\_cut/analysis/}.}\label{tab:auditindex}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Main-text table & Frozen inputs or record & Corrected accounting & Post-freeze runs and exact outputs \\
+\midrule
+\ref{M-tab:twocal} Two calibrations & grid, draws (\path{config/prereg.yaml}) & \path{audit/audit_results.yaml} (C4) & \path{v4/loo_summary.yaml}; MC SEs \path{v5/checks.yaml} \\
+\ref{M-tab:data} Inputs & \path{data/provenance.jsonl} (sha256) & -- & $\dtwo$ source \path{v4/d2000.yaml} \\
+\ref{M-tab:impl} Implementation & frozen code, \path{METHODS.md} & -- & -- \\
+\ref{M-tab:margins} Margins and rules & preregistration section 2 & -- & -- \\
+\ref{M-tab:h1} Investment proxy & \path{findings.yaml} (H1) & import shares \path{audit/import_shares_by_element.csv} & windows \path{v3/windows.yaml}; zero investment \path{v6/zeroinv_summary.yaml} \\
+\ref{M-tab:audit_c4} FRB/US by $w$, $d$ & -- & \path{audit/audit_results.yaml} (C4) & -- \\
+\ref{M-tab:h2} Room to cut & \path{findings.yaml} (H2; audit column) & \path{audit/audit_results.yaml} (C1, C2) & tools \path{v3/tools_verify.yaml}; misses and refits \path{v6/misses.yaml}, \path{v6/refit.yaml}, \path{v6/refit_full_summary.yaml}, \path{v7/refit_fit.yaml} \\
+\ref{M-tab:h3} Duration & \path{findings.yaml} (H3) & recovery \path{audit/audit_results.yaml} (C3) & decay \path{v3/decay.yaml}; within pair \path{v7/within_pair.yaml} \\
+\ref{M-tab:fiscal} Fiscal & \path{findings.yaml} (fiscal) & -- & rule off \path{exploratory/frbus_fiscal_rule_off.yaml}; matched \path{v3/fiscal_off.yaml} \\
+\ref{M-tab:jst} Historical test & \path{findings.yaml} (C) & -- & leave-out estimates \path{v3/jst_loo.yaml}, \path{v4/loo_est.yaml} \\
+\ref{M-tab:drawdown} Drawdown & -- & \path{v4/summary_corrected.yaml} & \path{v4/robust_*.yaml}, \path{v4/summary.yaml}; switches \path{v5/checks.yaml} \\
+\ref{M-tab:loo} Without 1928--30 & -- & -- & \path{v4/loo_*_of_24.yaml}, \path{v4/loo_summary.yaml} \\
+\ref{M-tab:prior} Prior work & published sources & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Scalar inputs.} Table~\ref{tab:scalars} lists them (from the frozen loaders; units as used).
+
+\begin{table}[ht]
+\centering\small
+\caption{Scalar inputs of the design.}\label{tab:scalars}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.2cm}X@{}}
+\toprule
+Input & Value & Units and source \\
+\midrule
+Starting rate $i_0$ & 3.875 & percent; target-range midpoint on 25 Oct 2026 (upper limit 4.00) \\
+Lower bound $i_{ELB}$ & 0.125 & percent \\
+$r^*$, both design cases & 1.0086 & percent; HLW one-sided, 2026Q2 (the two cases coincide) \\
+$W_0/Y$ & 2.273 & household equity over annual GDP, 2026Q2 (Z.1) \\
+2000--02 equity loss / 2000Q1 GDP & 0.610 & ratio (Z.1) \\
+$\bar d_{JST}$ & 0.466 & average historical equity drawdown \\
+2009--15 cumulative output gap & $-75.1$ & pp-quarters over the spell (CBO potential) \\
+2009--15 cumulative unemployment gap & 81.2 & pp-quarters (CBO noncyclical rate) \\
+Import share, input-output, 1995Q1 / 2000Q4 / 2022Q4 / 2026Q2 & 0.36 / 0.41 / 0.87 / 0.81 & share of final equipment use (1997 table for 1995; 2023 table carried to 2026) \\
+Import share, end-use, same quarters & 0.85 / 0.87 / 1.00 / 1.00 & capped at 1 \\
+Wealth MPC & 0.032 & per dollar per year; applied as a one-time total over four quarters \\
+BBB spread per pp of drawdown & 0.014 & pp of spread \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Which files feed which result.} Frozen results: \path{analysis/findings.yaml} and
+\path{findings_meta.json} (tag \texttt{prereg-v2}). Audit (deviations 1--2):
+\path{analysis/audit/reproduction.json} (exact comparison), \path{reproduction_tolerance.json} (the
+tolerance check: 19,652 numbers, 8,591 differing in the last digits, none outside the tolerance, no label
+or count differing), \path{audit_results.yaml} (C1--C5) and \path{import_shares_by_element.csv}; per-draw
+tables and paths in \path{data/interim/audit/} (not committed). Version 3 (deviation 3):
+\path{analysis/v3/*.yaml}, one file per run, with tables in \path{data/interim/v3/}. Exploratory
+diagnosis: \path{analysis/exploratory/}. The paper's frozen grid ($w \in \{0, 0.5, 1\}$, $d \le 0.468$)
+and its draws are its own; no draws prepared outside this paper enter any result here.
+
+%==================================================================================================
+\section{Post-freeze audit: full tables}\label{sec:auditfull}
+
+The audit first reproduced the frozen run within the deviation-2 tolerance (\supp{sec:repro}). The
+results below use equal cell weights and incorporate deviations 1 and 2.
+
+\paragraph{Three measures of room.} In all three approaches, the gross cut exceeds conventional room in
+exactly the scenarios whose constrained rate reaches the floor. The frozen net-cut measure misses 1,492
+binding cases under the rules, 1,737 in NK and 1,848 in FRB/US. Gross exceedance shares are therefore
+16\%, 15\% and 27\%, against frozen net shares of 9\%, 7\% and 18\%. A further 77\%, 76\% and 65\%
+retain at least half a point of room. All three fall below the 80\% ample-room threshold. With
+unconventional tools worth 3 pp, gross exceedance and simulated exhaustion again coincide, at 0.017,
+0.001 and 0.050 respectively.
+
+\begin{table}[ht]
+\centering\small
+\caption{Room measures and their cross-tabulation\dev. Shares over 21,600 scenarios per approach, equal
+cell weights; counts are scenarios.}\label{tab:audit_c1}
+\tabinput{tables/audit_c1.tex}
+\end{table}
+
+\paragraph{Assumed tool effectiveness.} At 1.5 pp, half Bernanke's figure, 6\% of rules scenarios
+exhaust total room, compared with 3\% in NK and 11\% in FRB/US. In the tabulated increments, the rules
+reach 5\% or less at 2 pp and NK at 1.25 pp. FRB/US reaches approximately 5\% at 3 pp. The finer
+threshold calculation in main-text Section~\ref{M-sec:h2} reports the distinction before rounding.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{\auToolsFigure}
+\caption{Share of scenarios whose gross cut exceeds the room, by the assumed effectiveness of new tools\dev.}\label{fig:audit_tools}
+\end{figure}
+
+\paragraph{Output, unemployment and purchases.} The median binding FRB/US scenario has a longest floor
+spell of about five quarters. From the bust, output takes a median 25 quarters to stay within half a
+point of its no-shock path (5th percentile 22, 95th percentile censored). At the horizon, 16\% remain
+outside the output band and 89\% remain outside the 0.25 pp unemployment band. Holding stocks and
+spreads at their stressed levels contributes to this persistence.
+
+Over 60 quarters the median cumulative output loss is 66.2 pp-quarters among binding scenarios and 47.4
+across all scenarios. For the binding group, the corresponding loss with the floor removed is 59.1. Under
+the default fiscal closure, purchases equal to 1\% of GDP add a median 2.0 pp-quarters over 20 quarters
+and $-0.7$ over 60 quarters in binding scenarios (Table~\ref{tab:audit_c3}).
+
+\begin{table}[ht]
+\centering\small
+\caption{FRB/US recovery times, losses over common horizons and absolute fiscal gains\dev. Medians with
+5th--95th and 2.5th--97.5th percentiles across scenarios.}\label{tab:audit_c3}
+\tabinput{tables/audit_c3.tex}
+\end{table}
+
+\paragraph{Measurement.} \auCFiveText
+
+\tabinput{tables/audit_supp.tex}
+
+\paragraph{Comparing import measures on matched draws.} The subset rows in the
+three subset tables above use different draws. The input-output, end-use and trade
+groups contain 62, 79 and 59 draw IDs (6,696, 8,532 and 6,372 combinations). Each ID brings its own
+historical loss path to every cell. The original comparison of 29\% binding for trade and 24\% for
+end-use therefore mixes two sources of variation.
+
+Version 6 runs each measure on the same 50 draws for FRB/US and all 200 draws for the rules. Of those
+first 50, the 11 originally assigned input-output give 33.8\% binding and the 25 assigned end-use give
+23.8\%. On the matched 50 draws the shares are 28.2\% and 26.9\% (paired difference 1.30 pp, SE 0.22).
+The three trade sets average 24.6\%. Across all five measures, FRB/US binds in 26.6\% at the intended
+weights, against 26.4\% for the same draws with their realized measures. Paired differences
+(draw-clustered SEs): trade minus end-use $-2.35$ pp (SE 0.30), input-output minus end-use +1.30 pp
+(0.22) and trade minus input-output $-3.65$ pp (0.36); the intended weights differ from the realized mix
+by +0.15 pp (0.25). Every rules difference is within 0.4 pp. So the realized-draw contrast of the audit
+subset tables (trade 29\% against end-use 24\%) comes mostly from the historical paths those draws
+happened to receive: on the same draws the trade sets bind less than end-use, not more.
+
+Holding the historical draw fixed changes the interpretation. The choice of import measure moves FRB/US
+binding by 1--4 pp. Replacing the realized mix with the intended weights changes the pooled result by
+less than its simulation error (Table~\ref{tab:samedraw}).
+
+\tabinput{tables/v6_supp_same.tex}
+
+%==================================================================================================
+\section{Further post-freeze checks of version 3}\label{sec:v3checks}
+
+The author logged each deviation-3 calculation before running it. Each varies one feature of the frozen
+specification while retaining the original inputs and draws, and none replaces a frozen number.
+
+\paragraph{Calibration of the historical term at grid magnitudes.} \auVthreeCalib
+
+\paragraph{Fitted add-factors.} \auVthreeFitted
+
+\paragraph{Which channels use up room?} On draws 0--49 from every cell (5,400 scenarios per run), 26\%
+reach the floor under the full design. In order of historical weight 0, 0.5 and 1, the shares are 0\%,
+23\% and 57\%. Removing the historical term reduces all three to zero. Removing the wealth channel gives
+16\% pooled and 0\%, 6\%, 43\% by weight. Removing the spread gives 22\% pooled and 0\%, 14\%, 51\% by
+weight. The historical term alone gives 13\% pooled and 0\%, 3\%, 36\% by weight.
+
+The explicit channels amplify the imposed historical loss. These comparisons cannot measure how much
+wealth or spread transmission the original historical contrast already contains. Estimating that overlap
+would require a jointly calibrated target with those effects removed.
+
+\paragraph{Shock persistence.} When the equity drawdown and BBB spread decay after the trough with an
+eight-quarter half-life, FRB/US binding falls from 27\% to 21\%. Median output recovery among binding
+cases falls from 25 to 22 quarters. Under persistent shocks, 941 of 5,790 binding cases are still outside
+the recovery band at the horizon. Under fading shocks, all 4,507 recover.
+
+All 4,507 cases that bind with fading shocks also bind with persistent shocks. A further 1,283 bind only
+when shocks persist. Restricting the comparison to the matched 4,507 (a version 7 statistic from stored
+outputs) leaves the two medians at 25 and 22. The median paired delay is three quarters (5th--95th
+percentiles 2--38, coding the 319 censored persistent-shock values at 60 as a lower bound). Persistent
+shocks delay recovery in 97.6\% of pairs and accelerate it in none.
+
+\paragraph{Inflation expectations.} The de-anchoring experiment both starts expectations 1 pp above
+target and allows them to move through learning. Starting equally high while holding expectations
+anchored raises cumulative loss by 21.3\% relative to the bound run (90\% band 5.9\%--46.3\%). Learning
+adds 11.1\% relative to that elevated, anchored starting point (2.7\%--22.9\%).
+
+\paragraph{Matched fiscal comparison.} \auVthreeFiscal
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/exploratory_frbus_fiscal_rule_off.pdf}
+\caption{EXPLORATORY: the FRB/US fiscal block with the debt-stabilizing tax rule switched off, against the
+frozen closure (moved from the main text). A diagnostic, not a financing plan.}\label{fig:fiscal}
+\end{figure}
+
+\paragraph{Timing of the wealth response.} The rules and the NK model apply the 3.2-cent MPC as a one-time
+response spread over four quarters. \citet{chodorowreich2021} report ``an MPC of 3.2 cents per year'', with
+local labor-market responses traced to ``two years after the shock'', so the frozen profile is at the low end
+of what the source implies. \auVthreeWealth{} FRB/US uses its own wealth channel.
+
+\paragraph{Grid weights and floor tolerance.} Reweighting the saved FRB/US scenarios moves the binding share
+from 0.27 to 0.12 with $w$ restricted to 0 and 0.5, to 0.19 with weights 0.5/0.3/0.2 on $w$ = 0/0.5/1, and to
+0.20 with those weights on the three drawdowns; dropping $R = 0.25$ leaves it at 0.27. Binding counts barely
+depend on the floor tolerance: 5,790 FRB/US scenarios at $10^{-8}$ and $10^{-6}$, 5,791 at $10^{-4}$ and 5,825 at
+$10^{-2}$ (NK: 3,201, 3,201, 3,202, 3,227).
+
+\paragraph{Monte Carlo structure.} The 21,600 scenarios per model are 108 cells crossed with 200 common draws.
+The realized import families are 31.0\% input-output, 39.5\% end-use and 29.5\% trade (62, 79 and 59 draws);
+reweighting to thirds moves FRB/US binding from 0.268 to 0.271. Between-cell variation accounts for 54\% of the
+variance of the FRB/US binding indicator. The draw-clustered errors are in \supp{sec:v5checks}.
+
+%==================================================================================================
+\section{Checks added for version 5}\label{sec:v5checks}
+
+Post-freeze, from stored outputs only (\path{roomtocut.analysis.v5}, \path{analysis/v5/checks.yaml}); no
+model was re-solved.
+
+\paragraph{Monte Carlo error near 80\%.} Each of the 200 draw IDs is reused in all 108 cells, so the 21,600
+scenarios are not independent. For each indicator we average over the cells within each draw ID (equal cell
+weights), take the SD across the 200 IDs and divide by $\sqrt{200}$; for differences between drawdowns we do
+the same on the per-ID paired change. Table~\ref{tab:mc80} gives the shares that sit near the 80\%
+convention. All four that the paper calls close calls lie within two errors of 80\%, so simulation precision
+does not decide them; the drawdown changes themselves are precise (paired SEs 0.1--0.35 pp,
+Table~\ref{tab:drawdowndetail}). These errors measure simulation precision given the distribution the
+historical coefficients are drawn from; the uncertainty in those coefficients themselves is a separate
+object, shown by the spread of the draws (the 90\% bands), by the historical test's intervals and by the
+leave-1928--30-out sensitivity, and it is far larger. The unrounded FRB/US room-to-spare share with 1 pp of tools at the frozen
+drawdown is 79.98\% (17,275 of 21,600); it first exceeds 80\% at 1.01 pp.
+
+\tabinput{tables/v5_supp_mc.tex}
+
+\paragraph{The signed investment impulse.} The code keeps the sign of the run-up (\supp{sec:spec}), so on the
+59 trade-code draws a ``reversal'' raises investment. Within those draws and the same cells, FRB/US binding is
+30.4\%, 29.4\%, 29.0\% and 28.0\% at $R$ = 0.25, 0.5, $\rho_{2001}$ and 1 (NK 17.1\% to 15.4\%; rules 19.0\% at every
+$R$): the demand-raising impulse lowers binding slightly, as it should. Flooring those run-ups at zero would
+remove that impulse; by linear extrapolation in $R$ (slope $-0.031$ per unit of $R$ in FRB/US) it would raise
+the trade draws' binding by about 2 pp at the grid's mean $R$ and pooled FRB/US binding by roughly 0.6 pp (NK
+0.4, rules 0). That extrapolation is replaced by the run of \supp{sec:v6checks}. The higher binding of the trade draws overall (about 29\% against 25\%
+for the other draws) comes from their historical coefficients, which differ by draw, not from the investment
+impulse.
+
+\paragraph{The quarter-60 recovery tail.} At the frozen calibration, 941 of the 5,790 binding FRB/US
+scenarios do not recover by quarter 60; all are in $\dtwo$ cells (644 at $w = 0.5$, 297 at $w = 1$), and their
+output gap in quarter 59 lies between $-0.541$ and $-0.500$ pp (median $-0.516$), against $-0.500$ to $-0.162$ for
+the binding scenarios that recover. The held drawdown and spread leave a lasting gap near the 0.5 pp
+threshold in the deepest cells, so the tail switches on and off with the drawdown (Table~\ref{tab:recoverytail}).
+
+%==================================================================================================
+\section{Runs and checks added for version 6}\label{sec:v6checks}
+
+Post-freeze, approved by the author and logged in the author's decision log (not in the repository) before they ran, with every
+result reported (\path{roomtocut.analysis.v6}, \path{analysis/v6/}). Every FRB/US run fixes the hash
+seed. The frozen labels and decision rule stand.
+
+\paragraph{Negative investment run-ups.} Setting the investment impulse to zero for the 59 trade-code
+draws removes the increase implied by a signed reversal. The check reruns those draws in every cell and
+uses the audit results for the rest. FRB/US binding rises from 5,790 to 5,921 of 21,600 combinations
+(26.8\% to 27.4\%, paired change +0.61 pp, draw-clustered SE 0.10). Within the 59 affected draws the
+share rises from 29.2\% to 31.3\%. All 131 switches are into binding. NK rises from 14.8\% to 15.3\%, and
+the rules stay at 16.0\%.
+
+Table~\ref{tab:zeroinv} gives the frozen room labels at both zero and 3 pp of tools. Each model retains
+its label, and the common no-tools label remains \lab{traditions disagree}. One duration label changes,
+correcting the version 5 extrapolation. For the rules, the 5th percentile of the spell difference rises
+from $-1$ to $+1$ quarter, moving the label from \lab{inconclusive} to \lab{longer detected}. The common
+duration label holds. The check did not rerun the constraint or fiscal experiments.
+
+\tabinput{tables/v6_supp_zero.tex}
+
+\paragraph{The same draws under every import measure.} Table~\ref{tab:samedraw} compares the five import
+measures using the same draw IDs, 0--49 for FRB/US and all 200 for the rules. The original subgroups
+appear alongside the matched estimates.
+
+\paragraph{Signed fit misses and a refit near the floor.} The nonlinear FRB/US response misses the
+historical target almost always in the direction of more loss (Table~\ref{tab:misses}): \vsixMissText{}
+Refitting the add-factor of the 10 binding combinations closest to the floor and the 10 nonbinding ones
+closest to it (four quasi-Newton steps $a \leftarrow a + M^{-1}(\text{target} - \text{realized})$ on the
+no-bound run, then the bound run), \vsixRefitText{}
+
+\tabinput{tables/v6_supp_misses.tex}
+
+\paragraph{Full nonlinear refit.} On 25 November 2026 the author approved a refit of all 14,400
+positive-weight combinations, logged before it ran (in the author's decision log). Each started from the
+audit's no-bound path and the version 3 add-factor. Four quasi-Newton steps updated each path. The
+refitted rows entered the audit table at the original cell weights. All runs completed.
+
+Conventional binding fell from 26.8\% to 23.9\% of 21,600 combinations. Of the 5,790 previously binding
+cases, 636 ceased to bind and none started. The ample-room share rose from 65.0\% to 67.2\%, and its
+frozen counterpart from 75.3\% to 78.6\%, still below 80\%. Gross cuts fell by a median 0.12 pp
+(5th--95th percentiles of the signed change $-1.18$ to $-0.006$). An earlier extrapolation from 20
+borderline cases, made after that check and without advance logging, had put binding at 24.1\% and the
+frozen ample-room statistic at 78.4\%. Table~\ref{tab:refitfull} gives the full refit.
+
+\emph{Accuracy} (version 7, from stored outputs). Across the four updates, the median largest annual miss
+fell from 0.191 pp to 0.037, 0.0068, 0.0013 and 0.0002 pp. The 95th percentile fell from 1.818 to 0.219
+pp. The final 99th percentile was 1.29 pp and the maximum fell from 5.79 to 5.25. Before counting misses,
+the author specified a tolerance of \vsevenTol{} pp. With an output coefficient of at most one in the
+rules, an error that large can move the prescribed rate by at most one fifth of the 0.5 pp practical
+margin.
+
+The number exceeding tolerance fell from 9,627 to \vsevenAboveN{} (\vsevenAboveShare\% of refitted cases).
+All \vsevenAboveN{} were among the 5,154 still binding. A subsequent breakdown found excessive loss in year
+four for 643 cases and year five for 452, across 24 cells. Their median largest miss was 0.30 pp. Their
+gross cuts exceeded the floor by at least 1.47 pp (median 2.90). Residual error points toward excess
+binding, although these cases are well beyond the floor. The original sizing thus raises pooled binding
+by about 3 pp and leaves the corrected label intermediate. The refit is a sensitivity: the frozen numbers
+and labels stand. The refit uses the original historical sample. Duration, constraint effects, fiscal
+outcomes, binding with tools and the calibration excluding 1928--30 were outside its scope.
+
+\tabinput{tables/v6_supp_refit.tex}
+
+\paragraph{Cross-machine check.} With the hash seed fixed, machine-B and machine-A produced identical
+columns and stored paths for cell 89, draw 67 and cell 5, draw 16 (the binding case closest to the
+floor). Each ran without a floor, with the floor and with 3 pp of tools. All six runs matched the audit
+within $4\times10^{-11}$, including binding status and spell length.
+
+%==================================================================================================
+\section{Pretest-dependent findings}\label{sec:pretests}
+
+Classified after the run under a fixed rule on pretests; no label changes.
+\begin{itemize}
+\item \emph{NK convergence filter}. Failed runs (all in the de-anchoring learning runs) are
+dropped; the other branch is infeasible. Only the NK de-anchoring difference band depends on it:
+unclassified. Excluding whole scenarios with a failed run moves the NK duration band from
+\ci{$-24$}{$-8$} to \ci{$-27$}{$-23$}: it matters for that band, which is outside the model's credible
+domain anyway.
+\item \emph{Import-table fallback.} The input-output tables start in 1997, so that measure's 1990s
+trend uses the end-use variant; it affects only $D^T$: unclassified.
+\item The historical projection uses lag-augmented local projections, with no unit-root pretest.
+\end{itemize}
+
+%==================================================================================================
+\section{Further comparisons with prior work}\label{sec:priorfull}
+
+Comparisons beyond the paper's table. Where estimands differ, the comparison is conceptual.
+\begin{itemize}
+\item BEA gross IT investment (Krugman's source): a 1.06 pp fall after 2000. Our net $B$ is 0.55--0.95
+by measure; gross and net differ by construction.
+\item \citet{doms2004}, \citet{soto2026}, \citet{rubinton2026}, \citet{wachter2026}: growth
+contributions or worldwide gross levels; conceptual only.
+\item \citet{jst2015} single paths (percent of real GDP per capita at five years; their Table 5 is the
+specification without controls, their Table 6 adds controls, as ours does): high-credit $-3.54$ (Table 5) and
+$-3.62$ (Table 6); our $\gamma^{Hi}$ is $-2.31$ \ci{$-4.29$}{$-0.30$}, and both lie inside. Low-credit: our
+$\gamma^{Lo}$ is $+1.62$ \ci{$-1.24$}{4.57}. Their $-1.25$ (Table 5) lies 0.01 below our lower edge; their
+$-2.34$ (Table 6, the closer specification) lies 1.10 below it. These are single-path coefficients, not the
+high-minus-low contrast fed to the grid ($-3.58\%$ total contrast; $-3.88\%$ \ci{$-7.25$}{$-0.38$} for
+$\gamma^{Hi}-\gamma^{Lo}$, $p = 0.105$). Setting a published point estimate against our interval is a
+descriptive check, not a formal test of equality.
+\item Interaction against interaction (Figure~\ref{fig:jst}). JST's published year-5 contrasts are
+$\gamma^{Hi}-\gamma^{Lo}$ contrasts, so they are compared only with our $\gamma^{Hi}-\gamma^{Lo}$
+($-3.88\%$); the total contrast ($-3.58\%$) stays the simulation input and has no published counterpart.
+Sources and transformation of the two dashed lines: \citet{jst2015} Table 5 (no controls), equity
+coefficients at year 5 of $-3.60$ (high credit) and $-1.26$ (low credit) in 100 $\times$ log GDP per
+capita, printed contrast $-2.34$; Table 6 (controls), $-3.69$ and $-2.37$, printed contrast $-1.32$ (as
+quoted in the preregistration, section 9). Each printed contrast is converted as $100[\exp(b/100)-1]$ and
+rounded to two decimals: $-2.31\%$ (Table 5) and $-1.31\%$ (Table 6). The single coefficients convert to
+$-3.54\%$ and $-1.25\%$ (Table 5) and $-3.62\%$ and $-2.34\%$ (Table 6). Their difference, $-1.28$, is not
+$-1.31$ because the conversion is nonlinear: $-1.31\%$ is the gap of high-credit relative to low-credit
+GDP, while $-3.62 - (-2.34)$ differences two percent gaps measured against no bubble. The source and
+its precision play no part ($-3.69 + 2.37 = -1.32$ exactly as printed). The matching comparison for the
+Table 6 contrast is our interaction, $-3.88\%$; our total contrast, $-3.58\%$, also includes the high-credit
+main effect $\beta$ and so has no published counterpart. Source: \citet{jst2015}, NBER Working Paper 21486,
+Table 6 (doi.org/10.3386/w21486); their coefficients are in 100 $\times$ log points and are converted to
+percent here.
+\item Shared historical shocks. At five years the peak-year and Driscoll--Kraay standard errors are
+2.37 and 2.67, compared with 1.79 under country clustering. A sensitivity analysis would need a joint
+covariance for all ten coefficients that retains common global shocks across horizons; it was not run. A
+single larger standard error leaves the direction of the change in binding undetermined. Version 7 uses
+stored outputs only.
+\item Four uncertainty objects, each with its own purpose: the restricted wild cluster bootstrap $p$ is the
+preregistered test of the five-year total contrast; its 90\% bootstrap-$t$ interval (gray in
+Figure~\ref{fig:jst}) is the frozen interval for that test; the $t(15)$ intervals from the stored SE (blue)
+display 50\%, 90\% and 95\% ranges; the normal joint draws from $N(\hat\theta, \hat V)$ feed the grid and are
+not an interval. None is substituted for another.
+\item Unconditional time at the floor is a different quantity from the share of designed busts that ever
+reach it: \citet{kiley2017} (bound up to 40\% of the time) and \citet{chung2025} (15--30\% of quarters) report
+the former; our 27\% is the latter, for a stated set of busts.
+\item \citet{reifschneider2016}: room about 3 pp with a longer-run rate near 3\%; our neutral room
+2.88 pp (one value).
+\item \citet{chung2019}: a 20--50\% probability of reaching the bound within a decade, an unconditional
+probability; conceptual only.
+\item \citet{ramey2018}: multipliers up to 1.5 at the bound; FRB/US 0.69.
+\item \citet{eggertsson2019}: natural rate $-1.5\%$ to $-2\%$; the NK implied natural rate was not
+recorded.
+\item \citet{romer2018}: cross-country outcomes after distress; conceptual.
+\item \citet{imf2026weo}: US equities $-20\%$ in its market-correction scenario and US GDP $-0.8\%$
+from the AI-investment layer alone; a level deviation, not a room measure.
+\item Greenbooks of November 1999 and January 2000 \citep{frb1999greenbook}: FRB/US equity-decline
+scenarios far from the bound; older model vintage.
+\item \citet{gust2017} (abstract): the bound ``accounted for about 30 percent'' of the 2009
+contraction; our FRB/US bound cost is a small part of the gap (different episode and model).
+\item \citet{sims2021} and \citet{kiley2018} (abstract): new tools can offset much of the bound;
+consistent in direction with the with-tools result, which assumes full equivalence.
+\item \citet{fiori2026}: about 90\% of high-tech equipment from abroad, a gross import share for
+high-tech sectors; the import shares by measure are in the audit outputs for comparison.
+\item \citet{ghosh2013} (abstract), \citet{lim2026} (abstract): fiscal space as a distance to a debt
+limit; capacity disinflation from automation at the bound. Not modeled here.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/jst_contrast.pdf}
+\caption{Equity busts after high- versus low-credit booms: the gap in real GDP per capita (percent) $h$
+years after the peak (moved from the main text). Blue: 50\%, 90\% and 95\% intervals from the stored SE
+with $t(15)$; gray: the stored 90\% wild cluster bootstrap-$t$ interval; dashed, on the
+$\gamma^{Hi}-\gamma^{Lo}$ panel only: JST's published five-year interaction contrasts, $-2.31\%$ (their Table 5)
+and $-1.31\%$ (Table 6), converted from 100 $\times$ log as $100[\exp(b/100)-1]$.}\label{fig:jst}
+\end{figure}
+
+%==================================================================================================
+\section{The drawdown: source and robustness}\label{sec:drawdownfull}
+
+\emph{Source (post-freeze, author decision 23 November 2026).} The S\&P 500 monthly averages of daily
+closes in Table B-95 of the 2002 Economic Report of the President (months of 2000--01) and the 2004
+edition (2002--03), divided by CPI-U (all items, US city average, NSA, FRED CPIAUCNS), give a real peak
+in August 2000 (1,485.46 / 172.8) and a trough in February 2003 (837.62 / 183.1): a fall of
+$1 - (837.62/183.1)/(1485.46/172.8) = 46.7841\%$. The stored runs use 46.822\% (configuration value 0.468216),
+computed before the run from Shiller's file with the same months and rule, and were not repeated. The difference,
+0.037 pp of drawdown, would move the BBB input by about 0.053 bp. Code: \texttt{roomtocut.measure.d2000}; raw files are listed
+with sha256 in \path{data/provenance.jsonl} (sources \path{erp_b95_sp500}, \path{fred_d2000}, \path{sec_sp500_month_end}).
+
+\emph{Robustness values.} Month-end S\&P 500 closes, from a 2004 prospectus supplement filed with the
+SEC \citep{ubs2004}, deflated the same way: August 2000 (1,517.68) to September 2002 (815.28), 48.71\%;
+the filing's table ends in November 2003, and December 2003 closed far above the trough. The OECD
+share-price index for the United States (FRED series SPASTT01USM661N):
+65.96814 in August 2000 and 44.24553 in March 2003, with CPI-U (NSA) of 172.8 and 184.2 in those months, so
+the real fall is $1 - (44.24553/184.2)/(65.96814/172.8) = 37.08\%$. Results are in main-text
+Table~\ref{M-tab:drawdown}, which prints at each value the frozen labels, the frozen common room label and
+which clause of the original decision rule fires, each value being a post-freeze input evaluated under the
+original rule. Table~\ref{tab:drawdowndetail} gives the cell switches by both definitions of a binding cell,
+the matched-pair gains and losses and the Monte Carlo errors; Table~\ref{tab:recoverytail} gives the FRB/US
+recovery tail with its denominators.
+
+\tabinput{tables/v5_supp_drawdown.tex}
+\tabinput{tables/v6_supp_recovery.tex}
+
+\emph{Model by model.} Rules: no cell changes status at any value; binding 13.0--17.4\%; frozen label
+\lab{room suffices} throughout. NK: no cell changes status within $\pm5$ pp; at 37.1\% 12 cells stop binding
+(611 scenarios); frozen label \lab{room suffices} throughout. FRB/US: 4 to 8 cells change status (at least
+half of draws), always in the direction of the drawdown; frozen label \lab{split} except at 37.1\% (\lab{room
+suffices}, $P_{room} = 80.75\%$, $\Pnet = 13.6\%$).
+
+\emph{Other pooled rule results.} With 3 pp of tools the rules' room-sufficiency share is 99.1\% as
+frozen and 98.3--99.7\% under the four values. Of the rules' central-draw sensitivities, the lasting
+wealth flow keeps its \lab{split} label (median net cut 3.41 pp frozen; 3.02--3.77 pp) and the MPC
+gradient by wealth group keeps \lab{room suffices} (1.56 pp; 1.45--1.56 pp). The NK and FRB/US
+re-runs (36 cells $\times$ 200 draws per value, about 22 core-hours) ran on a second machine with the
+same code and environment; a reproduction check there at the frozen $\dtwo$ matched the audit table
+exactly (NK). Further FRB/US results: the lower end of the de-anchoring band runs from $+6.7\%$
+(at 51.8\%) to $+12.6\%$ (at 37.1\%), against $+8.7\%$ frozen, and its upper end stays $+79.9\%$; the
+lower end of the term-premium band runs from $+16.4\%$ to $+20.9\%$ ($+18.0\%$ frozen); the share of binding scenarios not recovered within 60 quarters is
+0\%, 32\%, 24\% and 0\% at 41.8, 51.8, 48.7 and 37.1\% (16\% frozen); binding at $w = 0.5$ is 18\%,
+29\%, 26\% and 14\% (24\% frozen). Corrected room-to-spare shares with 2 and 3 pp of tools are in
+\texttt{analysis/v4/summary\_corrected.yaml}.
+
+\section{Errata and paper-text notes}\label{sec:errata}
+
+The errata file (\path{preregistration/errata/room_to_cut.md}) corrects five prior-art details in
+the frozen text; none changes the design or a result. E1--E2: the FEDS Note is Soto, Thieu and Allen
+(2026), and its numbers are growth contributions. E3: the BIS wording is that capex is ``outpacing
+earnings and the free cash flow \ldots{} leading some to issue debt'' \citep{bis2026}. E4: Wachter and
+Wachter's 2025 capex is \$404bn (2022 dollars) in the October 2026 revision. E5: the 2026 release dates
+of the Holston--Laubach--Williams estimates; the frozen vintage is unaffected. Version 2 of the
+manuscript renames the frozen ``P\_bind'' the net-cut exceedance share and corrects version 1's
+statements that equated it with binding.
+
+%==================================================================================================
+\section{What the frozen run did not record}\label{sec:notrecorded}
+
+Not stored by the frozen run: dollar amounts; 95\% bands for the room, duration and constraint results;
+bands for the structures measures, $B$, $A_{AI}$ and $A_{90}$; the separate values of $i_0$, $r^*$,
+$W_0/Y$ and the 2009--15 cumulative gaps; per-draw results; import shares by measure and year; the NK
+implied natural rate. Of these, the audit (deviations 1 and 2) rebuilt the per-draw results, paths, inputs,
+import shares, failures and the separate scalar inputs, and reports 95\% bands for its own quantities. Still
+omitted: the frozen 95\% bands (the audit does not change frozen summaries), bands for the structures
+measures, and the NK implied natural rate. Rebuilt quantities support the corrected room, recovery and
+Monte Carlo results; omitted ones support nothing in the paper.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

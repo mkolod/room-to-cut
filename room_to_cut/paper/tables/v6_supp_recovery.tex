@@ -1,0 +1,24 @@
+% written by v6_text.py
+\begin{table}[ht]
+\centering\scriptsize
+\caption{FRB/US at the five drawdowns: binding, room to spare and the recovery tail, with the binding combinations behind each share and the output gap of the censored cases.}\label{tab:recoverytail}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Drawdown, \% & Binds, \% & Spare, \% & Binding & Censored & Share, \% & Median recovery & Censored: gap in \\
+ & & (0 pp tools) & combinations & at quarter 59 & & (quarters) & quarter 59, pp, median [range] \\
+\midrule
+46.8 (frozen) & 26.8 & 65.0 & 5,790 & 941 & 16 & 25 & $-$0.516 [$-$0.541, $-$0.500] \\
+41.8 ($-5$ pp) & 24.4 & 67.1 & 5,269 & 0 & 0 & 24 & not stored \\
+51.8 ($+5$ pp) & 28.7 & 63.4 & 6,201 & 1,981 & 32 & 27 & not stored \\
+48.7 (month-end) & 27.6 & 64.3 & 5,968 & 1,435 & 24 & 26 & not stored \\
+37.1 (OECD index) & 21.4 & 69.6 & 4,633 & 0 & 0 & 24 & not stored \\
+\addlinespace
+46.8, shocks decaying$^a$ & 20.9 & -- & 4,507 & 0 & 0 & 22 & none censored \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Recovery: the first quarter from which the output gap stays within 0.5 pp of its no-shock path through the final simulated quarter (59); a run outside the band in quarter 59 is censored. The share is over binding combinations, a population that changes with the drawdown, so counts are given beside it. The censored gaps sit just beyond the $-0.500$ cutoff (by 0.016 pp at the median), which is why the share switches on and off with the drawdown. At the frozen calibration every censored combination is in a $\dtwo$ cell (644 at $w = 0.5$, 297 at $w = 1$). The paths of the robustness runs were not stored. $^a$Frozen drawdown with the equity drawdown and spread decaying after the trough (half-life 8 quarters), every combination (version 3).
+\end{minipage}
+\end{table}

@@ -1,0 +1,1352 @@
+label: POST-FREEZE deviation 1 (audit); the frozen findings.yaml is the primary record
+room_conventional: 3.75
+recovery_thresholds:
+  gap_pp: -0.5
+  u_gap_pp: 0.25
+rules:
+  C1:
+    n_pairs: 21600
+    net_exceedance_share: 0.09078703703703705
+    gross_exceedance_share: 0.15986111111111112
+    gross_equals_net_vs_room_minus_C0: true
+    simulated_binding_share: 0.15986111111111112
+    corrected_G_band:
+      lo: -2.5635031551696956
+      hi: 1.8398023415983973
+      median: -1.703837198037589
+      share_pos: 0.15986111111111115
+      share_neg: 0.840138888888889
+    corrected_room_suffices_share: 0.7705092592592594
+    crosstab_pairs:
+    - net_exceeds: false
+      gross_exceeds: false
+      binds: false
+      pairs: 18147
+    - net_exceeds: false
+      gross_exceeds: true
+      binds: true
+      pairs: 1492
+    - net_exceeds: true
+      gross_exceeds: true
+      binds: true
+      pairs: 1961
+    cells:
+      n: 108
+      median_net_cut_exceeds_room: 0
+      median_gross_cut_exceeds_room: 24
+      majority_of_draws_bind: 24
+      any_draw_binds: 60
+      median_of_cell_median_C: 1.568447044742122
+      pooled_weighted_median_C: 1.1798616068160612
+  C1_tools3:
+    n_pairs: 21600
+    net_exceedance_share: 0.004444444444444445
+    gross_exceedance_share: 0.01666666666666667
+    gross_equals_net_vs_room_minus_C0: true
+    simulated_binding_share: 0.01666666666666667
+    corrected_G_band:
+      lo: -5.563503155169696
+      hi: -1.1601976584016027
+      median: -4.703837198037589
+      share_pos: 0.01666666666666667
+      share_neg: 0.9833333333333334
+    corrected_room_suffices_share: 0.9744444444444446
+    crosstab_pairs:
+    - net_exceeds: false
+      gross_exceeds: false
+      binds: false
+      pairs: 21240
+    - net_exceeds: false
+      gross_exceeds: true
+      binds: true
+      pairs: 264
+    - net_exceeds: true
+      gross_exceeds: true
+      binds: true
+      pairs: 96
+    cells:
+      n: 108
+      median_net_cut_exceeds_room: 0
+      median_gross_cut_exceeds_room: 0
+      majority_of_draws_bind: 0
+      any_draw_binds: 24
+      median_of_cell_median_C: 1.568447044742122
+      pooled_weighted_median_C: 1.1798616068160612
+  C2:
+  - tools_pp: 0.0
+    room: 3.75
+    gross_exceedance_share: 0.15986111111111112
+    room_suffices_share: 0.7705092592592594
+    G_median: -1.703837198037589
+  - tools_pp: 0.25
+    room: 4.0
+    gross_exceedance_share: 0.13439814814814818
+    room_suffices_share: 0.8100925925925926
+    G_median: -1.953837198037589
+  - tools_pp: 0.5
+    room: 4.25
+    gross_exceedance_share: 0.11462962962962966
+    room_suffices_share: 0.8401388888888891
+    G_median: -2.203837198037589
+  - tools_pp: 0.75
+    room: 4.5
+    gross_exceedance_share: 0.0987962962962963
+    room_suffices_share: 0.8656018518518521
+    G_median: -2.453837198037589
+  - tools_pp: 1.0
+    room: 4.75
+    gross_exceedance_share: 0.08611111111111114
+    room_suffices_share: 0.8853703703703707
+    G_median: -2.703837198037589
+  - tools_pp: 1.25
+    room: 5.0
+    gross_exceedance_share: 0.07277777777777777
+    room_suffices_share: 0.901203703703704
+    G_median: -2.953837198037589
+  - tools_pp: 1.5
+    room: 5.25
+    gross_exceedance_share: 0.058981481481481496
+    room_suffices_share: 0.9138888888888892
+    G_median: -3.203837198037589
+  - tools_pp: 1.75
+    room: 5.5
+    gross_exceedance_share: 0.052777777777777785
+    room_suffices_share: 0.9272222222222224
+    G_median: -3.453837198037589
+  - tools_pp: 2.0
+    room: 5.75
+    gross_exceedance_share: 0.04347222222222224
+    room_suffices_share: 0.9410185185185187
+    G_median: -3.703837198037589
+  - tools_pp: 2.25
+    room: 6.0
+    gross_exceedance_share: 0.03166666666666667
+    room_suffices_share: 0.9472222222222223
+    G_median: -3.953837198037589
+  - tools_pp: 2.5
+    room: 6.25
+    gross_exceedance_share: 0.02555555555555556
+    room_suffices_share: 0.9565277777777779
+    G_median: -4.203837198037589
+  - tools_pp: 2.75
+    room: 6.5
+    gross_exceedance_share: 0.020000000000000004
+    room_suffices_share: 0.9683333333333335
+    G_median: -4.453837198037589
+  - tools_pp: 3.0
+    room: 6.75
+    gross_exceedance_share: 0.01666666666666667
+    room_suffices_share: 0.9744444444444446
+    G_median: -4.703837198037589
+  C3:
+    note: rules have no output feedback; not applicable
+  C4_C5:
+    all:
+      pairs: 21600
+      cells: 108
+      simulated_binding_share: 0.15986111111111112
+      gross_exceedance_share: 0.15986111111111112
+      net_exceedance_share: 0.09078703703703705
+      C_gross_median: 2.046162801962411
+    by_w:
+      '0.0':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.5990008970871203
+      '0.5':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.05374999999999999
+        gross_exceedance_share: 0.05374999999999999
+        net_exceedance_share: 0.005000000000000001
+        C_gross_median: 2.1984680800768044
+      '1.0':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.4258333333333333
+        gross_exceedance_share: 0.4258333333333333
+        net_exceedance_share: 0.2673611111111111
+        C_gross_median: 3.414821298005297
+    by_d_label:
+      '0.2':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.01333333333333333
+        gross_exceedance_share: 0.01333333333333333
+        net_exceedance_share: 0.0
+        C_gross_median: 1.5942630225952712
+      '0.4':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.19916666666666663
+        gross_exceedance_share: 0.19916666666666663
+        net_exceedance_share: 0.10874999999999997
+        C_gross_median: 2.2855665050711815
+      d2000:
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.2670833333333333
+        gross_exceedance_share: 0.2670833333333333
+        net_exceedance_share: 0.1636111111111111
+        C_gross_median: 2.5276170375942164
+    by_R_label:
+      '0.25':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.15944444444444447
+        gross_exceedance_share: 0.15944444444444447
+        net_exceedance_share: 0.09092592592592595
+        C_gross_median: 1.9822535814515112
+      '0.5':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.15962962962962962
+        gross_exceedance_share: 0.15962962962962962
+        net_exceedance_share: 0.09055555555555558
+        C_gross_median: 2.0282049119144387
+      '1.0':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.1601851851851852
+        gross_exceedance_share: 0.1601851851851852
+        net_exceedance_share: 0.09092592592592595
+        C_gross_median: 2.0689413900594165
+      rho2001:
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.1601851851851852
+        gross_exceedance_share: 0.1601851851851852
+        net_exceedance_share: 0.09074074074074077
+        C_gross_median: 2.078336730338605
+    by_speed:
+      '4':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.15888888888888889
+        gross_exceedance_share: 0.15888888888888889
+        net_exceedance_share: 0.09055555555555556
+        C_gross_median: 2.0592473930942408
+      '8':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.15944444444444444
+        gross_exceedance_share: 0.15944444444444444
+        net_exceedance_share: 0.09069444444444444
+        C_gross_median: 2.0541123541256177
+      '12':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.16125
+        gross_exceedance_share: 0.16125
+        net_exceedance_share: 0.09111111111111109
+        C_gross_median: 2.0200027023975244
+    without_d2000_cells:
+      pairs: 14400
+      cells: 72
+      simulated_binding_share: 0.10625
+      gross_exceedance_share: 0.10625
+      net_exceedance_share: 0.054374999999999986
+      C_gross_median: 1.892239062861642
+    by_measurement:
+      io:
+        pairs: 6696
+        cells: 108
+        simulated_binding_share: 0.16741338112305856
+        gross_exceedance_share: 0.16741338112305856
+        net_exceedance_share: 0.09707287933094384
+        C_gross_median: 2.1197682883430042
+      enduse:
+        pairs: 8532
+        cells: 108
+        simulated_binding_share: 0.13127051101734646
+        gross_exceedance_share: 0.13127051101734646
+        net_exceedance_share: 0.07044069385841538
+        C_gross_median: 1.9588445468135134
+      io_and_enduse:
+        pairs: 15228
+        cells: 108
+        simulated_binding_share: 0.1471631205673759
+        gross_exceedance_share: 0.1471631205673759
+        net_exceedance_share: 0.08215130023640664
+        C_gross_median: 2.0282049119144387
+      hs:
+        pairs: 6372
+        cells: 108
+        simulated_binding_share: 0.19020715630885118
+        gross_exceedance_share: 0.19020715630885118
+        net_exceedance_share: 0.11142498430634022
+        C_gross_median: 2.1251551317206228
+    by_w_and_d:
+      w=0, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.2132702695783681
+      w=0, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.6772045115337644
+      w=0, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.8383073216180148
+      w=0.5, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.680413898074899
+      w=0.5, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.039999999999999994
+        gross_exceedance_share: 0.039999999999999994
+        net_exceedance_share: 0.0
+        C_gross_median: 2.4552260890986735
+      w=0.5, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.12125000000000001
+        gross_exceedance_share: 0.12125000000000001
+        net_exceedance_share: 0.015000000000000001
+        C_gross_median: 2.7172809397657987
+      w=1, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.039999999999999994
+        gross_exceedance_share: 0.039999999999999994
+        net_exceedance_share: 0.0
+        C_gross_median: 2.4374883026134024
+      w=1, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.5574999999999999
+        gross_exceedance_share: 0.5574999999999999
+        net_exceedance_share: 0.32624999999999993
+        C_gross_median: 4.008391352411129
+      w=1, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.6799999999999998
+        gross_exceedance_share: 0.6799999999999998
+        net_exceedance_share: 0.47583333333333333
+        C_gross_median: 4.544380273084355
+nk:
+  C1:
+    n_pairs: 21600
+    net_exceedance_share: 0.06777777777777778
+    gross_exceedance_share: 0.14819444444444443
+    gross_equals_net_vs_room_minus_C0: true
+    simulated_binding_share: 0.14819444444444443
+    corrected_G_band:
+      lo: -2.1759458424636757
+      hi: 1.0931389882581402
+      median: -1.1091978691581124
+      share_pos: 0.1481944444444445
+      share_neg: 0.8518055555555556
+    corrected_room_suffices_share: 0.7593055555555557
+    crosstab_pairs:
+    - net_exceeds: false
+      gross_exceeds: false
+      binds: false
+      pairs: 18399
+    - net_exceeds: false
+      gross_exceeds: true
+      binds: true
+      pairs: 1737
+    - net_exceeds: true
+      gross_exceeds: true
+      binds: true
+      pairs: 1464
+    cells:
+      n: 108
+      median_net_cut_exceeds_room: 0
+      median_gross_cut_exceeds_room: 16
+      majority_of_draws_bind: 20
+      any_draw_binds: 48
+      median_of_cell_median_C: 1.820473329587972
+      pooled_weighted_median_C: 1.774450489345919
+  C1_tools3:
+    n_pairs: 21600
+    net_exceedance_share: 0.0
+    gross_exceedance_share: 0.0011574074074074078
+    gross_equals_net_vs_room_minus_C0: true
+    simulated_binding_share: 0.0011574074074074078
+    corrected_G_band:
+      lo: -5.175945842463676
+      hi: -1.9068610117418598
+      median: -4.109197869158113
+      share_pos: 0.0011574074074074076
+      share_neg: 0.9988425925925927
+    corrected_room_suffices_share: 0.994351851851852
+    crosstab_pairs:
+    - net_exceeds: false
+      gross_exceeds: false
+      binds: false
+      pairs: 21575
+    - net_exceeds: false
+      gross_exceeds: true
+      binds: true
+      pairs: 25
+    cells:
+      n: 108
+      median_net_cut_exceeds_room: 0
+      median_gross_cut_exceeds_room: 0
+      majority_of_draws_bind: 0
+      any_draw_binds: 12
+      median_of_cell_median_C: 1.820473329587972
+      pooled_weighted_median_C: 1.774450489345919
+  C2:
+  - tools_pp: 0.0
+    room: 3.75
+    gross_exceedance_share: 0.14819444444444443
+    room_suffices_share: 0.7593055555555557
+    G_median: -1.1091978691581124
+  - tools_pp: 0.25
+    room: 4.0
+    gross_exceedance_share: 0.11833333333333336
+    room_suffices_share: 0.8115740740740742
+    G_median: -1.3591978691581124
+  - tools_pp: 0.5
+    room: 4.25
+    gross_exceedance_share: 0.0926851851851852
+    room_suffices_share: 0.8518055555555558
+    G_median: -1.6091978691581124
+  - tools_pp: 0.75
+    room: 4.5
+    gross_exceedance_share: 0.07407407407407408
+    room_suffices_share: 0.8816666666666669
+    G_median: -1.8591978691581124
+  - tools_pp: 1.0
+    room: 4.75
+    gross_exceedance_share: 0.05708333333333335
+    room_suffices_share: 0.9073148148148151
+    G_median: -2.109197869158112
+  - tools_pp: 1.25
+    room: 5.0
+    gross_exceedance_share: 0.042731481481481495
+    room_suffices_share: 0.9259259259259262
+    G_median: -2.359197869158112
+  - tools_pp: 1.5
+    room: 5.25
+    gross_exceedance_share: 0.031018518518518525
+    room_suffices_share: 0.9429166666666668
+    G_median: -2.609197869158112
+  - tools_pp: 1.75
+    room: 5.5
+    gross_exceedance_share: 0.02166666666666667
+    room_suffices_share: 0.9572685185185187
+    G_median: -2.859197869158112
+  - tools_pp: 2.0
+    room: 5.75
+    gross_exceedance_share: 0.015231481481481486
+    room_suffices_share: 0.9689814814814816
+    G_median: -3.109197869158112
+  - tools_pp: 2.25
+    room: 6.0
+    gross_exceedance_share: 0.008472222222222223
+    room_suffices_share: 0.9783333333333333
+    G_median: -3.359197869158112
+  - tools_pp: 2.5
+    room: 6.25
+    gross_exceedance_share: 0.0056481481481481495
+    room_suffices_share: 0.9847685185185187
+    G_median: -3.609197869158112
+  - tools_pp: 2.75
+    room: 6.5
+    gross_exceedance_share: 0.0039814814814814825
+    room_suffices_share: 0.991527777777778
+    G_median: -3.859197869158112
+  - tools_pp: 3.0
+    room: 6.75
+    gross_exceedance_share: 0.0011574074074074078
+    room_suffices_share: 0.994351851851852
+    G_median: -4.109197869158113
+  C3:
+    all_pairs:
+      n: 21600
+      aud_rec_gap_q:
+        median: 20.0
+        p05: 0.0
+        p95: 20.0
+        p025: 0.0
+        p975: 20.0
+        n: 21600
+      aud_rec_gap_q_censored_share: 0.0
+      aud_rec_u_q:
+        median: 20.0
+        p05: 0.0
+        p95: 20.0
+        p025: 0.0
+        p975: 20.0
+        n: 21600
+      aud_rec_u_q_censored_share: 0.0
+      aud_loss60_bound:
+        median: 3.787114873690306
+        p05: 1.7572687208435975
+        p95: 5117.399543347803
+        p025: 1.4502929575431214
+        p975: 9266.212484687478
+        n: 21600
+      aud_loss60_nobound:
+        median: 3.4398498002425
+        p05: 1.3700439873708108
+        p95: 6.259407157846031
+        p025: 0.8963927480708039
+        p975: 6.525327365471989
+        n: 21600
+      aud_loss20_bound:
+        median: 3.5553149444044734
+        p05: 2.0126657753464094
+        p95: 5119.599300482894
+        p025: 1.9220909751892197
+        p975: 9268.169237269993
+        n: 21600
+      aud_loss20_nobound:
+        median: 3.431111755008641
+        p05: 2.0029966786700784
+        p95: 6.391392109534009
+        p025: 1.9152766269035002
+        p975: 7.0148777340420665
+        n: 21600
+      aud_fiscgain60_1:
+        median: 0.7170423837950315
+        p05: 0.7170423837950297
+        p95: 46.188878178195864
+        p025: 0.7170423837950288
+        p975: 46.188878178196774
+        n: 21600
+      aud_fiscgain60_2:
+        median: 1.4340847675900625
+        p05: 1.4340847675900603
+        p95: 92.37775635639082
+        p025: 1.4340847675900603
+        p975: 92.37775635639218
+        n: 21600
+      aud_fiscgain20_1:
+        median: 0.7183253272944001
+        p05: 0.7183253272943988
+        p95: 46.188878178195864
+        p025: 0.7183253272943984
+        p975: 46.18887817819689
+        n: 21600
+      aud_fiscgain20_2:
+        median: 1.4366506545888003
+        p05: 1.436650654588799
+        p95: 92.37775635639082
+        p025: 1.4366506545887985
+        p975: 92.37775635639218
+        n: 21600
+      bound_cost_cum_gap:
+        median: 0.0
+        p05: -5114.493877806814
+        p95: 0.0
+        p025: -9262.578891359539
+        p975: 0.0
+        n: 21600
+    binding_pairs:
+      n: 3201
+      aud_rec_gap_q:
+        median: 20.0
+        p05: 20.0
+        p95: 20.0
+        p025: 20.0
+        p975: 20.0
+        n: 3201
+      aud_rec_gap_q_censored_share: 0.0
+      aud_rec_u_q:
+        median: 20.0
+        p05: 20.0
+        p95: 20.0
+        p025: 20.0
+        p975: 20.0
+        n: 3201
+      aud_rec_u_q_censored_share: 0.0
+      aud_loss60_bound:
+        median: 2986.8079242647887
+        p05: 4.145832568836846
+        p95: 14472.843549713783
+        p025: 3.215913805022892
+        p975: 18141.20942282493
+        n: 3201
+      aud_loss60_nobound:
+        median: 2.5465809560429387
+        p05: 0.010159755029122957
+        p95: 5.194348474897881
+        p025: -0.34618166599674755
+        p975: 5.746634663781042
+        n: 3201
+      aud_loss20_bound:
+        median: 2988.9268425281375
+        p05: 5.578597188420166
+        p95: 14474.68828271465
+        p025: 4.499546344207862
+        p975: 18143.054155825805
+        n: 3201
+      aud_loss20_nobound:
+        median: 5.022827002979379
+        p05: 2.5320681820466033
+        p95: 7.822756283552732
+        p025: 2.0268101023572656
+        p975: 8.326968302348114
+        n: 3201
+      aud_fiscgain60_1:
+        median: 46.188878178194955
+        p05: 0.8641650864906424
+        p95: 46.18887817819905
+        p025: 0.7590780098541079
+        p975: 46.18887817819996
+        n: 3201
+      aud_fiscgain60_2:
+        median: 92.37775635639025
+        p05: 1.7026722394715166
+        p95: 92.37775635639446
+        p025: 1.5181560197082022
+        p975: 92.37775635639628
+        n: 3201
+      aud_fiscgain20_1:
+        median: 46.188878178194955
+        p05: 0.864165086490642
+        p95: 46.18887817819905
+        p025: 0.7590780098541088
+        p975: 46.18887817819996
+        n: 3201
+      aud_fiscgain20_2:
+        median: 92.37775635639025
+        p05: 1.7026722394715177
+        p95: 92.37775635639446
+        p025: 1.518156019708202
+        p975: 92.37775635639628
+        n: 3201
+      bound_cost_cum_gap:
+        median: -2983.0078497900417
+        p05: -14470.86184168773
+        p95: -0.5646539862536677
+        p025: -18138.20850211093
+        p975: -0.1856788168662725
+        n: 3201
+  C4_C5:
+    all:
+      pairs: 21600
+      cells: 108
+      simulated_binding_share: 0.14819444444444443
+      gross_exceedance_share: 0.14819444444444443
+      net_exceedance_share: 0.06777777777777778
+      C_gross_median: 2.640802130841888
+    by_w:
+      '0.0':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 2.352848026575307
+      '0.5':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.049861111111111106
+        gross_exceedance_share: 0.049861111111111106
+        net_exceedance_share: 0.0
+        C_gross_median: 2.667091953687005
+      '1.0':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.39472222222222214
+        gross_exceedance_share: 0.39472222222222214
+        net_exceedance_share: 0.2033333333333333
+        C_gross_median: 3.37323968632355
+    by_d_label:
+      '0.2':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.818220632431007
+      '0.4':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.17555555555555558
+        gross_exceedance_share: 0.17555555555555558
+        net_exceedance_share: 0.06847222222222221
+        C_gross_median: 2.727500179235051
+      d2000:
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.2690277777777778
+        gross_exceedance_share: 0.2690277777777778
+        net_exceedance_share: 0.13486111111111113
+        C_gross_median: 3.041986290097826
+    by_R_label:
+      '0.25':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.1474074074074074
+        gross_exceedance_share: 0.1474074074074074
+        net_exceedance_share: 0.06796296296296298
+        C_gross_median: 2.635103246152084
+      '0.5':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.14685185185185187
+        gross_exceedance_share: 0.14685185185185187
+        net_exceedance_share: 0.06740740740740742
+        C_gross_median: 2.6386879982726583
+      '1.0':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.1487037037037037
+        gross_exceedance_share: 0.1487037037037037
+        net_exceedance_share: 0.06740740740740742
+        C_gross_median: 2.64161439699964
+      rho2001:
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.14981481481481485
+        gross_exceedance_share: 0.14981481481481485
+        net_exceedance_share: 0.06833333333333334
+        C_gross_median: 2.6506356172453884
+    by_speed:
+      '4':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.14194444444444443
+        gross_exceedance_share: 0.14194444444444443
+        net_exceedance_share: 0.06694444444444445
+        C_gross_median: 2.772832347090178
+      '8':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.14347222222222225
+        gross_exceedance_share: 0.14347222222222225
+        net_exceedance_share: 0.0661111111111111
+        C_gross_median: 2.5865310836647417
+      '12':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.15916666666666665
+        gross_exceedance_share: 0.15916666666666665
+        net_exceedance_share: 0.07027777777777779
+        C_gross_median: 2.448272547490104
+    without_d2000_cells:
+      pairs: 14400
+      cells: 72
+      simulated_binding_share: 0.08777777777777779
+      gross_exceedance_share: 0.08777777777777779
+      net_exceedance_share: 0.034236111111111106
+      C_gross_median: 2.3477405424720743
+    by_measurement:
+      io:
+        pairs: 6696
+        cells: 108
+        simulated_binding_share: 0.16143966547192357
+        gross_exceedance_share: 0.16143966547192357
+        net_exceedance_share: 0.07840501792114694
+        C_gross_median: 2.727235099244754
+      enduse:
+        pairs: 8532
+        cells: 108
+        simulated_binding_share: 0.12810595405532113
+        gross_exceedance_share: 0.12810595405532113
+        net_exceedance_share: 0.05485232067510551
+        C_gross_median: 2.6500767682970277
+      io_and_enduse:
+        pairs: 15228
+        cells: 108
+        simulated_binding_share: 0.14276333070659314
+        gross_exceedance_share: 0.14276333070659314
+        net_exceedance_share: 0.06520882584712372
+        C_gross_median: 2.668571274533232
+      hs:
+        pairs: 6372
+        cells: 108
+        simulated_binding_share: 0.16117388575015693
+        gross_exceedance_share: 0.16117388575015693
+        net_exceedance_share: 0.0739171374764595
+        C_gross_median: 2.539026941046219
+    by_w_and_d:
+      w=0, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.6522483605336307
+      w=0, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 2.4129723047867158
+      w=0, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 2.674622968515709
+      w=0.5, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.833022816276375
+      w=0.5, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.02541666666666667
+        gross_exceedance_share: 0.02541666666666667
+        net_exceedance_share: 0.0
+        C_gross_median: 2.7761015143464123
+      w=0.5, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.12416666666666666
+        gross_exceedance_share: 0.12416666666666666
+        net_exceedance_share: 0.0
+        C_gross_median: 3.099523919108364
+      w=1, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 2.3184206848710316
+      w=1, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.50125
+        gross_exceedance_share: 0.50125
+        net_exceedance_share: 0.20541666666666666
+        C_gross_median: 3.7551934334096253
+      w=1, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.6829166666666664
+        gross_exceedance_share: 0.6829166666666664
+        net_exceedance_share: 0.40458333333333335
+        C_gross_median: 4.248505186712969
+  failures:
+    pairs_with_any_failed_run: 3056
+    by_run:
+      h4a_0: 3029
+      h4a_0.5: 3015
+      h4a_1: 3029
+frbus:
+  C1:
+    n_pairs: 21600
+    net_exceedance_share: 0.18250000000000005
+    gross_exceedance_share: 0.2680555555555556
+    gross_equals_net_vs_room_minus_C0: true
+    simulated_binding_share: 0.2680555555555556
+    corrected_G_band:
+      lo: -2.4857523971976927
+      hi: 3.020700966258301
+      median: -1.3850826952313158
+      share_pos: 0.2680555555555556
+      share_neg: 0.7319444444444447
+    corrected_room_suffices_share: 0.6502314814814816
+    crosstab_pairs:
+    - net_exceeds: false
+      gross_exceeds: false
+      binds: false
+      pairs: 15810
+    - net_exceeds: false
+      gross_exceeds: true
+      binds: true
+      pairs: 1848
+    - net_exceeds: true
+      gross_exceeds: true
+      binds: true
+      pairs: 3942
+    cells:
+      n: 108
+      median_net_cut_exceeds_room: 24
+      median_gross_cut_exceeds_room: 28
+      majority_of_draws_bind: 28
+      any_draw_binds: 60
+      median_of_cell_median_C: 1.9473373740651772
+      pooled_weighted_median_C: 1.717775961179484
+  C1_tools3:
+    n_pairs: 21600
+    net_exceedance_share: 0.03657407407407408
+    gross_exceedance_share: 0.05037037037037038
+    gross_equals_net_vs_room_minus_C0: true
+    simulated_binding_share: 0.05037037037037038
+    corrected_G_band:
+      lo: -5.485752397197693
+      hi: 0.020700966258301024
+      median: -4.385082695231316
+      share_pos: 0.05037037037037037
+      share_neg: 0.9496296296296296
+    corrected_room_suffices_share: 0.9320833333333338
+    crosstab_pairs:
+    - net_exceeds: false
+      gross_exceeds: false
+      binds: false
+      pairs: 20512
+    - net_exceeds: false
+      gross_exceeds: true
+      binds: true
+      pairs: 298
+    - net_exceeds: true
+      gross_exceeds: true
+      binds: true
+      pairs: 790
+    cells:
+      n: 108
+      median_net_cut_exceeds_room: 0
+      median_gross_cut_exceeds_room: 0
+      majority_of_draws_bind: 0
+      any_draw_binds: 24
+      median_of_cell_median_C: 1.9473373740651772
+      pooled_weighted_median_C: 1.717775961179484
+  C2:
+  - tools_pp: 0.0
+    room: 3.75
+    gross_exceedance_share: 0.2680555555555556
+    room_suffices_share: 0.6502314814814816
+    G_median: -1.3850826952313158
+  - tools_pp: 0.25
+    room: 4.0
+    gross_exceedance_share: 0.23291666666666674
+    room_suffices_share: 0.6927314814814817
+    G_median: -1.6350826952313158
+  - tools_pp: 0.5
+    room: 4.25
+    gross_exceedance_share: 0.20023148148148154
+    room_suffices_share: 0.7319444444444446
+    G_median: -1.8850826952313158
+  - tools_pp: 0.75
+    room: 4.5
+    gross_exceedance_share: 0.17240740740740743
+    room_suffices_share: 0.7670833333333336
+    G_median: -2.1350826952313158
+  - tools_pp: 1.0
+    room: 4.75
+    gross_exceedance_share: 0.14828703703703702
+    room_suffices_share: 0.7997685185185186
+    G_median: -2.3850826952313158
+  - tools_pp: 1.25
+    room: 5.0
+    gross_exceedance_share: 0.12930555555555556
+    room_suffices_share: 0.8275925925925928
+    G_median: -2.6350826952313158
+  - tools_pp: 1.5
+    room: 5.25
+    gross_exceedance_share: 0.11351851851851856
+    room_suffices_share: 0.8517129629629632
+    G_median: -2.8850826952313158
+  - tools_pp: 1.75
+    room: 5.5
+    gross_exceedance_share: 0.10055555555555558
+    room_suffices_share: 0.8706944444444447
+    G_median: -3.1350826952313158
+  - tools_pp: 2.0
+    room: 5.75
+    gross_exceedance_share: 0.08717592592592593
+    room_suffices_share: 0.8864814814814818
+    G_median: -3.3850826952313158
+  - tools_pp: 2.25
+    room: 6.0
+    gross_exceedance_share: 0.07597222222222223
+    room_suffices_share: 0.8994444444444447
+    G_median: -3.6350826952313158
+  - tools_pp: 2.5
+    room: 6.25
+    gross_exceedance_share: 0.06791666666666668
+    room_suffices_share: 0.9128240740740744
+    G_median: -3.8850826952313158
+  - tools_pp: 2.75
+    room: 6.5
+    gross_exceedance_share: 0.05953703703703705
+    room_suffices_share: 0.9240277777777781
+    G_median: -4.135082695231316
+  - tools_pp: 3.0
+    room: 6.75
+    gross_exceedance_share: 0.05037037037037038
+    room_suffices_share: 0.9320833333333338
+    G_median: -4.385082695231316
+  C3:
+    all_pairs:
+      n: 21600
+      aud_rec_gap_q:
+        median: 26.0
+        p05: 20.0
+        p95: 60.0
+        p025: 20.0
+        p975: 60.0
+        n: 21600
+      aud_rec_gap_q_censored_share: 0.22967592592592598
+      aud_rec_u_q:
+        median: 60.0
+        p05: 24.0
+        p95: 60.0
+        p025: 24.0
+        p975: 60.0
+        n: 21600
+      aud_rec_u_q_censored_share: 0.645277777777778
+      aud_loss60_bound:
+        median: 47.38868743696469
+        p05: 21.209989756298867
+        p95: 88.7576121430497
+        p025: 20.8665658649194
+        p975: 105.58583590792648
+        n: 21600
+      aud_loss60_nobound:
+        median: 47.388687436982906
+        p05: 21.209989756299045
+        p95: 65.54534269036722
+        p025: 20.8665658649194
+        p975: 69.79789735059
+        n: 21600
+      aud_loss20_bound:
+        median: 26.470747850552307
+        p05: 9.33961260807932
+        p95: 90.62352527445407
+        p025: 7.270735497238984
+        p975: 109.13934669684382
+        n: 21600
+      aud_loss20_nobound:
+        median: 26.470747850549262
+        p05: 9.33961260807932
+        p95: 86.52069147825311
+        p025: 7.270735497239073
+        p975: 102.37498897594715
+        n: 21600
+      aud_fiscgain60_1:
+        median: 0.3196703032059328
+        p05: -0.7388502141132118
+        p95: 0.3442923685037015
+        p025: -0.7753133249061007
+        p975: 0.34731924990398255
+        n: 21600
+      aud_fiscgain60_2:
+        median: 0.17644826352283616
+        p05: -1.8870635687085957
+        p95: 0.2131934443800425
+        p025: -2.001462532789671
+        p975: 0.21972255071456692
+        n: 21600
+      aud_fiscgain20_1:
+        median: 1.9897822977236768
+        p05: 1.79101277892521
+        p95: 2.23288641618215
+        p025: 1.7863336516742958
+        p975: 2.375301831041052
+        n: 21600
+      aud_fiscgain20_2:
+        median: 3.4007804064522453
+        p05: 3.045398651790686
+        p95: 3.81417612554958
+        p025: 3.035776072690476
+        p975: 4.083149859396188
+        n: 21600
+      bound_cost_cum_gap:
+        median: -1.0954792628591311e-11
+        p05: -23.994601893740008
+        p95: 3.3864466786326375e-11
+        p025: -35.59239979300399
+        p975: 4.158096089668106e-11
+        n: 21600
+    binding_pairs:
+      n: 5790
+      aud_rec_gap_q:
+        median: 25.0
+        p05: 22.0
+        p95: 60.0
+        p025: 20.0
+        p975: 60.0
+        n: 5790
+      aud_rec_gap_q_censored_share: 0.16252158894645943
+      aud_rec_u_q:
+        median: 60.0
+        p05: 30.0
+        p95: 60.0
+        p025: 24.0
+        p975: 60.0
+        n: 5790
+      aud_rec_u_q_censored_share: 0.8889464594127807
+      aud_loss60_bound:
+        median: 66.21224142173054
+        p05: 49.99319921825922
+        p95: 118.21030747687011
+        p025: 33.35076362658843
+        p975: 132.0016404426266
+        n: 5790
+      aud_loss60_nobound:
+        median: 59.0992091026001
+        p05: 49.242952578560725
+        p95: 74.15621817945308
+        p025: 30.420455151902853
+        p975: 77.76128991265814
+        n: 5790
+      aud_loss20_bound:
+        median: 61.952353934965835
+        p05: 44.638776236928145
+        p95: 126.02064027179622
+        p025: 42.897056827302045
+        p975: 136.75736488382162
+        n: 5790
+      aud_loss20_nobound:
+        median: 61.137950396103804
+        p05: 44.62321238109425
+        p95: 116.85560457324928
+        p025: 42.891466127899804
+        p975: 125.89436426894737
+        n: 5790
+      aud_fiscgain60_1:
+        median: -0.6654118988608291
+        p05: -0.8332100436513338
+        p95: -0.3957185058927539
+        p025: -0.9048056952096992
+        p975: -0.3280632391811835
+        n: 5790
+      aud_fiscgain60_2:
+        median: -1.7616825218323815
+        p05: -2.166010995516287
+        p95: -1.3674583350528173
+        p025: -2.2734520677580647
+        p975: -1.2387350350498532
+        n: 5790
+      aud_fiscgain20_1:
+        median: 2.0495661002757397
+        p05: 1.925894013568673
+        p95: 2.558488235719098
+        p025: 1.8451475475282544
+        p975: 2.8009734882132062
+        n: 5790
+      aud_fiscgain20_2:
+        median: 3.5046923235204543
+        p05: 3.2841907452829
+        p95: 4.379020536442734
+        p025: 3.1315994570157257
+        p975: 4.7136726680129115
+        n: 5790
+      bound_cost_cum_gap:
+        median: -7.747672771511738
+        p05: -47.08608118544861
+        p95: -0.43385363616612954
+        p025: -55.080726589708185
+        p975: -0.22599375000442784
+        n: 5790
+  C4_C5:
+    all:
+      pairs: 21600
+      cells: 108
+      simulated_binding_share: 0.2680555555555556
+      gross_exceedance_share: 0.2680555555555556
+      net_exceedance_share: 0.18250000000000005
+      C_gross_median: 2.3649173047686842
+    by_w:
+      '0.0':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.9271924877226907
+      '0.5':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.23888888888888882
+        gross_exceedance_share: 0.23888888888888882
+        net_exceedance_share: 0.10041666666666665
+        C_gross_median: 2.9220186563897754
+      '1.0':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.5652777777777778
+        gross_exceedance_share: 0.5652777777777778
+        net_exceedance_share: 0.4470833333333333
+        C_gross_median: 4.121579362064943
+    by_d_label:
+      '0.2':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.025138888888888888
+        gross_exceedance_share: 0.025138888888888888
+        net_exceedance_share: 0.0018055555555555553
+        C_gross_median: 1.7780553022083168
+      '0.4':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.3368055555555556
+        gross_exceedance_share: 0.3368055555555556
+        net_exceedance_share: 0.2215277777777777
+        C_gross_median: 3.005863270532664
+      d2000:
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.4422222222222221
+        gross_exceedance_share: 0.4422222222222221
+        net_exceedance_share: 0.32416666666666666
+        C_gross_median: 3.432258253782045
+    by_R_label:
+      '0.25':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.2668518518518519
+        gross_exceedance_share: 0.2668518518518519
+        net_exceedance_share: 0.18111111111111117
+        C_gross_median: 2.354955389629192
+      '0.5':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.26611111111111113
+        gross_exceedance_share: 0.26611111111111113
+        net_exceedance_share: 0.1818518518518519
+        C_gross_median: 2.3578176678209104
+      '1.0':
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.26888888888888896
+        gross_exceedance_share: 0.26888888888888896
+        net_exceedance_share: 0.1824074074074075
+        C_gross_median: 2.373432664887497
+      rho2001:
+        pairs: 5400
+        cells: 27
+        simulated_binding_share: 0.2703703703703704
+        gross_exceedance_share: 0.2703703703703704
+        net_exceedance_share: 0.18462962962962964
+        C_gross_median: 2.3739195266427693
+    by_speed:
+      '4':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.2765277777777777
+        gross_exceedance_share: 0.2765277777777777
+        net_exceedance_share: 0.1898611111111111
+        C_gross_median: 2.3869269088058087
+      '8':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.27055555555555555
+        gross_exceedance_share: 0.27055555555555555
+        net_exceedance_share: 0.18374999999999997
+        C_gross_median: 2.3714096424491893
+      '12':
+        pairs: 7200
+        cells: 36
+        simulated_binding_share: 0.25708333333333333
+        gross_exceedance_share: 0.25708333333333333
+        net_exceedance_share: 0.17388888888888887
+        C_gross_median: 2.323867126401333
+    without_d2000_cells:
+      pairs: 14400
+      cells: 72
+      simulated_binding_share: 0.1809722222222222
+      gross_exceedance_share: 0.1809722222222222
+      net_exceedance_share: 0.11166666666666665
+      C_gross_median: 2.0868408078023646
+    by_measurement:
+      io:
+        pairs: 6696
+        cells: 108
+        simulated_binding_share: 0.28539426523297484
+        gross_exceedance_share: 0.28539426523297484
+        net_exceedance_share: 0.19817801672640384
+        C_gross_median: 2.4237293596789944
+      enduse:
+        pairs: 8532
+        cells: 108
+        simulated_binding_share: 0.23652133145804038
+        gross_exceedance_share: 0.23652133145804038
+        net_exceedance_share: 0.1555321143928739
+        C_gross_median: 2.278668213630431
+      io_and_enduse:
+        pairs: 15228
+        cells: 108
+        simulated_binding_share: 0.2580115576569477
+        gross_exceedance_share: 0.2580115576569477
+        net_exceedance_share: 0.17428421329130547
+        C_gross_median: 2.352335315721669
+      hs:
+        pairs: 6372
+        cells: 108
+        simulated_binding_share: 0.29205900816070307
+        gross_exceedance_share: 0.29205900816070307
+        net_exceedance_share: 0.20213433772755807
+        C_gross_median: 2.4055341148786944
+    by_w_and_d:
+      w=0, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.271170518841636
+      w=0, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.9271924877226907
+      w=0, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 2.1634888281511935
+      w=0.5, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.0
+        gross_exceedance_share: 0.0
+        net_exceedance_share: 0.0
+        C_gross_median: 1.8868774710770695
+      w=0.5, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.24416666666666664
+        gross_exceedance_share: 0.24416666666666664
+        net_exceedance_share: 0.07625
+        C_gross_median: 3.2247679558041216
+      w=0.5, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.4725
+        gross_exceedance_share: 0.4725
+        net_exceedance_share: 0.22499999999999998
+        C_gross_median: 3.698956586190063
+      w=1, d=0.2:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.07541666666666666
+        gross_exceedance_share: 0.07541666666666666
+        net_exceedance_share: 0.005416666666666666
+        C_gross_median: 2.5874090542789903
+      w=1, d=0.4:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.76625
+        gross_exceedance_share: 0.76625
+        net_exceedance_share: 0.5883333333333333
+        C_gross_median: 4.765121090139582
+      w=1, d=d2000:
+        pairs: 2400
+        cells: 12
+        simulated_binding_share: 0.8541666666666666
+        gross_exceedance_share: 0.8541666666666666
+        net_exceedance_share: 0.7474999999999999
+        C_gross_median: 5.57316259739144
+  failures:
+    pairs_with_any_failed_run: 0
+    by_run: {}

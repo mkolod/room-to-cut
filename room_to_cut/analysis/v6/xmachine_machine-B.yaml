@@ -1,0 +1,11 @@
+host: machine-B
+pairs:
+- - 89
+  - 67
+- - 5
+  - 16
+seconds_main: 1.9
+PYTHONHASHSEED: '0'
+seconds: 5.6
+cores:
+- 9

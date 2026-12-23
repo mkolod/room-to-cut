@@ -1,0 +1,9 @@
+setting,multiplier,share_filled,stimulus_needed_pp
+Frozen record (rule on),0.8,0.8260545055,1.210573871
+Frozen record (rule on),1.5,1.548852198,0.6456393976
+Frozen record (rule on),2.3,2.374906703,0.4210691724
+Frozen record (rule on),3.7,3.820502088,0.2617457017
+Rule off (exploratory),0.8,0.9643539805,1.036963626
+Rule off (exploratory),1.5,1.808163713,0.553047267
+Rule off (exploratory),2.3,2.772517694,0.3606830002
+Rule off (exploratory),3.7,4.46013716,0.2242083515

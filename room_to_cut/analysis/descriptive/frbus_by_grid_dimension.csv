@@ -1,0 +1,24 @@
+dimension,value,n_cells,C_median,C_max,cells_C_above_room,share_binds,uses_d2000
+all,all,108,1.9473,5.0266,24,0.2500,True
+reversal_R,0.25,27,1.9325,5.0266,6,0.2407,True
+reversal_R,0.5,27,1.9371,5.0260,6,0.2407,True
+reversal_R,rho2001,27,1.9452,5.0253,6,0.2593,True
+reversal_R,1.0,27,1.9561,5.0255,6,0.2593,True
+speed_quarters,4,36,1.9726,5.0266,8,0.3056,True
+speed_quarters,8,36,1.9412,4.9794,8,0.2222,True
+speed_quarters,12,36,1.9265,4.8322,8,0.2222,True
+drawdown_d,0.2,36,1.2502,1.9754,0,0.0000,False
+drawdown_d,0.4,36,2.5845,4.2067,12,0.3333,False
+drawdown_d,d2000,36,3.0556,5.0266,12,0.4167,True
+financing_w,0.0,36,1.2804,1.5359,0,0.0000,True
+financing_w,0.5,36,2.5845,3.1110,0,0.0833,True
+financing_w,1.0,36,4.1302,5.0266,24,0.6667,True
+financing_w x drawdown_d,"w=0.0, d=0.2",12,0.6313,0.6765,0,0.0000,False
+financing_w x drawdown_d,"w=0.5, d=0.2",12,1.2502,1.2668,0,0.0000,False
+financing_w x drawdown_d,"w=1.0, d=0.2",12,1.9473,1.9754,0,0.0000,False
+financing_w x drawdown_d,"w=0.0, d=0.4",12,1.2804,1.3029,0,0.0000,False
+financing_w x drawdown_d,"w=0.5, d=0.4",12,2.5845,2.6313,0,0.0000,False
+financing_w x drawdown_d,"w=1.0, d=0.4",12,4.1302,4.2067,12,1.0000,False
+financing_w x drawdown_d,"w=0.0, d=d2000",12,1.5163,1.5359,0,0.0000,True
+financing_w x drawdown_d,"w=0.5, d=d2000",12,3.0556,3.1110,0,0.2500,True
+financing_w x drawdown_d,"w=1.0, d=d2000",12,4.9454,5.0266,12,1.0000,True

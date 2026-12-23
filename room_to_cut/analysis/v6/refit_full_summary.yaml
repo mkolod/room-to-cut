@@ -1,0 +1,40 @@
+label: 'SENSITIVITY (post-freeze, approved 2026-11-24, logged before the run): every w > 0 FRB/US
+  pair refit (four quasi-Newton steps on the add-factor, then the bound run); frozen numbers and labels
+  stand'
+pairs_refit: 14400
+pairs_expected: 14400
+complete: true
+failed_runs: 0
+corrected_gross:
+  exceed_or_bind:
+  - 0.2680555555555556
+  - 0.23861111111111113
+  room_to_spare:
+  - 0.6502314814814816
+  - 0.6720833333333334
+frozen_net:
+  exceed_or_bind:
+  - 0.18250000000000005
+  - 0.14902777777777781
+  room_to_spare:
+  - 0.7534259259259262
+  - 0.7855555555555556
+binding_h3_Q:
+- 0.2680555555555556
+- 0.23861111111111113
+max_abs_miss_median:
+- 0.1911281365792663
+- 0.00024725604066178075
+max_abs_miss_p95:
+- 1.8176526084923357
+- 0.21882989549560916
+binding_switches:
+  start: 0
+  stop: 636
+G_change:
+  median: -0.12213557746434556
+  p05: -1.1789869985459203
+  p95: -0.0064116385528626444
+seconds: 0.2
+cores:
+- 0

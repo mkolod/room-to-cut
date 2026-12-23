@@ -1,0 +1,24 @@
+% written by v6_text.py
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Full nonlinear refit of every FRB/US combination with $w > 0$ (version 6 sensitivity): pooled FRB/US shares over 21,600 combinations, equal cell weights. The frozen numbers and labels stand.}\label{tab:refitfull}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & As frozen & Refit & Change, pp & Linear approximation (superseded) \\
+\midrule
+Simulated binding (spell at the floor), \% & 26.8 & 23.9 & $-$2.9 & 24.1 \\
+Room to spare, no tools (corrected), \% & 65.0 & 67.2 & +2.2 & 67.1 \\
+Frozen statistic: exceed or bind, \% & 18.3 & 14.9 & $-$3.3 & 15.1 \\
+Frozen statistic: $P_{room}$, \% & 75.3 & 78.6 & +3.2 & 78.4 \\
+Largest annual miss, median, pp & 0.191 & 0.0002 & & \\
+Largest annual miss, 95th percentile, pp & 1.818 & 0.219 & & \\
+Largest annual miss, maximum, pp & 5.79 & 5.25 & & \\
+Combinations above the 0.10 pp fit tolerance$^a$ & 9,627 & 1,095 & & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+14,400 combinations refit (four quasi-Newton steps on the add-factor, no-bound run, then the bound run with the final add-factor; 0 failed); the 7,200 with $w = 0$ keep their audit rows. 636 combinations stop binding and 0 start. Change in the gross cut: median $-$0.12 pp, 5th percentile $-$1.18, 95th percentile $-$0.006. Linear approximation: from the 20 borderline refits, added after them and not logged in advance; not a run. Not covered: the duration, constraint and fiscal results, and binding with tools. Largest annual miss: the largest absolute difference, over years 1--5, between the annual mean of the realized incremental output-gap response and its annual-mean target. $^a$Declared before the count (version 7, from the stored refit outputs; \path{analysis/v7/refit_fit.yaml}).
+\end{minipage}
+\end{table}

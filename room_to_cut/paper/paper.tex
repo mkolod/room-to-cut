@@ -1,0 +1,956 @@
+% "Room to Cut?", version 7.4 (2026-12-23), main text. Working-paper build of v7.1: the title page, the availability
+% statement, repository paths and spelling are updated; no number, table or result changed and no model was re-run.
+% Numbers: the frozen record (../analysis/findings.yaml; tag prereg-v2), the audit
+% (../analysis/audit/, macros in tables/audit_macros.tex), deviation 3 (../analysis/v3/,
+% tables/v3_macros.tex), v4 (../analysis/v4/) and v5 checks (../analysis/v5/checks.yaml;
+% tables/v5_*.tex written by v5_text.py). The repeated chronology, the tolerance narrative, the
+% cell-switch counts and the model-by-model alternative labels are in the supplement.
+% Render: the commands in README.md (each file reads the other's .aux, so both are compiled twice).
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{xurl}
+\usepackage{adjustbox}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\newcommand{\lab}[1]{\emph{#1}}
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\supp}[1]{Supplement~\ref{S-#1}}
+\newcommand{\dtwo}{d_{2000}}
+\newcommand{\Pnet}{P_{\mathrm{net}}}
+\newcommand{\Psim}{P_{\mathrm{sim}}}
+\newcommand{\Pgross}{P_{\mathrm{gross}}}
+\newcommand{\dev}{\textsuperscript{D1}}
+\newcommand{\tbd}[1]{\textcolor{red!70!black}{\textbf{[#1]}}}
+\input{tables/audit_macros.tex}
+\newcommand{\matchedtab}{Supplement Table~\ref{S-tab:matched}}
+\input{tables/v3_macros.tex}
+\input{tables/v4_macros.tex}
+\input{tables/v5_loo_macros.tex}
+\input{tables/v6_macros.tex}
+\input{tables/v7_macros.tex}
+
+\title{Room to Cut? An AI Investment Bust at the Lower Bound}
+\author{Marek Kolodziej\thanks{Analysis plan \texttt{preregistration/room\_to\_cut.md},
+internally frozen as tag \texttt{prereg-v1} (commit a3a49f6, 26 October 2026) and, with the
+real-data loaders and their decisions added before the main outcome run, \texttt{prereg-v2}
+(commit 98d2863, same day); an internal code freeze, not a public time-stamped registration. Frozen
+run of 26 October 2026; post-freeze audit and added runs of 16--25 November 2026 (the last, a full
+refit, on 25 November), each logged before it ran. Code, stored outputs and
+paper sources: \url{https://github.com/mkolod/room-to-cut}; raw data are not redistributed. Commit hashes in the paper and its supplement refer to that repository, which keeps the frozen plan, code and stored runs with their dates and leaves out earlier drafts and references to other work. The frozen files there are copies with neutral wording for other work; \texttt{FROZEN\_MAP.tsv} lists the checksums of the originals. AI disclosure: the author used an AI assistant (Claude, Anthropic) for coding and drafting and reviewed all content, for which the author is responsible.}}
+\date{Version 7.4, 23 December 2026}
+
+\externaldocument[S-]{supplement}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent An AI investment bust could leave the Federal Reserve short of room to cut rates. How much
+room it would need depends chiefly on the financial losses that accompany the fall in investment. From
+2022Q4 to 2026Q2, spending on information-processing equipment, net of estimated final-equipment
+imports, plus software rose by 0.44 percentage points of GDP. The rise was 0.89 points over the full
+1995--2000 boom and 0.47--0.64 over comparable 14-quarter windows. On the main import estimate, a
+reversal on the scale of 2000--02, relative to the preceding rise, would take about 0.47 points of GDP
+out of investment, compared with 0.95 then; a lower import share could close that gap. In the Federal Reserve Board's FRB/US model, falling stocks and wider credit spreads
+accompany that reversal. The policy rate reaches its floor in none of 7,200 scenarios unless the model
+also imposes some of the extra output loss historically associated with equity busts after credit
+booms. At half and full weight, 1,720 and 4,070 scenarios reach the floor. Re-estimating the historical
+loss without the 1928--30 peaks in a post-freeze check reduces those counts to 71 and 545. These counts
+describe a stress test. Their relevance to an AI bust depends on who bears the losses and how much
+further easing unconventional policy can deliver.
+\end{abstract}
+
+%==================================================================================================
+\section{Introduction}\label{sec:intro}
+
+In October 2026, Paul Krugman worried that a collapse in AI investment could leave the US economy
+depressed for years. His benchmark was the dot-com bust. Technology investment then fell by about a
+percentage point of GDP, and the federal funds rate fell to 1\%. He put that low 5\textonehalf{} points
+below the 1999 level. Monthly data show a drop of that size from the peak of 6.54\% in July 2000; from the
+1999 average of 4.97\% it was about 4 points. \citet{krugman2026} judged the AI boom larger and saw little room for a comparable response
+with the funds rate near 4\%.
+
+The argument raises three empirical questions. How much domestic investment is at stake? How far would
+the Fed want to cut if equity prices fell and credit tightened? If rates reached their floor, how long
+would the constraint last? Only the first question can be answered directly from spending data. The
+other two require assumptions about how a bust spreads through the economy.
+
+\begin{table}[t]
+\centering\small
+\caption{The leading result in two calibrations of the historical loss term: FRB/US simulated
+combinations that reach the lower bound, by the assumed weight $w$. Frozen: the historical path as
+estimated before the run (primary); without 1928--30: the post-freeze sensitivity of
+Section~\ref{sec:loo}. Counts over 7,200 combinations per weight, 21,600 in all; equal cell weights.}\label{tab:twocal}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $w = 0$ & $w = 0.5$ & $w = 1$ & All \\
+\midrule
+Frozen calibration (Tables~\ref{tab:audit_c4}, \ref{tab:h2}) & 0 (0\%) & 1,720 (23.9\%) & 4,070 (56.5\%) & 5,790 (26.8\%) \\
+Without the 1928--30 peaks (Table~\ref{tab:loo}) & 0 (0\%) & 71 (1.0\%) & 545 (7.6\%) & 616 (2.9\%) \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+The $w = 0$ cells have no historical term, so they are the same in both rows. Shares are of the
+simulated combinations, not probabilities. Draw-clustered Monte Carlo SE of the pooled share: 1.1 pp
+(frozen) and 0.55 pp (without 1928--30).
+\end{minipage}
+\end{table}
+
+\paragraph{Measuring investment.} The proxy combines equipment purchased for domestic use, less
+estimated imports of finished equipment, with software, which the calculation treats as domestic. It
+includes non-AI purchases, excludes structures and measures spending in current dollars. It therefore
+gives neither AI-specific outlays nor domestic value added. The 0.44-point rise through mid-2026 is
+roughly half the increase over the full dot-com boom. Matching the length of the two windows narrows the
+difference to as little as 0.03 points. On the main import estimate, a reversal proportional
+to the dot-com experience would nevertheless take about 0.48 points of GDP less out of investment than the
+2000--02 bust did; a lower import share could close that gap.
+
+\paragraph{Measuring policy room.} Each of 108 stress tests specifies an investment reversal, its
+speed, an equity drawdown and a weight on the extra output loss historically associated with busts after
+credit booms. Even at zero weight, households lose wealth and borrowing spreads widen.
+Table~\ref{tab:twocal} compares two estimates of the extra loss. The first uses the historical sample
+specified before the main run. The second, a post-freeze sensitivity (Section~\ref{sec:loo}), omits the
+peaks of 1928--30. The striking difference between the rows comes entirely from what the historical
+record contributes to the model.
+
+The equal-weight average across the three columns has no probability interpretation. Nor is the
+historical loss a separately identified credit effect. The underlying episodes include the effects of
+stock losses, tighter credit and policy responses, some of which FRB/US already captures.
+Section~\ref{sec:h2} checks how closely the model reproduces the loss imposed on it.
+Section~\ref{sec:loo} asks how much the result depends on the Depression-era observations.
+
+\paragraph{Duration and policy.} In FRB/US scenarios that reach the floor, the median longest spell
+lasts five quarters. Output takes much longer to return close to its no-shock path. The policy
+experiments consider three ways the outcome might change. Weaker anchoring of inflation expectations
+raises cumulative losses, as does a higher term premium combined with less fiscal stimulus. Government
+purchases support output during the first five years. Whether a gain remains at year 15 depends on how
+the model adjusts taxes afterward.
+
+\paragraph{Related work.} After financial distress in advanced economies, output fell by less than 1\%
+where governments had both fiscal and monetary space and by almost 10\% where they had neither
+\citep{romer2018}. \citet{caballero2020} explain how falling asset prices can depress demand when rates
+are constrained. Fed staff have simulated financial corrections that return policy to its effective
+lower bound \citep{herbst2026}. The \citet{boe2026fsr} and the \citet{imf2026weo} consider AI-related
+corrections without tracing a policy-rate path at the bound.
+
+The closest study is \citet{furman2026}, published in December 2026, after our runs. He uses FRB/US to
+simulate an end to the AI buildout, of which he assumes 75\% is imported, together with a 25\% fall in
+stock prices, a temporary 2-point rise in the BBB premium and a small fiscal stimulus. Under the model's
+inertial rule the federal funds rate is 0.9 pp below its baseline at the end of 2028; under a faster rule it
+is 1.5 pp below. He reports no run in which the rate reaches its floor. Our scenarios without the extra
+historical loss agree: the median cut beyond the no-shock path is 0.63 pp for a 20\% drawdown and 1.28 pp
+for 40\%, and none reaches the floor. With that loss at full weight the medians are 1.95 and 4.13 pp
+(\supp{sec:breakdown}), and 4,070 of 7,200 scenarios reach it. In our runs the floor binds only with that
+loss, which his simulations leave out; he cautions that FRB/US misses the tail risks of severe financial
+turmoil.
+
+Our literature search, in October 2026, predates his paper and found no comparable simulation. We know of
+none in which an AI bust takes the policy rate to a binding floor in FRB/US or a New Keynesian (NK) model.
+This study asks what that would take. It measures the investment shock under five import measures, includes
+deeper drawdowns and the losses that historically followed credit booms, and tracks how long the floor
+binds. It also compares gross and incremental cuts across three approaches and
+reports all outcomes of the design fixed before the main run.
+
+\paragraph{Reading the results.} The analysis plan, code and configuration were internally frozen
+before the outcome run, with the exceptions disclosed in Section~\ref{sec:data} and \supp{sec:timeline}.
+The frozen calibration refers to that input set. The audit first reproduced the frozen record within a
+documented tolerance, then corrected the accounting for policy room. Superscript \dev{} marks post-freeze
+audit results; they replace no frozen number. The 90\% bands combine variation across scenarios, import
+measures and draws of the historical coefficients; they are not confidence intervals. Confidence
+intervals are reported separately for the historical estimates.
+
+%==================================================================================================
+\section{Data}\label{sec:data}
+
+The data cut-off is the GDP third estimate for 2026Q2, released 30 September 2026. BEA series are
+read as published that day (ALFRED vintage), other FRED series as of 25 October 2026; the models start
+in 2026Q3. Every raw data file is logged with its pull time and sha256. Two were pulled before the first
+freeze tag: Shiller's monthly stock-market file, used to compute the 2000--02 drawdown, and the Fed's
+distributional accounts, of which only names, labels, definitions and the date range were read. The FRB/US
+model and its data package, pinned by sha256, were also downloaded before the tag, for the dry runs. All
+other logged files were pulled after it. Table~\ref{tab:data} lists the inputs; \supp{sec:spec} gives the equations and parameters.
+
+The runs start from 3.875\%, the midpoint of the target range on 25 October 2026. On 9 December the Fed
+raised the range to 4--4.25\% \citep{fomc2026}, which adds a quarter point of room; the runs were not
+repeated. Holding the stored rate paths fixed, that extra room would lower the share of FRB/US scenarios
+that reach the floor from 26.8\% to 23.3\%. This is a recount of stored output, not a rerun from the higher
+rate.
+
+\begin{table}[t]
+\centering\small
+\caption{Inputs. Sources: METHODS.md sections 2, 3 and 15; preregistration section 15.}\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}X>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+Input & Source and series & Use \\
+\midrule
+Information-processing equipment $E$, software $S$, GDP $Y$ & BEA NIPA via FRED/ALFRED, current dollars, 1985Q1--2026Q2 & investment proxy \\
+Import content $\mu$, primary & BEA input-output use and import tables, equipment-investment column, 1997--2023 (1997 share for 1995--96; 2023 share carried to 2026) & investment proxy \\
+$\mu$, end-use variant & BEA end-use imports of computers, peripherals and parts over computer investment & investment proxy \\
+$\mu$, trade variant & Census HS imports (8471, 8473, 8542 plus three GPU-code sets) over equipment investment, 2010--2026 & measurement check \\
+Data centers; power and communication structures & BEA Table 5.4.5U & secondary \\
+Household equity wealth $W_0$ & Fed Financial Accounts Z.1, 2026Q2, over GDP & wealth impulse \\
+Starting rate $i_0$ & Target range on 25 October 2026 (3.75--4.00); midpoint 3.875 & room \\
+Neutral real rate $r^*$ & \citet{hlw2023}, 2026Q2; both design cases at the same value (1.01) & rules, NK \\
+2009--15 benchmark & Real GDP against CBO potential; unemployment against CBO's noncyclical rate & duration \\
+Macrohistory & Jord\`a--Schularick--Taylor (JST) Macrohistory Database R6 \citep{jst2017}, 16 of 18 countries (Canada and Ireland lack equity prices), 1870--2020 & local projection \\
+Monthly stock prices & Economic Report of the President, Table B-95, 2002 and 2004 editions, deflated by BLS CPI-U (NSA); the stored runs use an earlier source's value (see ``The 2000--02 drawdown'') & $\dtwo$ only \\
+FRB/US & pyfrbus 1.1.1, LONGBASE of 5 August 2026, pinned by sha256 & models \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Inputs fixed by the design.} The lower bound is 0.125\%. New tools are worth an assumed
+3 pp \citep{bernanke2020}. The marginal propensity to consume out of stock wealth is 3.2 cents of total
+spending per dollar of wealth lost, spread over the four quarters after the loss \citep{chodorowreich2021};
+1.5 cents is a low case. The BBB spread rises 1.4 bp per pp of equity drawdown
+\citep{collindufresne2001}. The NK model uses the calibration of \citet{gali2015} with smoothing 0.85;
+Okun's coefficient is $-0.41$ \citep{ball2017}; de-anchoring follows \citet{carvalho2023}; and the
+term-premium shocks of 35 and 73 bp come from \citet{laubach2009} and \citet{krishnamurthy2012}.
+
+\paragraph{The 2000--02 drawdown.} From the monthly averages of daily S\&P 500 closes in Table B-95 of
+the 2002 and 2004 Economic Reports of the President \citep{erp2002,erp2004}, deflated by CPI-U
+\citep{blscpi}, the real fall from August 2000 to February 2003 is
+$1 - (837.62/183.1)/(1485.46/172.8) = 46.7841\%$. The stored runs use 46.822\% (configuration value
+0.468216), computed before the run with the same months and rule from Robert Shiller's monthly file,
+whose terms of use are not stated. We replaced that source after the run (author decision, 23
+November 2026) and did not repeat the runs. The two round to the design's 0.468, and the gap would move
+the spread input by about 0.05 bp. A rerun could change last printed digits, but the room and duration
+labels are the same even at 41.8\% and 51.8\% (Section~\ref{sec:drawdown}).
+
+\paragraph{What was known before the freeze.} The designer knew Krugman's figures and their FRED
+checks (gross IT investment fell 1.06 pp of GDP after 2000Q4 and rose 0.96 pp from 2022Q4 to 2026Q2),
+the published prior-art numbers, the real S\&P index at the 2000 peak and 2003 trough, and model
+responses to unit shocks on simulated inputs. So the design was not blind to the gross run-up
+comparison. Seven loader decisions were taken between the two tags with no outcome computed.
+
+%==================================================================================================
+\section{Design}\label{sec:design}
+
+\subsection{The investment proxy, net of imports}
+
+The proxy is current-dollar spending on information-processing equipment net of estimated
+final-equipment imports, plus software assumed to be domestic, as a share of GDP,
+\begin{equation}
+A_t = \frac{(1-\mu_t)\,E_t + S_t}{Y_t},
+\end{equation}
+with $\mu_t$ the import content of equipment investment. The 1990s run-up is $A_{90} = A(2000Q4) -
+A(1995Q1)$, the 2000--02 fall is $B = A(2000Q4) - \min A$ over 2001Q1--2003Q4, $\rho_{2001} = B/A_{90}$,
+and the AI run-up is $A_{AI} = A(2026Q2) - A(2022Q4)$. The estimand is
+\begin{equation}\label{eq:D}
+D = \rho_{2001}\,A_{AI} - B,
+\end{equation}
+positive exactly when the AI run-up exceeds the 1990s run-up. The five import measures are related
+alternatives, not independent checks: input-output (primary, weight 1/3), end-use (1/3) and three
+Census trade-code sets (1/9 each), which share the end-use measure's 1990s side and overlap. A secondary
+measure, $D^T$, measures each boom above a linear trend fitted on the preceding decade.
+
+\subsection{Busts and the scenario grid}
+
+Each bust is a quarterly demand impulse in pp of GDP with three parts. Investment moves linearly to
+$-R\,A_{AI}$ over a given speed, stays there four quarters and recovers over eight. The code keeps the
+sign of $A_{AI}$: it neither floors it at zero nor imposes a common positive run-up, so on the three
+trade-code measures, whose run-up is negative ($-0.52$ to $-0.71$ pp), the ``reversal'' \emph{raises}
+investment (Section~\ref{sec:h1}). Household equity wealth falls by $d\,W_0$ over the same quarters,
+and spending falls by 3.2 cents per dollar of wealth lost, in total over four quarters. The additional
+historical loss term adds
+\begin{equation}
+\Delta y^{hist}_{h} = w \cdot s \cdot \left(\beta^{high}_h - \beta^{low}_h\right), \qquad s = d/\bar d_{JST},\ \ \bar d_{JST} = 0.466,\qquad h = 1,\dots,5 \text{ years},
+\end{equation}
+where $s$ scales the historical contrast by the drawdown relative to the average historical episode and
+$\beta^{high}_h - \beta^{low}_h$ is the total contrast between equity busts after high- and low-credit
+booms, estimated in 100 $\times$ log GDP per capita ($-3.64$ at five years, which is $100[\exp(-3.64/100)
+- 1] \approx -3.57\%$; Section~\ref{sec:jst}). The coefficients enter the target vector unconverted, as
+pp of the output gap; conversion to percent is for reporting only. The ten coefficients (two paths,
+five horizons) are drawn jointly from their country-clustered sampling distribution, and $w \in \{0,
+0.5, 1\}$ is an assumed weight. This contrast is economy-wide: it may already embody stock losses,
+tighter spreads and policy responses that the models also carry, so fitting it as an extra impulse gives
+no independent identification of a credit mechanism. We treat it as an assumed scenario weight and
+report results by $w$. The BBB spread rises with the drawdown and enters FRB/US and, with weight 0.5
+\citep{curdia2010}, the NK model's IS curve.
+
+\paragraph{From annual losses to quarterly shocks.} FRB/US and NK take the historical loss as a
+quarterly investment adjustment. For five annual basis impulses, let $M$ be the $5\times5$ matrix of
+FRB/US annual-mean output-gap responses with no lower bound. The weights $a$ solve $Ma = \Delta
+y^{hist}$. Treating a difference in log GDP per capita as an output-gap difference assumes unchanged
+population and potential output. In years four and five the median fitted adjustment is about $-2.1$
+pp of GDP at an annual rate, several times the 0.44 pp investment run-up. This is the scale of the
+additional loss the experiment imposes.
+
+The linear system is well conditioned (condition number \auMcond). The nonlinear model can nevertheless
+miss the annual targets when all shocks are present. Over 14,400 positive-weight cases the largest
+annual miss has a median of 0.191 pp, a 95th percentile of 1.818 and a maximum of 5.787\dev.
+Section~\ref{sec:h2} reports a refit. From quarter 20 the investment add-factor is zero in FRB/US and
+NK. Stock prices and spreads remain at their stressed levels. The rules use the historical output path
+directly and hold its year-five value (Table~\ref{tab:impl}). \supp{sec:spec} traces one high-stress
+case from its target to the constrained outcome.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{How each shock enters each model, and what is held after quarter 20 (details in \supp{sec:spec}).}\label{tab:impl}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Shock & Rules (accounting benchmark) & FRB/US (center of the analysis) & NK (fragility diagnostic) \\
+\midrule
+Investment reversal & output gap, multiplier 1 & add-factor on business investment (\texttt{ebfi}) & demand wedge $d_t$ \\
+Equity wealth & 3.2-cent response over 4 quarters & drawdown on household equity wealth, held; model's own wealth effect & 3.2-cent response in $d_t$ \\
+Historical loss term & output path, \emph{held at year-5 value} & investment add-factor sized in FRB/US, \emph{zero after year 5} & same add-factor in $d_t$ \\
+BBB spread & none & add-factor on \texttt{rbbbp}, held & IS curve, weight 0.5, held to quarter 60 \\
+Solved by the model & rate path only (no feedback) & output, rates, inflation, unemployment, wealth & output, inflation, rate (perfect foresight) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Scenario grid.} Four reversal fractions (0.25, 0.5, the 2000--02 reversal ratio and 1.0),
+three speeds (4, 8 and 12 quarters), three drawdowns (20\%, 40\% and the 2000--02 drawdown) and three
+historical weights give 108 cells. Each cell uses the same 200 draws of an import measure, historical
+coefficients and a neutral-rate case. Each approach consequently produces 21,600 combinations. The
+reported shares weight cells equally.
+
+\subsection{The cut needed, the room and three modeling approaches}
+
+Let $i^u$ be the policy-rate path with no lower bound, $C_{gross} = i_0 - \min_t i^u_t$ the gross
+cut and $C_0$ the cut that would happen anyway without the shock (median 0.87 pp in the rules and NK
+model, 0.65 pp in FRB/US). Conventional room is $3.875 - 0.125 = 3.75$ pp. The frozen statistic
+subtracts the no-shock cut from the gross cut, then compares that net amount with the full 3.75 pp. This
+effectively adds the no-shock cut to available room. The constrained rate reaches the floor when the
+gross cut exceeds conventional room.
+
+Consider FRB/US. The net-cut test puts 18\% of scenarios over the limit (the frozen net-cut exceedance
+share $\Pnet$). The gross-cut test puts 27\% over it, exactly matching the simulations that spend at
+least one quarter at the floor. Another 65\% have at least half a point to spare. The remaining 8\%
+retain some room but less than half a point. Tables report the simulated binding share and the
+ample-room share as the corrected results, alongside the frozen statistics and labels.
+
+The unconventional-policy experiment adds 3 pp of room using \citeauthor{bernanke2020}'s
+\citeyearpar{bernanke2020} rate-equivalent estimate. The observed policy rate stops at 0.125\%, while a
+shadow rate can fall as much as 3 pp further. A required cut beyond that point exhausts the assumed
+tools as well.
+
+\paragraph{Model roles.} The Board's inertial balanced-approach rule takes the output gap implied by
+the shock at a multiplier of one and has no feedback from rates to output \citep{taylor1993,frb2018rules}.
+FRB/US, the main model, uses pyfrbus 1.1.1, VAR-based expectations, the inertial Taylor rule and the
+default fiscal settings. The three-equation NK model uses perfect foresight and an occasionally binding
+floor (econpizza 0.6.10). Most binding solutions are explosive (Section~\ref{sec:nkrole}).
+
+\subsection{Duration, constraints, fiscal policy, and the decision rules}
+
+\emph{Duration}: $\Delta Q$ is the mean longest spell at the floor over binding scenarios minus the 28
+quarters of 2009--15; cumulative output and unemployment gaps over the spell are compared with 2009--15.
+\emph{Constraints}: de-anchoring starts expectations 0, 0.5 or 1 pp above target with the
+gain-switching rule (verdict at 1 pp); the fiscal-space case adds a 35 or 73 bp term premium, with the
+stimulus halved or withdrawn at 73 bp (verdict: 73 bp, halved). The estimand is the percent change in
+cumulative output loss; FRB/US carries the verdict. \emph{Fiscal policy} is descriptive: purchases of 1
+or 2 pp of GDP for eight quarters, with the ``share filled'' dividing the output gain by the bound's
+\emph{extra} output cost.
+
+All margins and rules were fixed before the main run (Table~\ref{tab:margins}). The 0.8 threshold is a
+design convention, not an empirically justified policy tolerance. The preregistration also stated: if
+the shock is \lab{smaller detected}, \emph{or} the room suffices in all three approaches with
+conventional room, ``the liquidity-trap route as stated fails for this boom''. The two clauses are
+sufficient conditions joined by ``or''. Read literally at the frozen calibration, the investment clause
+fires, so the route ``as stated'' fails; the room clause does not, because FRB/US's frozen label is
+\lab{split}. The author's later judgment, made after the run, reads the investment clause narrowly, as a
+statement about the investment link only: a smaller direct investment shock can coincide with a large
+credit shock. Both the literal decision and the narrower reading are reported.
+
+\begin{table}[t]
+\centering\small
+\caption{Margins and decision rules, fixed before the main run (preregistration section 2).}\label{tab:margins}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}X@{}}
+\toprule
+Question & Estimand & Margin $\Delta$ & Decision rule (90\% band) \\
+\midrule
+Investment proxy & $D$, pp of GDP & 0.25 pp & \lab{larger/smaller detected} if the band excludes 0; \lab{no difference of practical size} if inside $\pm\Delta$; else \lab{inconclusive} \\
+Room & $\Pnet$, $P_{room}$ & 0.5 pp; threshold 0.8 & \lab{binds in most busts} if $\Pnet\ge0.8$; \lab{room suffices} if $P_{room}\ge0.8$; else \lab{split} \\
+Duration & $\Delta Q$; gaps vs 2009--15 & 4 quarters; $-20\%$ to $+25\%$ & as for the proxy \\
+Constraints & change in cumulative loss & $+25\%$ ($-20\%$ below) & \lab{constraint worsens/eases} if the band excludes 0 \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+A common verdict needs all three approaches to agree; otherwise it is \lab{inconclusive: the
+traditions disagree}. The frozen code names $\Pnet$ ``P\_bind''. The 90\% bands are cell-weighted
+5th--95th percentiles of the 21,600 scenario draws per approach.
+\end{minipage}
+\end{table}
+
+The design's validation record (eight checks with criteria committed before any simulation) is in
+\supp{sec:dryrun}. Two checks did not pass cleanly: one of 60 coverage figures of the historical
+projection was 84.6\% against an 85\% floor (kept as failed), and an FRB/US symmetry check failed at the
+unit shock and was moved to one tenth of it before the freeze, which says nothing about accuracy at the
+grid's large shocks. The historical test was known to be underpowered: its minimum detectable contrast
+was about 4.3\%.
+
+%==================================================================================================
+\section{The investment proxy: smaller than the 1990s run-up}\label{sec:h1}
+
+Table~\ref{tab:h1} and Figure~\ref{fig:h1} put the 2000--02 reversal and a proportional AI reversal on
+the same footing. On the primary measure the difference is about $-0.48$ pp of GDP. The end-use measure
+gives $-0.43$ pp. All five estimates lie below the $-0.25$ pp margin, but they say different things
+about domestic equipment purchases.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/h1_shock.pdf}
+\caption{The like-for-like investment shock $D = \rho_{2001}A_{AI} - B$, by import measure. Dots are
+the five measures (area proportional to weight); the bar is their weighted 5th--95th percentile, a range
+across specified measurement choices, not a sampling interval. Gray: the margin $\pm0.25$ pp.}\label{fig:h1}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{The investment proxy, by import measure (pp of GDP except $\rho$). Frozen record.}\label{tab:h1}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Measure (weight) & $A_{90}$ & $B$ & $\rho_{2001}$ & $A_{AI}$ & $D$ & $D^T$ \\
+\midrule
+Input-output, primary (1/3) & 0.89 & 0.95 & 1.07 & 0.44 & $-0.48$ & $-0.59$ \\
+End-use (1/3) & 0.76 & 0.55 & 0.73 & 0.17 & $-0.43$ & $-0.59$ \\
+Trade, GPU set 1 (1/9) & 0.76 & 0.55 & 0.73 & $-0.71$ & $-1.08$ & $-0.86$ \\
+Trade, GPU set 2 (1/9) & 0.76 & 0.55 & 0.73 & $-0.60$ & $-0.99$ & $-0.81$ \\
+Trade, GPU set 3 (1/9) & 0.76 & 0.55 & 0.73 & $-0.52$ & $-0.93$ & $-0.78$ \\
+\midrule
+\multicolumn{5}{@{}l}{Range across the related measures} & \ci{$-1.08$}{$-0.43$} & \ci{$-0.86$}{$-0.59$} \\
+\multicolumn{5}{@{}l}{Preregistered label (archived)} & \lab{smaller detected} & none (secondary) \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+The input-output measure uses the 1997 import share for 1995Q1 and carries the 2023 share forward to
+2026Q2. The category bridge in current dollars is in \supp{sec:spec}.
+\end{minipage}
+\end{table}
+
+In the input-output tables, the estimated import share falls from 0.87 in 2022 to 0.81 in 2023.
+Carrying the latter share through 2026 raises the measured domestic run-up. End-use imports exceed the
+corresponding computer investment at the recent endpoints. Capping the share at one leaves only software
+in the end-use run-up. In the three trade-code variants, imports grew faster than purchases. Reversing
+those negative run-ups actually raises net investment, by up to 0.71 pp of GDP. So only the
+input-output measure speaks to domestic equipment, and for the policy question the proxy bounds only the
+direct investment channel: the shock that matters most in the simulations comes from elsewhere
+(Section~\ref{sec:h2}).
+
+A post-freeze check\dev{} sets the investment response to zero, in all 108 cells, for the 59 of 200 draws
+that use a trade-code measure. FRB/US binding rises from 26.8\% to 27.4\% (paired change +0.61 pp, draw-clustered SE 0.10).
+Every room label holds. The rules' duration label changes from \lab{inconclusive} to \lab{longer
+detected} (\supp{sec:v6checks}).
+
+\paragraph{Matching the windows.} The AI run-up spans 14 quarters, against 23 for the 1990s
+benchmark. Fourteen rolling 14-quarter windows starting in 1994Q1--1997Q2 give increases of 0.47--0.64
+pp on the input-output measure\dev. The AI increase of 0.44 pp lies just 0.03 pp below the smallest, a
+difference sensitive to equipment sourcing. On the end-use measure, the comparison is 0.17 pp against
+0.29--0.68. A separate check fixes the AI endpoint at 2026Q2 and varies the start from 2021Q4 to 2023Q4.
+The resulting 10- to 18-quarter increases are 0.33--0.51 pp (input-output) and 0.16--0.25 pp
+(end-use). Adding the data-center run-up to the AI side alone gives upper-bound differences of $-0.31$
+and $-0.32$ pp. All comparisons concern the boom through mid-2026.
+
+\paragraph{Sensitivity to imports.} A run-up of 0.65 pp would put the primary estimate at the $-0.25$
+pp margin, 0.21 pp above the measured run-up. In 2026Q2 equipment spending was \$836 billion and GDP was
+\$32,563 billion. A one-point reduction in the equipment import share would therefore add 0.026 pp of
+GDP to the proxy. A share near 0.72, roughly eight points below the carried-forward estimate using
+unrounded values, would close the gap. One Fed staff estimate puts the import share of high-tech equipment
+bought as capital goods at about 60\%, without listing the goods, the data or the year \citep{carollo2026}.
+In a calculation from stored outputs, made after the results were known and holding the 1990s shares fixed,
+a fall from 0.87 in 2022Q4 to 0.60 in 2026Q2 would raise the run-up to 0.97 pp and $D$ to $+0.09$ pp, inside
+the margin, while 0.60 in both quarters would give 0.49 and $-0.43$ pp. BEA annual updates from 2027 to 2029 will replace the
+carried-forward share.
+
+%==================================================================================================
+\section{Is there room to cut?}\label{sec:h2}
+
+\paragraph{Which shocks use up the room?} The size of the investment reversal has little effect on the
+prescribed cut. Across reversal sizes, the median of the cell-level cuts varies from 1.93 to 1.96 pp.
+The combination of stock losses and the historical loss matters much more. At full historical weight,
+181 of 2,400 combinations reach the floor when stocks fall 20\%. At the 2000--02 drawdown, 2,050 of
+2,400 do (Table~\ref{tab:audit_c4}).
+
+Removing channels on the same draws clarifies the interaction. On draws 0--49 of every cell\dev, 26\%
+of the full simulations bind. With the historical term alone, 13\% bind. With only the explicit
+channels, none do. Isolating a credit mechanism would require comparable wealth, spread and policy paths
+for the high- and low-credit episodes and a counterfactual for the remaining output loss. These
+simulations establish how the model responds to the imposed loss. They leave its causal attribution
+open. So in FRB/US the room is adequate unless a bust brings historical credit-boom losses on top of the
+explicit wealth and spread channels.
+
+\begin{table}[t]
+\centering\small
+\caption{FRB/US outcomes by the historical weight $w$ and the drawdown $d$\dev. Simulated binding share
+/ gross exceedance share / binding scenarios (of 2,400 per cell group).}\label{tab:audit_c4}
+\tabinput{tables/audit_c4.tex}
+\end{table}
+
+\paragraph{Gross and net cuts.} With conventional policy, 27\% of FRB/US scenarios reach the floor and
+65\% retain at least half a point of room (Table~\ref{tab:h2}, Figure~\ref{fig:h2}). The corresponding
+shares are 16\% and 77\% for the rules, and 15\% and 76\% for NK. All three corrected outcomes are
+intermediate. The frozen measure subtracted baseline easing from the required cut while leaving the
+starting room intact. It missed 1,848 binding FRB/US scenarios and gave different labels across
+approaches.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/h2_corrected.pdf}
+\caption{Corrected room\dev: gross cut needed minus room, by model, without and with 3 pp of assumed
+tools. $> 0$ means the rate reaches the floor. Bars: 90\% bands over 108 cells $\times$ 200 draws;
+dots: medians. The frozen net-cut figure is in \supp{sec:frozenfig}.}\label{fig:h2}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Room to cut: corrected statistics\dev{} and, as an audit column, the frozen record. Shares of
+21,600 scenarios per model, equal cell weights; pp of policy rate.}\label{tab:h2}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llcccl|ccl@{}}
+\toprule
+ & & \multicolumn{4}{c|}{Corrected audit outcome} & \multicolumn{3}{c}{Frozen record (audit column)} \\
+Model & Tools & Binds$^c$ & Room to spare & Gross $G$ median [90\% band] & Label & $\Pnet$ & $P_{room}$ & Frozen label \\
+\midrule
+FRB/US & 0 & 0.27 & 0.65 & $-1.39$ \ci{$-2.49$}{3.02} & intermediate & 0.18 & 0.75 & split \\
+Rules$^a$ & 0 & 0.16 & 0.77 & $-1.70$ \ci{$-2.56$}{1.84} & intermediate & 0.09 & 0.88 & room suffices \\
+NK$^b$ & 0 & 0.15 & 0.76 & $-1.11$ \ci{$-2.18$}{1.09} & intermediate & 0.07 & 0.89 & room suffices \\
+\multicolumn{6}{@{}l|}{} & \multicolumn{3}{l}{common: traditions disagree} \\
+\addlinespace
+FRB/US & 3 pp & 0.05 & 0.93 & $-4.39$ \ci{$-5.49$}{0.02} & room suffices & 0.04 & 0.95 & room suffices \\
+Rules$^a$ & 3 pp & 0.02 & 0.97 & $-4.70$ \ci{$-5.56$}{$-1.16$} & room suffices & 0.004 & 0.99 & room suffices \\
+NK$^b$ & 3 pp & 0.001 & 0.99 & $-4.11$ \ci{$-5.18$}{$-1.91$} & room suffices & 0.000 & 1.00 & room suffices \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Corrected labels apply the frozen 0.8 convention to the corrected shares. Median cuts (FRB/US, rules,
+NK): net 1.72, 1.18, 1.77 pp; gross 2.36, 2.05, 2.64 pp; no-shock $C_0$ 0.65, 0.87, 0.87 pp. Shares are
+not probabilities. Monte Carlo SE of a pooled share, clustered by draw ID: about 1 pp (\supp{sec:v5checks}).
+$^a$Accounting benchmark, no output feedback. $^b$Fragility diagnostic: most binding solutions are
+explosive. $^c$With 3 pp of tools: exhausts the assumed total room.
+\end{minipage}
+\end{table}
+
+\paragraph{Unconventional policy.} Asset purchases and forward guidance are expressed as an additional
+rate cut below the 0.125\% floor. This shortcut assumes immediate stimulus, although Fed staff find that
+these tools act with lags \citep{chung2019}. On a 0.01 pp grid\dev, retaining half a point of room in at
+least 80\% of scenarios requires 1.01 pp of extra easing in FRB/US, 0.17 in the rules and 0.19 in NK. At
+2 pp the shares are 89\%, 94\% and 97\%. Keeping exhaustion at or below 10\% takes 1.76, 0.73 and 0.44
+pp, respectively. For a 5\% ceiling the rules need 1.85 pp and NK needs 1.10. FRB/US is still just above
+that ceiling at 3 pp, although the reported share rounds to 5\%.
+
+At 1 pp, 17,275 of 21,600 FRB/US scenarios retain half a point of room. That is five scenarios short of
+80\%, well within the draw-clustered simulation error of 1.00 pp. The calculation specifies the stimulus
+needed, leaving the purchase volume open. On draws 0--49 in every cell, constrained runs at 1 and 2 pp
+reproduce the unconstrained-path classification exactly (15\% and 8\% exhausting room).
+
+\paragraph{Fitting the historical loss.} The linear approximation used to size the historical shock
+generally delivers too much loss in nonlinear FRB/US. At year five it overshoots in 99\% of binding
+cases (median signed error $-0.51$ pp, 5th percentile $-2.49$) and 92\% of nonbinding cases (median
+$-0.07$). Within half a point of the floor the median error is $-0.21$. In the 20 closest cases, a
+nonlinear refit (a post-freeze check\dev) reduces the median largest annual miss from 0.25 to 0.0006 pp.
+Gross cuts fall by 0.10--0.32 pp (median 0.16). All ten previously binding cases cease to bind.
+
+A post-freeze sensitivity, approved and logged before it ran\dev, refits all 14,400 positive-weight
+combinations and reduces pooled binding from 26.8\% to 23.9\%. Of 5,790 binding combinations, 636 cease
+to bind and none start. Conventional room to spare rises from 65.0\% to 67.2\%. The frozen ample-room
+statistic rises from 75.3\% to 78.6\%, still below 80\%. The median largest annual miss falls from 0.191
+to 0.0002 pp, but the 95th percentile remains 0.219 pp: the refit brings the response much closer to its
+target, not onto it. In \vsevenAboveN{} combinations (\vsevenAboveShare\%) the error exceeds a
+\vsevenTol{} pp tolerance declared before that count was computed. All still bind and receive more loss
+than targeted. This residual error could leave the refitted share slightly high (\supp{sec:v6checks}).
+The intermediate outcome is unchanged, and the frozen numbers and labels stand. The refit used the full
+historical sample; it was not repeated without the 1928--30 peaks, so how the two sensitivities combine
+is not known. Section~\ref{sec:loo} varies the historical sample separately.
+
+\paragraph{Close calls at 80\%.} The same 200 draws are reused in every cell, so the Monte Carlo error of a
+pooled share is clustered by draw ID: about 1 pp, four times the binomial error. Four shares lie within two
+errors of 80\% (FRB/US with 1 pp of tools, and three at the OECD drawdown of Section~\ref{sec:drawdown}), so
+simulation precision cannot settle which side of the convention they fall on (\supp{sec:v5checks}).
+
+%==================================================================================================
+\section{How long would the bound bind?}\label{sec:h3}
+
+Among binding FRB/US scenarios the median longest spell at the floor is five quarters. The middle 90\%
+span one to eleven quarters, compared with 28 in 2009--15. The cumulative unemployment gap over the
+spell is also smaller (Table~\ref{tab:h3}). The rules omit feedback from rates to output, and most
+binding NK solutions are explosive. FRB/US therefore provides the interpretable duration estimate. The
+frozen common label is \lab{traditions disagree}.
+
+\begin{table}[t]
+\centering\small
+\caption{Duration and gaps where the bound binds. $\Delta Q$ = spell $-$ 28 quarters; gaps are the
+percent difference of the cumulative gap from 2009--15's. Frozen record.}\label{tab:h3}
+\begin{tabular}{@{}llccccl@{}}
+\toprule
+Approach & Quantity & Mean & Median & 5th--95th pct. & Share $<0$ & Preregistered label \\
+\midrule
+Rules & $\Delta Q$, quarters & 12.6 & 15 & \ci{$-1$}{20} & 0.05 & inconclusive \\
+NK$^\dagger$ & $\Delta Q$ & $-10.3$ & $-9$ & \ci{$-24$}{$-8$} & 1.00 & shorter detected \\
+FRB/US & $\Delta Q$ & $-22.2$ & $-23$ & \ci{$-27$}{$-17$} & 1.00 & shorter detected \\
+FRB/US & output gap, \% & & $-62$ & \ci{$-94$}{$+38$} & 0.87 & inconclusive \\
+FRB/US & unemployment gap, \% & & $-79$ & \ci{$-97$}{$-28$} & 0.98 & smaller detected \\
+\multicolumn{6}{@{}l}{Common (duration)} & \lab{traditions disagree} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+The percentiles describe the spread of individual binding scenarios, not uncertainty in the mean. NK
+gap ratios and the duration figure are in \supp{sec:diag}. $^\dagger$Outside the model's credible
+domain: 2,878 of the 3,201 binding NK runs are explosive. The rules' label sits on a knife edge: with no
+investment response on the 59 negative-run-up draws (a post-freeze run, Section~\ref{sec:h1}) it would be
+\lab{longer detected}.
+\end{minipage}
+\end{table}
+
+\paragraph{Time to recovery.} Recovery\dev{} starts in the first quarter from which output stays within
+0.5 pp of its no-shock path to the end of the simulation. The clock starts in 2026Q3 (quarter 0) and
+stops in quarter 59. An economy can grow for years before closing that gap. Among binding FRB/US cases,
+the median time is 25 quarters. The 5th percentile is 22 quarters, and the 95th lies beyond the
+observation window.
+
+All 941 cases still outside the band at the end (16\% of the 5,790 binding cases) come from the
+deepest-drawdown cells. Their final gaps range from $-0.541$ to $-0.500$ pp (median $-0.516$), barely
+outside the recovery threshold. The design holds share prices and spreads at their stressed levels
+throughout. Allowing both shocks to fade with an eight-quarter half-life removes the entire censored
+tail (0 of 4,507 binding cases). The median still takes 22 quarters.
+
+To compare like cases, restrict the sample to the 4,507 combinations that bind under both designs.
+Their median recovery times are 25 quarters with persistent shocks and 22 with fading shocks. Holding the
+shocks slows recovery in 97.6\% of matched cases and speeds it in none. Section~\ref{sec:drawdown} shows
+how the longest recoveries also depend on the size of the drawdown.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{\auSurvivalFigure}
+\caption{Share of binding FRB/US scenarios not yet recovered, by quarter after the bust\dev. Output:
+gap within 0.5 pp of the no-shock path from that quarter on; unemployment: within 0.25 pp. Censored at
+quarter 60. Equity and spread shocks are held by design.}\label{fig:survival}
+\end{figure}
+
+The unemployment gap has not settled within 0.25 pp by quarter 60 in 89\% of binding scenarios.
+Figure~\ref{fig:survival} shows the share not yet recovered by quarter.
+
+%==================================================================================================
+\section{Do weak anchors and a term premium make a bust worse?}\label{sec:h4}
+
+In FRB/US, starting inflation expectations 1 pp above target and letting them drift raises cumulative
+output loss by 34.5\% (90\% band 8.7\%--79.9\%). Starting equally high but keeping expectations
+anchored raises the loss by 21.3\%\dev. Learning adds a further 11.1\% relative to that anchored case
+(2.7\%--22.9\%). A 73 bp term-premium shock combined with halved fiscal stimulus raises the loss by
+26.9\% (18.0\%--56.3\%). A 35 bp premium with full stimulus raises it by 12.9\%. Both designated FRB/US
+comparisons earn the label \lab{constraint worsens}. Each band includes increases below the 25\%
+practical margin (Figure~\ref{fig:h4}). In NK, de-anchoring slightly reduces the loss. Explosive
+solutions dominate its term-premium comparison.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{../figures/h4_constraints.pdf}
+\caption{Constraints in FRB/US: percent change in the cumulative output loss with the constraint against
+the loss without it. Dark: the verdict scenarios; light: the other preregistered scenarios. Bars: stored
+90\% bands; gray: the margin ($-20\%$ to $+25\%$).}\label{fig:h4}
+\end{figure}
+
+%==================================================================================================
+\section{Can fiscal policy fill the gap?}\label{sec:fiscal}
+
+Government purchases equal to 1\% of GDP for eight quarters raise output in the early years of a binding
+FRB/US scenario\dev. The median cumulative gain through year five is 2.05 pp-quarters. By year 15 it is
+$-0.67$. After purchases end, the model's surplus-ratio tax rule and inertial monetary response more
+than offset the initial gain.
+
+Switching off the tax rule in otherwise matched simulations (exploratory) gives gains of 4.02
+pp-quarters through year five and 3.42 through year 15, so these runs support no general long-run
+conclusion about fiscal policy at the bound. Fed staff likewise find that FRB/US results at the bound
+depend on this fiscal setting \citep{chung2025,chung2019}. During the purchase program the multiplier is
+0.69, within \citeauthor{ramey2019}'s \citeyearpar{ramey2019} 0.6--1 range and below the 2.3--3.7 of
+\citet{christiano2011} at the bound.
+
+Table~\ref{tab:fiscal} also reports the share of the floor's extra output cost offset by purchases. That
+denominator is small (median $-7.75$ pp-quarters against a total cumulative gap of $-67$). Under the
+default tax rule, the shares are $-0.09$ for the 1 pp program and $-0.23$ for 2 pp. With the rule off,
+the 1 pp share is 0.52, with a 90\% range from 0.10 to 9.20. The output gains in levels are easier to
+interpret.
+
+\begin{table}[t]
+\centering\small
+\caption{Fiscal purchases for eight quarters (descriptive). ``Share filled'' divides the output gain by
+the bound's extra output cost. Medians over scenarios in which the bound costs output.}\label{tab:fiscal}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & FRB/US, frozen & NK, frozen$^\dagger$ & FRB/US, tax rule off (exploratory) \\
+\midrule
+Multiplier, 1 pp / 2 pp & 0.69 / 0.63 & 0.24 / 0.24 & 0.75 / 0.69 \\
+Share filled, 1 pp & $-0.09$ & 0.015 & 0.52 \ci{0.10}{9.20} \\
+Share filled, 2 pp & $-0.23$ & 0.031 & 0.95 \ci{0.18}{16.9} \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+$^\dagger$Outside the model's credible domain. Switching the tax rule off is a diagnostic, not a financing
+plan; gradual stabilization was not run. The rule-off figure is in \supp{sec:v3checks}.
+\end{minipage}
+\end{table}
+
+%==================================================================================================
+\section{Does credit financing make busts worse? A historical test}\label{sec:jst}
+
+The historical estimates use the JST Macrohistory Database \citep{jst2017} for 16 countries. Following \citet{jst2015}, we code equity
+and housing bubbles, credit regimes and business-cycle peaks. A peak is classified as high-credit when
+bank loans relative to GDP grew faster over the preceding expansion than the country's average. We
+estimate the JST specification at horizons of one to five years with lag augmentation
+\citep{montielolea2021},
+\begin{equation}
+y_{i,t+h} - y_{i,t} = \mu^h_i + \beta^h\,\delta_{i,t} + \sum_{a \in \{eq,\,hp\}}\left(\gamma^{a,Hi}_h\, d^a_{i,t}\,\delta_{i,t} + \gamma^{a,Lo}_h\, d^a_{i,t}(1-\delta_{i,t})\right) + \sum_{\ell=0}^{2}\Gamma^h_\ell\, x_{i,t-\ell} + e_{i,t+h},
+\end{equation}
+with $y$ 100 times log real GDP per capita. The one pre-specified sampling test is the five-year contrast
+$(\beta^5 + \gamma^{eq,Hi}_5) - \gamma^{eq,Lo}_5$, two-sided at 5\%; the same contrast at all five
+horizons feeds the grid's historical term.
+
+\begin{table}[t]
+\centering\small
+\caption{Historical local projection: high-credit minus low-credit equity bust, percent difference in
+real GDP per capita, 16 countries. Frozen record; $t(15)$ intervals from stored standard errors.}\label{tab:jst}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$h$ & Estimate & SE & 90\% (bootstrap-$t$) & 95\% ($t(15)$) & $p$ & Hi / Lo bubble peaks \\
+\midrule
+1 & $-0.31$ & 0.67 & \ci{$-1.56$}{0.96} & -- & 0.67 & 53 / 17 \\
+2 & $-0.93$ & 0.92 & \ci{$-2.63$}{0.80} & -- & 0.36 & 52 / 17 \\
+3 & $-1.62$ & 1.47 & \ci{$-4.28$}{1.11} & -- & 0.31 & 51 / 17 \\
+4 & $-3.39$ & 1.85 & \ci{$-6.91$}{0.26} & -- & 0.14 & 51 / 17 \\
+\textbf{5 (test)} & $\mathbf{-3.58}$ & 1.79 & \ci{$-6.68$}{$-0.38$} & \ci{$-7.32$}{0.31} & \textbf{0.096} & 51 / 17 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Estimated on 100 $\times$ log GDP per capita ($-3.64$ at $h = 5$) and shown as $100[\exp(b/100) - 1]$;
+SEs by the delta method. $p$: restricted wild cluster bootstrap, 999 draws. Minimum detectable contrast
+4.3\%. SEs at $h = 5$ clustered by peak year 2.37, Driscoll--Kraay 2.67. The interaction contrast
+$\gamma^{Hi}-\gamma^{Lo}$ and the figure are in \supp{sec:priorfull}.
+\end{minipage}
+\end{table}
+
+Five years after the peak, equity busts that followed credit booms were followed by real GDP per capita
+3.58\% lower than those that did not (Table~\ref{tab:jst}; 90\% interval $-6.68\%$ to $-0.38\%$; 95\% $t$ interval $-7.32\%$ to
+$+0.31\%$; $p = 0.096$, no rejection at 5\%). This is an observational association resting on 51
+high-credit and 17 low-credit equity-bubble peaks. JST's
+published contrasts, $-2.31\%$ and $-1.31\%$, are interaction contrasts ($\gamma^{Hi}-\gamma^{Lo}$); our
+interaction contrast is $-3.88\%$ (90\% interval $-7.25\%$ to $-0.38\%$), which contains both but is too
+wide to show they are equal (\supp{sec:priorfull}). Leaving out one country at a time moves the contrast between $-2.77\%$ and $-4.61\%$; leaving out
+the peaks of 1928--30 (14 peaks) moves it to $-0.18\%$ (SE 1.88)\dev. That establishes influence, not
+which regime better fits today's borrowers. The historical term in the grid
+therefore rests heavily on the Great Depression episode, which is why the author approved the
+sensitivity of Section~\ref{sec:loo}, where FRB/US binding falls from \loofBind\% to \loolBind\%. The grid draws the coefficients with the country-clustered
+covariance; peak-year and Driscoll--Kraay standard errors at five years are larger, so cross-country
+dependence would widen the draws, but a wider pointwise standard error cannot by itself say how binding
+changes.
+
+%==================================================================================================
+\section{Does the exact drawdown matter?}\label{sec:drawdown}
+
+Robustness (post-freeze, author decision of 23 November 2026). The 2000--02 drawdown sets the
+household wealth shock, the historical scale $s$ and, at 1.4 bp per point, the spread in the 36 cells
+that use $\dtwo$. Those cells were re-run with four other values; the other 72 cells, every draw and the
+equal weights stayed as frozen: 41.8\% and 51.8\% ($\pm5$ pp); 48.7\%, the real fall in month-end S\&P 500
+closes from August 2000 to September 2002 \citep{ubs2004}; and 37.1\%, the fall in the OECD's broader US
+share-price index from August 2000 to March 2003 \citep{oecdshare}, computed from the FRED levels 65.96814
+and 44.24553 and CPI-U of 172.8 and 184.2 as $1 - (44.24553/184.2)/(65.96814/172.8) = 37.08\%$. Each value
+other than 46.8\% is a post-freeze input evaluated under the original rule (Table~\ref{tab:drawdown}).
+The frozen results stay the primary record.
+
+\input{tables/v5_drawdown.tex}
+
+\paragraph{Sensitivity to the drawdown.} Across all five values, the floor binds in 21--29\% of FRB/US
+scenarios, 13--17\% under the rules and 11--17\% in NK. FRB/US never binds at zero historical weight. At
+full weight it binds in 51--58\%. Duration and constraint labels hold, as do the fiscal multipliers of
+0.69 and 0.63.
+
+Only 36 of 108 cells change. At the 37.1\% drawdown, binding falls from 44.2\% to 28.2\% in those FRB/US
+cells and from 26.8\% to 21.4\% across the grid. In every approach, lowering the drawdown only removes
+binding cases. Raising it only adds them (the counts are in \supp{sec:drawdownfull}). Changes within a
+cell can be substantial even when its majority status holds. At 41.8\%, for example, 388 rules scenarios
+cease to bind, taking the pooled share from 16.0\% to 14.2\% without changing any cell label.
+Draw-clustered standard errors of the paired changes are 0.1--0.35 pp.
+
+\paragraph{The OECD index.} At its 37.1\% drawdown, 81.0\% of rules scenarios and 81.8\% of NK scenarios
+retain half a point of room. FRB/US remains intermediate (69.6\% with room to spare, 21.4\% binding). The
+frozen statistic gives all three approaches the label \lab{room suffices}, with FRB/US at 80.75\%. Both
+clauses of the original decision rule then reject the route ``as stated.'' The corrected statistic
+exposes the baseline easing that the frozen measure overlooks. Median output recovery ranges from 24 to
+27 quarters. The share still outside the band at the horizon ranges from zero at the 41.8\% and 37.1\%
+drawdowns to 32\% at 51.8\%, because the final gaps sit near the cutoff (Section~\ref{sec:h3}).
+
+%==================================================================================================
+\section{Sensitivity: the historical path without the 1928--30 peaks}\label{sec:loo}
+
+\emph{Approved by the author on 24 November 2026 and logged before it ran; a post-freeze sensitivity,
+not a primary result.} Because the five-year contrast moves from \loofFive{} to \loolFive{} when the
+1928--30 peaks are left out (Section~\ref{sec:jst}), this run replaces the frozen historical path and its
+joint covariance with the leave-1928--30-out estimate (the frozen local projection with those \loolPeaks{}
+peaks removed) and propagates it through the identical grid and draws (the same standard-normal
+vectors, import elements and $r^*$ cases). The estimated contrast is \loolContrast{} at years 1--5
+(SEs \loolContrastSE), against \loofContrast{} as frozen. FRB/US ran all 72 cells with $w > 0$
+(14,400 scenarios, every cell and draw present); the $w = 0$ cells have no historical term and are taken
+from the audit. Rules and NK were not re-run. The run changes the whole five-year path and its joint
+covariance together, so the fall of about 24 pp in pooled binding cannot be attributed to the year-five
+coefficient alone. It uses the frozen add-factor sizing; the refit of Section~\ref{sec:h2} is a separate
+experiment on the frozen path.
+
+\input{tables/v5_loo.tex}
+
+\paragraph{Excluding the Depression-era peaks.} Across the same 21,600 combinations, binding falls from
+\loofBindN{} cases to \loolBindN{} (\loofBind\% to \loolBind\%, paired change \loolChg{} pp, draw-clustered
+SE \loolChgSE). Even at full weight only \loolWone\% reach the floor, against \loofWone\% before. At half
+weight the share is \loolWhalf\%. No cell has at least half its draws binding, compared with \loofCells{}
+under the frozen calibration. With conventional policy, \loolSpareZero\% retain half a point of room, up
+from \loofSpareZero\% (Table~\ref{tab:loo}). So the FRB/US binding share, and with it the intermediate
+corrected outcome and the frozen \lab{split} label, depend heavily on the Great Depression peaks in the
+historical estimate.
+
+Among the cases that still bind, the median time to output recovery is again \loolRecMed{} quarters. The
+mean longest spell is 23.2 quarters shorter than the 2009--15 benchmark, against 22.2 previously. The
+share still outside the recovery band at the horizon rises from \loofRecShare\% to \loolRecShare\%, even as
+the count falls from \loofRecN{} to \loolRecN{}. The smaller denominator consists largely of severe cases,
+and the unrecovered cases are in the deepest-drawdown cells with persistent shocks.
+
+\paragraph{The frozen rule on these numbers (descriptive only).} FRB/US would have $P_{room} =
+\loolProom\%$ instead of \loofProom\% (\lab{room suffices} instead of \lab{split}), so the room clause of the
+literal rule would fire; the frozen labels stand.
+
+\paragraph{What it means.} Omitting 1928--30 tests the influence of one exceptional episode. There are
+reasons to retain it. The crash followed a credit boom, and the remaining sample estimates the five-year
+contrast imprecisely (SE \loolFiveSE). Choosing between calibrations requires evidence on the financing
+of the present boom.
+
+%==================================================================================================
+\section{The NK model's role}\label{sec:nkrole}
+
+Of 3,201 binding NK runs, 2,878 produce explosive perfect-foresight solutions. Their median minimum
+output gap is $-1{,}242\%$ of potential. An independent solver reproduces the solutions to within
+$2.3\times10^{-12}$. The problem is economic. A binding rate amplifies anticipated future shocks,
+especially the spread held for 60 quarters, a version of the forward-guidance puzzle
+\citep{carlstrom2015,mckay2016}. The frozen record retains the bound-dependent NK quantities as
+diagnostics, not as evidence. Excluding the explosive cases would select on the outcome (\supp{sec:diag}).
+
+%==================================================================================================
+\section{Relation to prior work}\label{sec:prior}
+
+Table~\ref{tab:prior} compares estimates with the closest published results. Where studies measure the
+same quantity, the table reports whether their estimate falls inside our interval. An unconditional
+fraction of time spent at the floor, for example, has a different denominator from the fraction of stress
+scenarios that ever reach it. \supp{sec:priorfull} gives further comparisons.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Comparison with prior work.}\label{tab:prior}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.7cm}X@{}}
+\toprule
+Work & Their estimate & Ours & Relation & Note \\
+\midrule
+\citet{krugman2026} & AI boom ``much bigger'' than the 1990s & main import estimate: run-up 0.44 vs 0.89 pp; $D=-0.48$ & differ & his figure is worldwide, gross, includes structures and land, and is a level \\
+\citet{jst2015} & 5-year interaction contrast $-2.31\%$, $-1.31\%$ & interaction $-3.88\%$ \ci{$-7.25$}{$-0.38$} & compatible & same estimand; our interval is wide \\
+\citet{reifschneider2016} & average recession cut 5\textonehalf{} pp & gross cut, median 2.1--2.6 pp & conceptual & average actual cut vs conditional cut \\
+\citet{chung2025}, \citet{kiley2017} & unconditional time at the bound, 15--40\% of quarters & 27\% of designed busts ever binding & conceptual & time at the floor vs share of busts reaching it \\
+2009--15 episode & 28 quarters at the bound & FRB/US $\Delta Q$ \ci{$-27$}{$-17$} & shorter & FRB/US only \\
+\citet{christiano2011}; \citet{ramey2019} & multiplier 2.3--3.7 at the bound; 0.6--1 & FRB/US 0.69 & lower; within & model multipliers \\
+Fed staff, June 2018 \citep{herbst2026} & equity correction reaches the bound only with added sentiment shocks & no FRB/US cell with $w=0$ binds & consistent & \\
+\citet{furman2026} & AI bust in FRB/US, equities $-25\%$, spreads +2 pp: funds rate $-0.9$ pp at end-2028 ($-1.5$ with a faster rule) & FRB/US, $w=0$: median net cut 0.63 pp ($d=20\%$), 1.28 ($d=40\%$); none binds & consistent & rate at one date vs largest cut; his runs include fiscal stimulus and no historical loss term \\
+\citet{boe2026fsr} & AI correction: US equities $-45\%$, spreads carry much of the effect & room short mainly with deep drawdowns and the historical term & consistent & \\
+\citet{eberly2019} & new tools ``did not fully circumvent'' the bound & with-tools results assume full equivalence & differ & ours is an upper bound \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==================================================================================================
+\section{Deviations, reproducibility and limitations}\label{sec:disclose}
+
+\paragraph{Audit and reproducibility.} The 26 October run at tag \texttt{prereg-v2} provides the
+frozen record, which is unchanged. In the post-freeze audit (deviation 1), 8,591 of 19,652 stored
+numbers differed in their last digits, beginning with the FRB/US credit basis. Its bit-identical
+criterion therefore failed, and the failed gate stays in the record. Before computing any audit result,
+the author adopted the tolerance $|\Delta| \le \max(10^{-8}|\text{frozen}|, 10^{-9})$, with exact
+agreement on counts and labels. All 19,652 passed (deviation 2). The discrepancy was traced to equation
+ordering in pyfrbus, which depends on Python string hashing. FRB/US runs since 24 November 2026 fix the
+hash seed.
+
+The author reran the analysis on the original machine; this is not an independent replication. A second
+machine matched the NK audit exactly. For FRB/US, the cross-machine check covered two selected binding
+cases: cell 89, draw 67 and the binding case closest to the floor (cell 5, draw 16). Six runs covered no
+bound, the bound and the bound with 3 pp of tools. Both machines returned identical columns and paths,
+matched the audit within $4\times10^{-11}$ and agreed on binding status and spell lengths.
+\supp{sec:timeline} and \supp{sec:repro} give the chronology and regeneration commands. Later runs
+through version 6 were logged before they ran, and the two version 7 statistics from stored outputs were
+logged before they were computed.
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \emph{The proxy is broad and measured to date.} It mixes AI and non-AI equipment, treats software
+as domestic and leaves out structures; an import share about 8 pp lower in 2026Q2 would bring $D$ to the
+margin. Import content is uncertain: Fed staff put the foreign share of high-tech equipment at about 90\%
+\citep{fiori2026}, but another Fed staff paper puts it at about 60\% for capital goods \citep{carollo2026},
+and a fall to that share during the boom would undo the finding of a smaller investment shock. The result on
+rate cuts depends on it much less: extending the stored runs linearly to that case, a calculation made after
+the results were known, raises FRB/US binding on the input-output measure by about 2 pp from 28.2\%, and
+still no scenario without the historical loss reaches the floor.
+\item \emph{Historical calibration.} Excluding 1928--30, a post-freeze sensitivity, cuts FRB/US binding
+to \loolBind\% (Section~\ref{sec:loo}). A separate post-freeze sensitivity, a nonlinear refit on the full
+sample, reduces it to \vsixRefitBindNew\%. In \vsevenAboveN{} of the 14,400 refitted combinations the
+annual error still exceeds \vsevenTol{} pp (Section~\ref{sec:h2}).
+\item \emph{Overlapping channels.} Historical output paths include private and policy responses. The
+data do not isolate the part attributable to credit after accounting for FRB/US wealth, spread and
+policy channels.
+\item \emph{Scenario weights.} All policy results are conditional on 108 equally weighted cells; credit
+stress enters only through the spread and the historical term.
+\item \emph{The drawdown is aggregate and exogenous.} The model does not represent index concentration
+(the ten largest SPY holdings are 37.9\% of the fund in third-party estimates, \citealp{chartrow2026}),
+heterogeneous wealth effects, or the feedback from a constrained rate to asset prices
+\citep{caballero2020}.
+\item \emph{Shocks are held.} The drawdown and spread stay at trough levels to quarter 60, which drives
+the recovery tail.
+\item \emph{Model properties drive the disagreement.} The NK bound results are outside the model's
+credible domain; the rules have no output feedback; FRB/US's fiscal answer depends on its tax rule; every
+policy path uses 0.85 inertia.
+\item \emph{New tools are an assumption} \citep{debortoli2020,kiley2018,eberly2019,sims2021}; the
+with-tools result is an upper bound on room. A bust may also lower $r^*$ \citep{christensen2026}.
+\item \emph{Not done.} A revised NK specification, gradual fiscal stabilization, validation at the grid's
+large shocks, AI supply effects \citep{lim2026}, non-US effects, and fiscal space as a distance to a debt
+limit \citep{ghosh2013}.
+\end{itemize}
+
+%==================================================================================================
+\section{What the evidence establishes, and what to watch}\label{sec:interp}\label{sec:conclusion}
+
+Through mid-2026, a reversal proportional to the dot-com bust would reduce direct investment by
+0.43--0.48 pp of GDP less than in 2000--02 on the end-use and input-output measures. At equal elapsed
+time, however, the two booms look much closer. Future spending could
+change the comparison, and a lower import share could erase the difference.
+
+Under the literal preregistered rule, the smaller direct shock on these measures rejects the liquidity-trap route ``as
+stated.'' In the author's later judgment, made after the run, the narrower economic conclusion concerns
+investment alone. FRB/US can absorb the modeled fall in investment, stock prices and wider spreads with
+conventional cuts. It runs short of room when the bust also brings a sufficiently large share of the
+losses historically associated with credit booms, a share that rests heavily on 1928--30: without those
+peaks FRB/US binds in \loolBind\% of the combinations instead of \loofBind\% (Table~\ref{tab:twocal}). The
+frozen labels stand (common label \lab{traditions disagree} without tools, \lab{room suffices} with
+3 pp); on the corrected statistics every model is intermediate without tools. About one percentage point of additional
+rate-equivalent easing brings the ample-room share close to the design's 80\% threshold. Where the floor
+binds, rates can leave it years before output catches up. None of these results is a causal estimate of
+what a bust would do or a probability that one occurs; each is what the models imply for a stated set of
+busts.
+
+Who financed the investment, and who would bear the losses? The BEA updates due in 2027--29 will improve
+the spending estimate. Assessing the Fed's room also requires evidence on lenders' exposure, the depth of
+any stock-market fall and the stimulus unconventional policy could deliver.
+
+\paragraph{Reproducibility.} Code, the frozen record, the audit and later outputs, and the environment
+locks are in the repository (\path{room_to_cut/}; methods mapped to code and tests in
+\path{analysis/METHODS.md}). The JST-derived episode coding may be shared only under CC BY-NC-SA 4.0.
+
+\renewcommand{\bibfont}{\footnotesize}\setlength{\bibsep}{1pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

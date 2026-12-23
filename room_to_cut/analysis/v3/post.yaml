@@ -1,0 +1,249 @@
+label: 'POST-FREEZE deviation 3: post-processing of the audit''s saved tables'
+draws:
+  per_cell: 200
+  reused_across_cells_and_models: true
+  realized_family_counts_per_cell:
+    enduse: 79
+    io: 62
+    trade: 59
+  realized_family_shares:
+    enduse: 0.395
+    io: 0.31
+    trade: 0.295
+  trade_elements:
+    hs1: 26
+    hs3: 21
+    hs2: 12
+rules:
+  min_tools_room_suffices_0.8: 0.17
+  min_tools_exceedance_le_0.10: 0.73
+  min_tools_exceedance_le_0.05: 1.85
+  min_tools_exceedance_le_0.01: null
+  S_at:
+    '0': 0.7705092592592594
+    '1': 0.8853703703703707
+    '1.5': 0.9138888888888892
+    '2': 0.9410185185185187
+    '2.5': 0.9565277777777779
+    '3': 0.9744444444444446
+  B_at:
+    '0': 0.15986111111111112
+    '1': 0.08611111111111114
+    '1.5': 0.058981481481481496
+    '2': 0.04347222222222224
+    '2.5': 0.02555555555555556
+    '3': 0.01666666666666667
+  exact_ties_total: 0
+  S_equals_1_minus_B_shifted_max_gap: 4.440892098500626e-16
+  thirds_reweighted:
+    simulated_binding_share: 0.16296368281641874
+    gross_exceedance_share: 0.16296368281641874
+    room_suffices_share: 0.7666245563075355
+  equal_cell_weights:
+    simulated_binding_share: 0.15986111111111112
+    gross_exceedance_share: 0.15986111111111112
+    room_suffices_share: 0.7705092592592594
+  draw_halves:
+    draws_0_99:
+      simulated_binding_share: 0.1617592592592593
+      gross_exceedance_share: 0.1617592592592593
+    draws_100_199:
+      simulated_binding_share: 0.15796296296296297
+      gross_exceedance_share: 0.15796296296296297
+  variance_decomposition:
+    binding_indicator:
+      total: 0.13430553626543212
+      between_cells: 0.062353452932098784
+      within_cells_mean: 0.07195208333333333
+    C_gross:
+      total: 1.8545523453914918
+      between_cells: 1.1937545850191364
+      within_cells_mean: 0.6607977603723555
+  cells_binding:
+    at_least_half: 24
+    strict_majority: 24
+    exactly_half: 0
+    any: 60
+  cells_binding_by: null
+nk:
+  min_tools_room_suffices_0.8: 0.19
+  min_tools_exceedance_le_0.10: 0.44
+  min_tools_exceedance_le_0.05: 1.1
+  min_tools_exceedance_le_0.01: 2.18
+  S_at:
+    '0': 0.7593055555555557
+    '1': 0.9073148148148151
+    '1.5': 0.9429166666666668
+    '2': 0.9689814814814816
+    '2.5': 0.9847685185185187
+    '3': 0.994351851851852
+  B_at:
+    '0': 0.14819444444444443
+    '1': 0.05708333333333335
+    '1.5': 0.031018518518518525
+    '2': 0.015231481481481486
+    '2.5': 0.0056481481481481495
+    '3': 0.0011574074074074078
+  exact_ties_total: 0
+  S_equals_1_minus_B_shifted_max_gap: 4.440892098500626e-16
+  thirds_reweighted:
+    simulated_binding_share: 0.1502398350924672
+    gross_exceedance_share: 0.1502398350924672
+    room_suffices_share: 0.7567804214556146
+  equal_cell_weights:
+    simulated_binding_share: 0.14819444444444443
+    gross_exceedance_share: 0.14819444444444443
+    room_suffices_share: 0.7593055555555557
+  draw_halves:
+    draws_0_99:
+      simulated_binding_share: 0.14907407407407405
+      gross_exceedance_share: 0.14907407407407405
+    draws_100_199:
+      simulated_binding_share: 0.14731481481481482
+      gross_exceedance_share: 0.14731481481481482
+  variance_decomposition:
+    binding_indicator:
+      total: 0.12623285108024693
+      between_cells: 0.05974141589506173
+      within_cells_mean: 0.06649143518518517
+    C_gross:
+      total: 0.9841101774769628
+      between_cells: 0.7054265387918263
+      within_cells_mean: 0.2786836386851367
+  cells_binding:
+    at_least_half: 20
+    strict_majority: 16
+    exactly_half: 4
+    any: 48
+  cells_binding_by: null
+frbus:
+  min_tools_room_suffices_0.8: 1.01
+  min_tools_exceedance_le_0.10: 1.76
+  min_tools_exceedance_le_0.05: null
+  min_tools_exceedance_le_0.01: null
+  S_at:
+    '0': 0.6502314814814816
+    '1': 0.7997685185185186
+    '1.5': 0.8517129629629632
+    '2': 0.8864814814814818
+    '2.5': 0.9128240740740744
+    '3': 0.9320833333333338
+  B_at:
+    '0': 0.2680555555555556
+    '1': 0.14828703703703702
+    '1.5': 0.11351851851851856
+    '2': 0.08717592592592593
+    '2.5': 0.06791666666666668
+    '3': 0.05037037037037038
+  exact_ties_total: 0
+  S_equals_1_minus_B_shifted_max_gap: 4.440892098500626e-16
+  thirds_reweighted:
+    simulated_binding_share: 0.2713248682839061
+    gross_exceedance_share: 0.2713248682839061
+    room_suffices_share: 0.6469627716571009
+  equal_cell_weights:
+    simulated_binding_share: 0.2680555555555556
+    gross_exceedance_share: 0.2680555555555556
+    room_suffices_share: 0.6502314814814816
+  draw_halves:
+    draws_0_99:
+      simulated_binding_share: 0.26583333333333337
+      gross_exceedance_share: 0.26583333333333337
+    draws_100_199:
+      simulated_binding_share: 0.27027777777777784
+      gross_exceedance_share: 0.27027777777777784
+  variance_decomposition:
+    binding_indicator:
+      total: 0.19620177469135805
+      between_cells: 0.10674992283950616
+      within_cells_mean: 0.08945185185185184
+    C_gross:
+      total: 3.1851754470064306
+      between_cells: 2.1260225232334693
+      within_cells_mean: 1.0591529237729613
+  cells_binding:
+    at_least_half: 28
+    strict_majority: 26
+    exactly_half: 2
+    any: 60
+  cells_binding_by:
+    R_label:
+      '0.25':
+        at_least_half: 7
+        strict_majority: 6
+      '0.5':
+        at_least_half: 7
+        strict_majority: 6
+      '1.0':
+        at_least_half: 7
+        strict_majority: 7
+      rho2001:
+        at_least_half: 7
+        strict_majority: 7
+    speed:
+      '12':
+        at_least_half: 8
+        strict_majority: 8
+      '4':
+        at_least_half: 12
+        strict_majority: 10
+      '8':
+        at_least_half: 8
+        strict_majority: 8
+    d_label:
+      '0.2':
+        at_least_half: 0
+        strict_majority: 0
+      '0.4':
+        at_least_half: 12
+        strict_majority: 12
+      d2000:
+        at_least_half: 16
+        strict_majority: 14
+    w:
+      '0.0':
+        at_least_half: 0
+        strict_majority: 0
+      '0.5':
+        at_least_half: 4
+        strict_majority: 2
+      '1.0':
+        at_least_half: 24
+        strict_majority: 24
+credit_basis:
+  matrix:
+  - - 0.7934705412565545
+    - 2.656208586415687e-14
+    - 2.656208586415687e-14
+    - 2.656208586415687e-14
+    - 2.656208586415687e-14
+  - - 0.08507879656952674
+    - 0.8084429774504065
+    - 2.5521251778570786e-14
+    - 2.5521251778570786e-14
+    - 2.5569824035898137e-14
+  - - -0.08326739178170409
+    - 0.08129723673123204
+    - 0.8236151865409115
+    - 4.057941049157021e-14
+    - 4.053484978228106e-14
+  - - -0.17405201877977405
+    - -0.08704548513178918
+    - 0.07943328312200448
+    - 0.8338815209724508
+    - 6.353462677841093e-14
+  - - -0.1789885640746553
+    - -0.17624407873723164
+    - -0.08946484378046894
+    - 0.07640628794130966
+    - 0.8417764062582714
+  condition_number: 1.4675105043589949
+  singular_values:
+  - 1.0324726512772282
+  - 0.9020363971779031
+  - 0.7660122054888757
+  - 0.7388733443097815
+  - 0.7035538404736733
+seconds: 0.2
+cores:
+- 7

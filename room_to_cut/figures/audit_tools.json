@@ -1,0 +1,48 @@
+{
+  "figure": "audit_tools",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 39,
+    "layer2": 39
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 28891,
+  "vector_render_s": 0.066,
+  "final_pdf_bytes": 28891,
+  "final_render_s": 0.066,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 3.6,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "audit_tools.pdf",
+    "png_light": "audit_tools-light.png",
+    "png_dark": "audit_tools-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "audit_tools-dark.png": {
+      "colors": 256,
+      "bytes_before": 122336,
+      "bytes_after": 46423
+    },
+    "audit_tools-light.png": {
+      "colors": 256,
+      "bytes_before": 115512,
+      "bytes_after": 46327
+    }
+  }
+}

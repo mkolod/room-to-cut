@@ -1,0 +1,233 @@
+% If the AI boom breaks: general-reader edition of Room to Cut?, version 7.4 (2026-12-23). Numbers as in version 7.1.
+% Build: tectonic -X compile popsci.tex (needs the Source Sans 3 font installed).
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Source Sans 3}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\definecolor{ink}{HTML}{1B1B1B}
+\definecolor{accent}{HTML}{0072B2}
+\definecolor{muted}{HTML}{4A4A4A}
+\definecolor{boxbg}{HTML}{F2F5F8}
+\newcommand{\dev}{}
+\input{../paper/tables/audit_macros.tex}
+\input{../paper/tables/v5_loo_macros.tex}
+\linespread{1.1}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{muted}ECONOMICS / MONETARY POLICY}
+\fancyhead[R]{\footnotesize\color{muted}23 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\color{muted}\emph{Room to Cut?} / General-reader edition}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage}
+
+\begin{document}
+
+{\Huge\bfseries\color{ink} If the AI boom breaks\par}
+\vspace{8pt}
+{\Large\color{muted} How far would the Federal Reserve have to cut interest rates? A comparison with the
+dot-com bust points to a question about the people who financed the boom.\par}
+\vspace{10pt}
+{\large Marek Kolodziej}\quad{\color{muted}Version 7.4, 23 December 2026}\\[2pt]
+{\small\color{muted} A general-reader edition of \emph{Room to Cut? An AI Investment Bust at the Lower
+Bound}.\par}
+
+\vspace{6pt}
+After the dot-com bubble burst, American technology investment fell by roughly a percentage point of
+GDP. The federal funds rate eventually reached 1\%, about 5\textonehalf{} percentage points below its peak in
+2000. In October 2026, Paul Krugman asked what would happen if the AI boom ended the same way. With the
+Fed's rate near 4\%, another cut of that size would take it below zero.
+
+It is an unsettling piece of arithmetic. But the Fed might need a smaller cut this time. Or the fallout
+elsewhere in the economy might be large enough to exhaust its room even if the fall in investment itself
+were modest. In \emph{Room to Cut?}, Marek Kolodziej works through both possibilities. He starts with
+purchases of equipment and software, then asks what happens when stock prices fall, lenders charge more
+and households have less wealth to spend.
+
+Consider a cancelled order for a computer. If the computer would have been imported, the price on the
+order tells us little about how much American production has been lost. Now consider two investors who
+have each seen the value of an asset fall. One paid in cash. The other borrowed and still owes the
+lender. The loss in market value can be the same while the consequences for spending and lending differ.
+National spending accounts help with the first question. They tell us much less about the second.
+
+\section*{How much room was there?}
+
+The study starts the Fed's rate at 3.875\%, the midpoint of its October target range, and sets its
+effective floor at 0.125\%. That leaves 3.75 percentage points of conventional cuts. (On 9 December the Fed
+raised its range by a quarter point, to 4--4.25\%. The study was not rerun from the higher rate.) Some of that room
+might be used even without a bust. If rates were already heading down, the Fed would have less room left
+when the bad news arrived.
+
+\section*{What counts as an AI investment?}
+
+The national accounts have no single line for AI. The paper uses spending on information-processing
+equipment and software, subtracting an estimate of imported finished equipment. It treats software as
+domestic and leaves out structures, including data centers. The measure includes computers bought for
+other purposes. It tracks dollars spent as a share of GDP, so a price change can move it even if the
+quantity purchased stays the same.
+
+On the main estimate, this share rose by 0.44 percentage points from late 2022 to mid-2026. During the
+dot-com boom it rose by 0.89 points. But the older boom had 23 quarters to build up. Give it just 14, the
+length of the recent window, and the increase ranges from 0.47 to 0.64 points depending on when the clock
+starts. At the low end, the difference between the booms is smaller than the uncertainty about imports.
+If the imported share of equipment had fallen from 87\% to the roughly 60\% that one Federal Reserve staff
+paper reports for high-tech capital goods, even the gap with the full dot-com boom would vanish
+(a calculation made after the results were known).
+These are the booms so far; the AI boom may not be over.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/h1_shock.pdf}
+\caption*{\textbf{Figure 1 from the paper.} In the upper panel, zero means a repeat of the 2000--02
+investment loss. Every estimate lies to its left. The lower panel adjusts each boom for its preceding
+trend. Units: percentage points of GDP.}
+\end{figure}
+
+After the dot-com peak, the investment share fell by 0.95 points, slightly more than its earlier rise.
+Apply that same proportion to the recent rise and the implied fall is about 0.47 points. The difference
+between the two busts is therefore about 0.48 points on the main estimate (Figure 1). It is possible to
+measure that direct hit without knowing how much a recession would cost. The next step is to ask who else
+cuts spending.
+
+\section*{The shadow of 1929}
+
+To see how a stock-market loss might spread, the paper turns to 150 years of financial history across
+16 countries. It compares stock-market busts that followed unusually rapid growth in bank lending with
+busts that followed more ordinary lending. Five years after the peak, output per person was about 3.6\%
+lower in the first group relative to the second. The estimate is imprecise. Its 95\% interval runs from
+about 7.3\% lower to 0.3\% higher.
+
+The stress test asks what would happen if an AI bust produced none, half or all of that extra historical
+loss, scaled to the size of the stock-market fall. In every case, the Fed's FRB/US model already allows
+falling wealth to depress spending and wider credit spreads to raise borrowing costs. The historical loss
+is imposed on top. Some of the same damage may therefore enter twice. The table below counts how often
+the policy rate reaches its floor in each case.
+
+\begin{center}
+\fcolorbox{muted}{boxbg}{\begin{minipage}{0.94\textwidth}
+\vspace{4pt}
+{\bfseries\color{ink} How often did the policy rate reach its floor? (FRB/US)}\par
+\vspace{4pt}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\centering\arraybackslash}p{0.17\textwidth}>{\centering\arraybackslash}p{0.17\textwidth}>{\centering\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Extra historical loss added to each bust}} \\
+\cmidrule(l){2-4}
+\textbf{History used to estimate the extra loss} & \textbf{None of it} & \textbf{Half of it} & \textbf{All of it} \\
+\midrule
+Full sample, 1870--2020 & 0 & 1,720 & 4,070 \\
+Without the 1928--30 peaks & 0 & 71 & 545 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}{\footnotesize\color{muted} Each entry counts cases out of 7,200 at that setting. The
+counts describe the stress test, not the chance of a real-world outcome. Source: main paper, Table 1.}
+\vspace{4pt}
+\end{minipage}}
+\end{center}
+
+The second row changes only the historical calibration. Fourteen peaks from 1928--30 drop out of the
+estimate, and the five-year difference shrinks to about 0.18\%. Even at full weight, the rate now reaches
+its floor in 545 cases, down from 4,070. That is a large change for a decision about which years belong in
+the comparison.
+
+There is no obvious reason to erase the Great Depression from a study of financial distress. There is
+also no reason to assume its experience will recur. The counts tell us how much that judgment matters.
+The paper gives each combination of assumptions equal weight. Nothing in the exercise tells us how likely
+any one of them is for the United States today.
+
+\section*{When the Fed can raise rates again}
+
+Suppose a bust does send interest rates to the floor. In the main FRB/US runs that reach it, the median
+longest spell lasts five quarters. The comparable American spell in 2009--15 lasted 28 quarters. But a
+central bank's first chance to lift rates is a poor guide to when households and businesses have
+recovered (Figure 3).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{../figures/v3_survival.pdf}
+\caption*{\textbf{Figure 3 from the paper.} Both lines follow the same 5,790 cases that reach the floor.
+The lower line tracks output. The upper line tracks unemployment, for which the paper uses a tighter
+recovery threshold.}
+\end{figure}
+
+The paper starts a second clock at the beginning of the bust. Output has recovered once it comes within
+half a percentage point of the path it would have followed without the bust and stays there for the rest
+of the simulation. The median is 25 quarters, a little over six years. An economy can grow throughout
+much of that time and still be poorer than it otherwise would have been.
+
+The far end of the chart depends on what happens to financial markets after the crash. In the main
+experiment, stocks stay down and borrowing spreads stay wide for all 60 quarters. Some 941 of the 5,790
+cases still miss the output threshold at the end. All come from the deepest stock-market fall, and the
+median miss among them is just 0.016 percentage points beyond the cutoff.
+
+Let the two financial shocks fade by half every eight quarters, and all 4,507 cases that still reach the
+floor eventually recover within the simulation. Among those same cases, typical recovery takes 22
+quarters with fading shocks and 25 with persistent ones. A recovery lasting several years survives the
+change. The apparent 15-year tail disappears.
+
+\section*{What could policy buy?}
+
+The floor limits the short-term interest rate. The Fed can still buy assets or use guidance about future
+policy to try to lower borrowing costs. The study asks how much extra easing these measures would have to
+deliver. It credits them with the immediate effect of an equivalent rate cut, a generous assumption for
+tools that may work with a lag (Figure 2).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/h2_corrected.pdf}
+\caption*{\textbf{Figure 2 from the paper.} Read the FRB/US row in each panel. To the right of zero, a
+scenario needs more easing than the Fed is assumed to have. The lower panel credits other tools with the
+equivalent of three additional percentage points of cuts.}
+\end{figure}
+
+At the equivalent of one extra point of cuts, 17,275 of 21,600 cases retain at least half a point of
+room. That is five cases shy of the study's four-in-five benchmark, a difference too small to distinguish
+given simulation error. At three extra points, roughly 5\% of cases still exhaust the assumed room. The
+calculation gives no dollar figure for the bonds the Fed would need to buy.
+
+Congress could buy time too. In the model, two years of government purchases worth 1\% of GDP raise
+output over the first five years. Whether the gain lasts depends on the tax response. With the model's
+debt-stabilizing tax rule, the cumulative gain has turned negative by year 15. Switch the rule off and it
+remains positive. The financing decision matters even after the purchases end.
+
+The next release of investment data may sharpen the tally of computers and software bought at home. It
+will say less about the question that separates a manageable bust from the most damaging simulations. If
+expected AI revenues fail to arrive, whose balance sheets take the loss, and how much spending or lending
+will they cut as a result?
+
+%-------------------------------------------------------------------------------------------------
+\section*{Sources and methods note}
+
+{\small The analysis plan, code and configuration were internally frozen before the outcome run (an
+internal record, not independently time-stamped); a later rerun by the author reproduced it within tiny
+numerical differences (the author's own check, not an independent replication). The exceptions were each
+decided after the freeze and logged before they ran: the corrected room accounting of the audit, the
+re-estimate without the 1928--30 peaks (the second row of the table), the alternative stock-market falls,
+the fading-shock check and a refit that brings the model's delivered extra loss much closer to its target
+(it lowers the share of all 21,600 cases that reach the floor from 26.8\% to 23.9\%; the frozen counts
+above stand). AI disclosure: the author used an AI assistant (Claude, Anthropic) for coding and drafting and reviewed all content, for which the author is responsible. Data: US national accounts and trade data (BEA,
+Census), Federal Reserve Financial Accounts, the Jord\`a--Schularick--Taylor Macrohistory Database, the New
+York Fed's natural-rate estimates and the FRB/US model published by the Federal Reserve Board.
+
+Source: Marek Kolodziej, \emph{Room to Cut? An AI Investment Bust at the Lower Bound}, version 7.4 and
+technical supplement (23 December 2026);
+\href{https://github.com/mkolod/room-to-cut/tree/main/room_to_cut/paper}{github.com/mkolod/room-to-cut,
+room\_to\_cut/paper}. Krugman's argument:
+\href{https://paulkrugman.substack.com/p/the-crisis-next-time}{``The Crisis Next Time'' (25 October
+2026)}.\par}
+
+\end{document}

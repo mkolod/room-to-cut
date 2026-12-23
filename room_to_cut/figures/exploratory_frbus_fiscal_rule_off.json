@@ -1,0 +1,53 @@
+{
+  "figure": "exploratory_frbus_fiscal_rule_off",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 2,
+    "layer2": 4,
+    "layer3": 4,
+    "layer4": 4,
+    "layer5": 8,
+    "layer6": 8,
+    "layer7": 2
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 28814,
+  "vector_render_s": 0.079,
+  "final_pdf_bytes": 28814,
+  "final_render_s": 0.079,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 3.8,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "exploratory_frbus_fiscal_rule_off.pdf",
+    "png_light": "exploratory_frbus_fiscal_rule_off-light.png",
+    "png_dark": "exploratory_frbus_fiscal_rule_off-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "exploratory_frbus_fiscal_rule_off-dark.png": {
+      "colors": 256,
+      "bytes_before": 137859,
+      "bytes_after": 57330
+    },
+    "exploratory_frbus_fiscal_rule_off-light.png": {
+      "colors": 256,
+      "bytes_before": 133435,
+      "bytes_after": 58141
+    }
+  }
+}

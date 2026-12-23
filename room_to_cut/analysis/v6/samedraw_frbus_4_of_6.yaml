@@ -1,0 +1,29 @@
+fam: frbus
+chunk: 4
+chunks: 6
+cells:
+- 4
+- 10
+- 16
+- 22
+- 28
+- 34
+- 40
+- 46
+- 52
+- 58
+- 64
+- 70
+- 76
+- 82
+- 88
+- 94
+- 100
+- 106
+draws: 50
+pairs: 3600
+seconds_main: 2411.2
+seconds_per_pair: 0.6697829837931527
+seconds: 2419.2
+cores:
+- 0

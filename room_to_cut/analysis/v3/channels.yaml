@@ -1,0 +1,363 @@
+no_wealth:
+  all:
+    pairs: 5400
+    simulated_binding_share: 0.16185185185185186
+    gross_exceedance_share: 0.16185185185185186
+    C_gross_median: 1.7657066718346006
+    aud_rec_gap_q_binding:
+      median: 22.0
+      p05: 20.0
+      p95: 24.0
+      p025: 20.0
+      p975: 25.0
+      n: 874
+    aud_rec_gap_q_binding_censored: 0.0
+    aud_rec_u_q_binding:
+      median: 25.0
+      p05: 22.0
+      p95: 28.0
+      p025: 22.0
+      p975: 28.0
+      n: 874
+    aud_rec_u_q_binding_censored: 0.0
+    aud_loss60_bound_binding:
+      median: 34.61141540296063
+      p05: 22.169230769056785
+      p95: 82.71800106099363
+      p025: 20.413005630665072
+      p975: 105.76550695326485
+      n: 874
+    aud_loss20_bound_binding:
+      median: 62.05746515809973
+      p05: 40.136753771418554
+      p95: 120.51619011102055
+      p025: 38.120012435615564
+      p975: 145.11313319917605
+      n: 874
+  by_w:
+    '0':
+      pairs: 1800
+      simulated_binding_share: 0.0
+      gross_exceedance_share: 0.0
+      C_gross_median: 1.0520280010701293
+    '0.5':
+      pairs: 1800
+      simulated_binding_share: 0.05999999999999999
+      gross_exceedance_share: 0.05999999999999999
+      C_gross_median: 2.0788790474730887
+      aud_rec_gap_q_binding:
+        median: 20.0
+        p05: 20.0
+        p95: 20.0
+        p025: 20.0
+        p975: 20.7999999999999
+        n: 108
+      aud_rec_gap_q_binding_censored: 0.0
+      aud_rec_u_q_binding:
+        median: 24.0
+        p05: 22.0
+        p95: 24.0
+        p025: 22.0
+        p975: 24.0
+        n: 108
+      aud_rec_u_q_binding_censored: 0.0
+      aud_loss60_bound_binding:
+        median: 27.57455346458673
+        p05: 23.462547614707198
+        p95: 34.68186934284081
+        p025: 22.51994459815069
+        p975: 35.075792417306786
+        n: 108
+      aud_loss20_bound_binding:
+        median: 51.12661550104901
+        p05: 45.606956255539494
+        p95: 60.62832203600581
+        p025: 44.643585432157266
+        p975: 60.85248558030534
+        n: 108
+    '1':
+      pairs: 1800
+      simulated_binding_share: 0.4255555555555555
+      gross_exceedance_share: 0.4255555555555555
+      C_gross_median: 3.3170279117411043
+      aud_rec_gap_q_binding:
+        median: 22.0
+        p05: 20.0
+        p95: 24.0
+        p025: 20.0
+        p975: 25.0
+        n: 766
+      aud_rec_gap_q_binding_censored: 0.0
+      aud_rec_u_q_binding:
+        median: 25.0
+        p05: 22.0
+        p95: 28.0
+        p025: 22.0
+        p975: 28.0
+        n: 766
+      aud_rec_u_q_binding_censored: 0.0
+      aud_loss60_bound_binding:
+        median: 36.81754887826774
+        p05: 21.814354920867956
+        p95: 84.9588547343942
+        p025: 20.03559034629949
+        p975: 107.09740108283778
+        n: 766
+      aud_loss20_bound_binding:
+        median: 64.91954362003847
+        p05: 39.63670144766482
+        p95: 123.74940215029413
+        p025: 37.89260884879145
+        p975: 146.27423148494688
+        n: 766
+no_spread:
+  all:
+    pairs: 5400
+    simulated_binding_share: 0.21740740740740747
+    gross_exceedance_share: 0.21740740740740747
+    C_gross_median: 2.121181547895132
+    aud_rec_gap_q_binding:
+      median: 22.0
+      p05: 21.0
+      p95: 26.0
+      p025: 20.0
+      p975: 26.0
+      n: 1174
+    aud_rec_gap_q_binding_censored: 0.0
+    aud_rec_u_q_binding:
+      median: 28.0
+      p05: 25.0
+      p95: 60.0
+      p025: 23.0
+      p975: 60.0
+      n: 1174
+    aud_rec_u_q_binding_censored: 0.22657580919931858
+    aud_loss60_bound_binding:
+      median: 52.44004750909568
+      p05: 37.85091270750092
+      p95: 107.02262418805738
+      p025: 24.852145743569714
+      p975: 129.1550149813315
+      n: 1174
+    aud_loss20_bound_binding:
+      median: 63.381259491275394
+      p05: 43.787350344145295
+      p95: 125.95884666982917
+      p025: 41.982438609281665
+      p975: 150.66530962854185
+      n: 1174
+  by_w:
+    '0':
+      pairs: 1800
+      simulated_binding_share: 0.0
+      gross_exceedance_share: 0.0
+      C_gross_median: 1.5611220226149025
+    '0.5':
+      pairs: 1800
+      simulated_binding_share: 0.14
+      gross_exceedance_share: 0.14
+      C_gross_median: 2.572494835478182
+      aud_rec_gap_q_binding:
+        median: 22.0
+        p05: 21.0
+        p95: 24.0
+        p025: 20.0
+        p975: 24.0
+        n: 252
+      aud_rec_gap_q_binding_censored: 0.0
+      aud_rec_u_q_binding:
+        median: 60.0
+        p05: 25.0
+        p95: 60.0
+        p025: 24.0
+        p975: 60.0
+        n: 252
+      aud_rec_u_q_binding_censored: 0.5595238095238095
+      aud_loss60_bound_binding:
+        median: 45.16410314251771
+        p05: 39.793006622747455
+        p95: 59.901192830750574
+        p025: 38.951487468620826
+        p975: 61.10871361315219
+        n: 252
+      aud_loss20_bound_binding:
+        median: 52.5180337215808
+        p05: 44.02927881484484
+        p95: 70.46053722368691
+        p025: 43.29415885945928
+        p975: 71.79315561072468
+        n: 252
+    '1':
+      pairs: 1800
+      simulated_binding_share: 0.5122222222222221
+      gross_exceedance_share: 0.5122222222222221
+      C_gross_median: 3.8260037076906355
+      aud_rec_gap_q_binding:
+        median: 24.0
+        p05: 20.0
+        p95: 26.0
+        p025: 20.0
+        p975: 27.0
+        n: 922
+      aud_rec_gap_q_binding_censored: 0.0
+      aud_rec_u_q_binding:
+        median: 28.0
+        p05: 25.0
+        p95: 60.0
+        p025: 23.0
+        p975: 60.0
+        n: 922
+      aud_rec_u_q_binding_censored: 0.13557483731019523
+      aud_loss60_bound_binding:
+        median: 55.22197676824567
+        p05: 36.739793149050804
+        p95: 110.33163190436194
+        p025: 24.340858026896722
+        p975: 132.51513202274973
+        n: 922
+      aud_loss20_bound_binding:
+        median: 68.72051311376268
+        p05: 43.61275340597965
+        p95: 130.0932260546554
+        p025: 41.589344226092166
+        p975: 153.43098539635614
+        n: 922
+no_historical:
+  all:
+    pairs: 5400
+    simulated_binding_share: 0.0
+    gross_exceedance_share: 0.0
+    C_gross_median: 1.926542425900227
+  by_w:
+    '0':
+      pairs: 1800
+      simulated_binding_share: 0.0
+      gross_exceedance_share: 0.0
+      C_gross_median: 1.926542425900227
+    '0.5':
+      pairs: 1800
+      simulated_binding_share: 0.0
+      gross_exceedance_share: 0.0
+      C_gross_median: 1.926542425900227
+    '1':
+      pairs: 1800
+      simulated_binding_share: 0.0
+      gross_exceedance_share: 0.0
+      C_gross_median: 1.926542425900227
+historical_only:
+  all:
+    pairs: 5400
+    simulated_binding_share: 0.12870370370370374
+    gross_exceedance_share: 0.12870370370370374
+    C_gross_median: 1.4654046733297603
+    aud_rec_gap_q_binding:
+      median: 20.0
+      p05: 20.0
+      p95: 24.0
+      p025: 20.0
+      p975: 24.0
+      n: 695
+    aud_rec_gap_q_binding_censored: 0.0
+    aud_rec_u_q_binding:
+      median: 24.0
+      p05: 22.0
+      p95: 27.0
+      p025: 22.0
+      p975: 27.0
+      n: 695
+    aud_rec_u_q_binding_censored: 0.0
+    aud_loss60_bound_binding:
+      median: 19.101477716060543
+      p05: 8.000285519105939
+      p95: 73.28890276432698
+      p025: 7.259695751865574
+      p975: 83.78517860311845
+      n: 695
+    aud_loss20_bound_binding:
+      median: 60.92064649290667
+      p05: 39.374626725775656
+      p95: 128.66105454085024
+      p025: 35.47907587004276
+      p975: 139.2266795103585
+      n: 695
+  by_w:
+    '0':
+      pairs: 1800
+      simulated_binding_share: 0.0
+      gross_exceedance_share: 0.0
+      C_gross_median: 0.6535743222162251
+    '0.5':
+      pairs: 1800
+      simulated_binding_share: 0.02555555555555556
+      gross_exceedance_share: 0.02555555555555556
+      C_gross_median: 1.6972580404553153
+      aud_rec_gap_q_binding:
+        median: 20.0
+        p05: 20.0
+        p95: 20.0
+        p025: 20.0
+        p975: 20.0
+        n: 46
+      aud_rec_gap_q_binding_censored: 0.0
+      aud_rec_u_q_binding:
+        median: 22.0
+        p05: 22.0
+        p95: 22.0
+        p025: 22.0
+        p975: 22.0
+        n: 46
+      aud_rec_u_q_binding_censored: 0.0
+      aud_loss60_bound_binding:
+        median: 12.003460195621782
+        p05: 8.301678204728619
+        p95: 14.144860155452534
+        p025: 7.965280970183379
+        p975: 14.562024983581772
+        n: 46
+      aud_loss20_bound_binding:
+        median: 51.33922996018154
+        p05: 43.70309405753188
+        p95: 53.955658217441105
+        p025: 42.240440425607936
+        p975: 54.89646306443893
+        n: 46
+    '1':
+      pairs: 1800
+      simulated_binding_share: 0.3605555555555556
+      gross_exceedance_share: 0.3605555555555556
+      C_gross_median: 2.931365361018612
+      aud_rec_gap_q_binding:
+        median: 20.0
+        p05: 20.0
+        p95: 24.0
+        p025: 20.0
+        p975: 24.0
+        n: 649
+      aud_rec_gap_q_binding_censored: 0.0
+      aud_rec_u_q_binding:
+        median: 24.0
+        p05: 22.0
+        p95: 27.0
+        p025: 22.0
+        p975: 27.0
+        n: 649
+      aud_rec_u_q_binding_censored: 0.0
+      aud_loss60_bound_binding:
+        median: 20.06461787641133
+        p05: 7.909063897020775
+        p95: 74.42265691414615
+        p025: 7.234288016584302
+        p975: 83.97434703337788
+        n: 649
+      aud_loss20_bound_binding:
+        median: 62.19680412279669
+        p05: 38.90042032039434
+        p95: 129.62012230476316
+        p025: 35.36399979005674
+        p975: 139.73083348881812
+        n: 649
+seconds: 1766.6
+cores:
+- 7
+- 8
+- 9

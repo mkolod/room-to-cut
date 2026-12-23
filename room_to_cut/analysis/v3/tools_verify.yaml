@@ -1,0 +1,15 @@
+T=1:
+  pairs: 5400
+  simulated_binding: 0.15166666666666667
+  gross_exceedance: 0.15166666666666667
+  disagreements: 0
+T=2:
+  pairs: 5400
+  simulated_binding: 0.08425925925925926
+  gross_exceedance: 0.08425925925925926
+  disagreements: 0
+seconds: 458.9
+cores:
+- 7
+- 8
+- 9

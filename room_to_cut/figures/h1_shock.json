@@ -1,0 +1,53 @@
+{
+  "figure": "h1_shock",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 2,
+    "layer2": 2,
+    "layer3": 2,
+    "layer4": 2,
+    "layer5": 2,
+    "layer6": 10,
+    "layer7": 10
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 32541,
+  "vector_render_s": 0.083,
+  "final_pdf_bytes": 32541,
+  "final_render_s": 0.083,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 4.6,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "h1_shock.pdf",
+    "png_light": "h1_shock-light.png",
+    "png_dark": "h1_shock-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "h1_shock-dark.png": {
+      "colors": 256,
+      "bytes_before": 138775,
+      "bytes_after": 60267
+    },
+    "h1_shock-light.png": {
+      "colors": 256,
+      "bytes_before": 132376,
+      "bytes_after": 59857
+    }
+  }
+}

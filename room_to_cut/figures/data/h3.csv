@@ -1,0 +1,8 @@
+model,quantity,verdict,share_binding,common,lower_0.9,median,upper_0.9,share_pos,share_neg
+Rules,dQ,inconclusive,0.1598611111,inconclusive: the traditions disagree,-1,15,20,0.942948161,0.0518389806
+NK,dQ,shorter detected,0.1481944444,inconclusive: the traditions disagree,-24,-9,-8,0,1
+FRB/US,dQ,shorter detected,0.2680555556,inconclusive: the traditions disagree,-27,-23,-17,0,1
+NK,H3_cum_gap_logratio,inconclusive,,,-3.489205189,3.682698463,5.261243696,0.8840987192,0.1159012808
+NK,H3_cum_u_gap_logratio,inconclusive,,,-4.458316664,2.713586988,4.292132221,0.8553577007,0.1446422993
+FRB/US,H3_cum_gap_logratio,inconclusive,,,-2.883791272,-0.9559931216,0.3190440664,0.1303972366,0.8696027634
+FRB/US,H3_cum_u_gap_logratio,smaller detected,,,-3.469357525,-1.559524278,-0.3344274465,0.01813471503,0.981865285

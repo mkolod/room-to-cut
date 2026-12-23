@@ -1,0 +1,75 @@
+tolerance_pp: 0.1
+pairs: 14400
+max_abs_miss_after:
+  max: 5.2513923971642456
+  median: 0.00024725604066178075
+  p95: 0.21882989549560916
+  p99: 1.289375330440939
+max_abs_miss_before:
+  max: 5.786927738094121
+  median: 0.1911281365792663
+  p95: 1.8176526084923357
+above_tol:
+  all: 1095
+  share: 0.07604166666666666
+  binding_after: 1095
+  binding_after_n: 5154
+  nonbinding_after: 0
+  nonbinding_after_n: 9246
+above_tol_before: 9627
+above_tol_detail:
+  label: descriptive, added after the count
+  largest_miss_adds_loss_share: 1.0
+  largest_miss_year_counts:
+  - 0
+  - 0
+  - 0
+  - 643
+  - 452
+  cells: 24
+  max_abs_miss_median: 0.3013698317600362
+  gross_beyond_floor_after:
+    min: 1.4692947517127806
+    median: 2.9038537819630577
+  min_gross_beyond_floor_minus_miss: 1.3444904925899426
+by_step:
+- step: 0
+  median: 0.1911281365792663
+  p95: 1.8176526084923357
+- step: 1
+  median: 0.036736356244906454
+  p95: 1.1110192512928658
+- step: 2
+  median: 0.0067754754717839205
+  p95: 0.6109368604513328
+- step: 3
+  median: 0.0012873431151774195
+  p95: 0.372825677409088
+- step: 4
+  median: 0.00024725604066178075
+  p95: 0.21882989549560916
+example:
+  cell: 89
+  draw: 67
+  target:
+  - -1.3156907375565075
+  - -0.07552946767031495
+  - -0.13237508193561023
+  - -2.6309733104979536
+  - -4.89855067975466
+  realized_before:
+  - -1.4573142216940178
+  - -0.025762348136837476
+  - -0.14402745830570574
+  - -3.1550188002163435
+  - -6.400081583692226
+  realized_after:
+  - -1.315790592428754
+  - -0.0754881530312802
+  - -0.13238761377707364
+  - -2.6355436062254785
+  - -5.021030922089523
+  binds_before: true
+  binds_after: true
+  G_before: 2.4082096961102337
+  G_after: 1.6031645858461747

@@ -1,0 +1,437 @@
+pairs:
+- cell: 98
+  draw: 193
+  frozen:
+    min_gap: -2980.74918233405
+    spell: 20
+    start: 0
+  horizon_300:
+    min_gap: -2980.74918233405
+    spell: 20
+    start: 0
+  delayed_8q:
+    min_gap: -74305.79934624452
+    spell: 28
+    start: 0
+  sequential:
+    min_gap: -3.075474363361724e+35
+    spell: 18
+    start: 2
+- cell: 35
+  draw: 51
+  frozen:
+    min_gap: -7327.710258013798
+    spell: 20
+    start: 0
+  horizon_300:
+    min_gap: -7327.710258013798
+    spell: 20
+    start: 0
+  delayed_8q:
+    min_gap: -187497.23076757524
+    spell: 28
+    start: 0
+  sequential:
+    min_gap: -5.247360983651781e+35
+    spell: 19
+    start: 1
+- cell: 95
+  draw: 127
+  frozen:
+    min_gap: -1569.8557995292585
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -1569.8557995292585
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -39136.10530393612
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -2.563019023174445e+35
+    spell: 16
+    start: 4
+- cell: 14
+  draw: 75
+  frozen:
+    min_gap: -174.92403195087076
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -174.92403195087076
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -3482.5974712501747
+    spell: 26
+    start: 0
+  sequential:
+    min_gap: -1.6072908198394039e+35
+    spell: 16
+    start: 4
+- cell: 43
+  draw: 106
+  frozen:
+    min_gap: -140.49161621478908
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -140.49161621478908
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -2388.8162238037885
+    spell: 26
+    start: 0
+  sequential:
+    min_gap: -1.4564476766820657e+35
+    spell: 17
+    start: 3
+- cell: 59
+  draw: 100
+  frozen:
+    min_gap: -1253.360051117874
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -1253.360051117874
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -30886.438638055428
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -2.6261100797846355e+35
+    spell: 12
+    start: 8
+- cell: 34
+  draw: 69
+  frozen:
+    min_gap: -657.6184506105898
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -657.6184506105898
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -15074.278970170251
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -1.8585873563723246e+35
+    spell: 19
+    start: 1
+- cell: 89
+  draw: 60
+  frozen:
+    min_gap: -823.3481410086376
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -823.3481410086376
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -19385.279752336784
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -1.907245452550601e+35
+    spell: 12
+    start: 8
+- cell: 53
+  draw: 198
+  frozen:
+    min_gap: -2024.6728870920244
+    spell: 20
+    start: 0
+  horizon_300:
+    min_gap: -2024.6728870920244
+    spell: 20
+    start: 0
+  delayed_8q:
+    min_gap: -50313.742977675254
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -3.437895674036839e+35
+    spell: 16
+    start: 4
+- cell: 5
+  draw: 4
+  frozen:
+    min_gap: -302.2681236166489
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -302.2681236166489
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -6781.2572361527355
+    spell: 26
+    start: 0
+  sequential:
+    min_gap: -1.6848721442866978e+35
+    spell: 12
+    start: 8
+- cell: 40
+  draw: 51
+  frozen:
+    min_gap: -50.100749641917574
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -50.100749641917574
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -223.06921782225342
+    spell: 26
+    start: 0
+  sequential:
+    min_gap: -1.435089496017704e+35
+    spell: 16
+    start: 4
+- cell: 59
+  draw: 101
+  frozen:
+    min_gap: -225.06309532394175
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -225.06309532394175
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -4769.221409259011
+    spell: 26
+    start: 0
+  sequential:
+    min_gap: -1.8278373998695365e+35
+    spell: 19
+    start: 1
+- cell: 35
+  draw: 86
+  frozen:
+    min_gap: -42.88376535479348
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -42.88376535479348
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -1.9065725586986804
+    spell: 8
+    start: 18
+  sequential:
+    min_gap: -1.2795601686368076e+35
+    spell: 8
+    start: 12
+- cell: 26
+  draw: 134
+  frozen:
+    min_gap: -411.7207135453691
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -411.7207135453691
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -9462.552685822962
+    spell: 26
+    start: 0
+  sequential:
+    min_gap: -2.298078414020946e+35
+    spell: 16
+    start: 4
+- cell: 8
+  draw: 116
+  frozen:
+    min_gap: -827.2460381756753
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -827.2460381756753
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -19488.990044083035
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -1.916721531572238e+35
+    spell: 19
+    start: 1
+- cell: 53
+  draw: 136
+  frozen:
+    min_gap: -4752.553234606881
+    spell: 20
+    start: 0
+  horizon_300:
+    min_gap: -4752.553234606881
+    spell: 20
+    start: 0
+  delayed_8q:
+    min_gap: -120464.09710243075
+    spell: 28
+    start: 0
+  sequential:
+    min_gap: -4.405242380037509e+35
+    spell: 16
+    start: 4
+- cell: 35
+  draw: 137
+  frozen:
+    min_gap: -1934.022214766306
+    spell: 20
+    start: 0
+  horizon_300:
+    min_gap: -1934.022214766306
+    spell: 20
+    start: 0
+  delayed_8q:
+    min_gap: -47068.60196212842
+    spell: 28
+    start: 0
+  sequential:
+    min_gap: -2.572541471924598e+35
+    spell: 12
+    start: 8
+- cell: 8
+  draw: 72
+  frozen:
+    min_gap: -298.49898545676535
+    spell: 18
+    start: 0
+  horizon_300:
+    min_gap: -298.49898545676535
+    spell: 18
+    start: 0
+  delayed_8q:
+    min_gap: -6831.204454266316
+    spell: 25
+    start: 0
+  sequential:
+    min_gap: -2.070745437508997e+35
+    spell: 18
+    start: 2
+- cell: 62
+  draw: 43
+  frozen:
+    min_gap: -279.57861757037153
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -279.57861757037153
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -5222.034568707773
+    spell: 27
+    start: 0
+  sequential:
+    failed: newton
+- cell: 104
+  draw: 194
+  frozen:
+    min_gap: -52.37821206516534
+    spell: 15
+    start: 0
+  horizon_300:
+    min_gap: -52.37821206516534
+    spell: 15
+    start: 0
+  delayed_8q:
+    min_gap: -1126.9674135996559
+    spell: 23
+    start: 0
+  sequential:
+    min_gap: -1.9305848571888222e+35
+    spell: 16
+    start: 4
+- cell: 68
+  draw: 30
+  frozen:
+    min_gap: -625.7410550216008
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -625.7410550216008
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -14530.945836571676
+    spell: 27
+    start: 0
+  sequential:
+    min_gap: -2.046930804485072e+35
+    spell: 10
+    start: 1
+- cell: 17
+  draw: 41
+  frozen:
+    min_gap: -300.9687009309
+    spell: 17
+    start: 0
+  horizon_300:
+    min_gap: -300.9687009309
+    spell: 17
+    start: 0
+  delayed_8q:
+    min_gap: -7067.120101667652
+    spell: 25
+    start: 0
+  sequential:
+    min_gap: -2.0045617130695842e+35
+    spell: 16
+    start: 4
+- cell: 95
+  draw: 124
+  frozen:
+    min_gap: -1107.5121376417756
+    spell: 19
+    start: 0
+  horizon_300:
+    min_gap: -1107.5121376417756
+    spell: 19
+    start: 0
+  delayed_8q:
+    min_gap: -27075.923496652897
+    spell: 27
+    start: 0
+  sequential:
+    failed: newton
+- cell: 14
+  draw: 33
+  frozen:
+    min_gap: -93.62801309187711
+    spell: 16
+    start: 0
+  horizon_300:
+    min_gap: -93.62801309187711
+    spell: 16
+    start: 0
+  delayed_8q:
+    min_gap: -2042.7171120660792
+    spell: 24
+    start: 0
+  sequential:
+    min_gap: -1.766343164590807e+35
+    spell: 16
+    start: 4
+note: sequential revelation approximates surprise shocks; only the policy-rate lag is carried between
+  quarters (the model's other lags, inflation and expectations, restart from steady state), so it is a
+  diagnostic, not an alternative solution
+seconds: 155.0
+cores:
+- 7
+- 8
+- 9

@@ -1,0 +1,26 @@
+label: 'DESCRIPTIVE APPROXIMATION (not a run; added after the refit): dG = k x sum of the signed annual
+  misses, k fitted on the 20 refit cases, applied to all pairs'
+k: 0.31114171361786047
+corr_dG_sum_20_cases: 0.9586627135665201
+corrected_gross:
+  exceed_or_bind:
+  - 0.2680555555555556
+  - 0.24050925925925928
+  room_to_spare:
+  - 0.6502314814814816
+  - 0.671388888888889
+frozen_net:
+  exceed_or_bind:
+  - 0.18250000000000005
+  - 0.15050925925925926
+  room_to_spare:
+  - 0.7534259259259262
+  - 0.7843981481481482
+binding_within:
+  '0.1': 0.051986183074265974
+  '0.16': 0.08549222797927461
+  '0.32': 0.1696027633851468
+  '0.5': 0.25302245250431776
+seconds: 0.3
+cores:
+- 0

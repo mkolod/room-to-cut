@@ -1,0 +1,16 @@
+{
+  "title": "Room to Cut? An AI Investment Bust at the Lower Bound. Code, plans and paper sources",
+  "upload_type": "software",
+  "description": "Code, preregistration, stored outputs and paper sources for the working paper \"Room to Cut? An AI Investment Bust at the Lower Bound\" (version 7.4, 23 December 2026). The paper and its supplement are in working-paper/room_to_cut.pdf. Raw data are not redistributed. License: MIT for the code; CC BY 4.0 for the paper text, figures, tables and derived estimates; CC BY-NC-SA 4.0 for the estimates made from the Jorda-Schularick-Taylor Macrohistory Database.",
+  "creators": [
+    {
+      "name": "Kolodziej, Marek",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0009-6987-7525"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "version": "7.4",
+  "publication_date": "2026-12-23"
+}
